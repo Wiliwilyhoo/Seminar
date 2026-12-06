@@ -2,3 +2,11 @@
 2026-12-07 00:39:38,177 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
 2026-12-07 00:39:39,836 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
 2026-12-07 00:39:39,836 INFO self-checks passed -> 29563 evidence records
+2026-12-07 01:12:08,737 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-07 01:12:09,807 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-07 01:12:13,092 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-07 01:12:13,095 INFO self-checks passed -> 29563 evidence records
+2026-12-07 01:13:21,130 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-07 01:13:22,684 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-07 01:13:25,940 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-07 01:13:25,944 INFO self-checks passed -> 29563 evidence records

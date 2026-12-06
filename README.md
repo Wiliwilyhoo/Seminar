@@ -12,12 +12,28 @@ annual and sustainability reports **disclose**.
 
 ## Quick start
 
+Two editions of the same pipeline, producing **byte-identical** outputs. Pick one.
+
+**Scripts** — for regenerating results:
+
 ```bash
 pip install -r requirements.txt
-python run_pipeline.py                 # all 10 phases, ~20 min (the null model dominates)
+python run_pipeline.py                 # all 12 phases, ~12 min (the null model dominates)
 python run_pipeline.py --only 05       # a single phase
 python run_pipeline.py --from 07       # resume
 ```
+
+**Notebooks** — for reading and inspecting the analysis step by step:
+
+```bash
+pip install -r requirements.txt && pip install nbformat nbclient
+cd notebooks && python run_all_notebooks.py     # headless, in order
+# or: jupyter lab   -> run 01 -> 12 in order
+```
+
+Both write to the same `outputs/`. Verified identical across all 177 output files,
+including the null model. See `notebooks/README.md` for the three notebook-specific
+adaptations (root discovery, re-runnable logging, `PipelineError` instead of `sys.exit`).
 
 Phases read the previous phase's files from `outputs/`, so each script also runs standalone.
 Seed 42 throughout. **`Data/` is never written to.**
@@ -75,8 +91,10 @@ was fabricated. See `docs/limitations.md` §9.
 ```
 Data/                             read-only inputs (29 xlsx, 6 csv)
 configs/config.yaml               paths, years, thresholds, seed
-src/01..11_*.py                   pipeline phases, each independently runnable
+src/01..12_*.py                   pipeline phases, each independently runnable
 run_pipeline.py                   orchestrator
+notebooks/                        notebook edition: 01..12 *.ipynb + nbtools.py
+  run_all_notebooks.py            executes every notebook in order
 outputs/
   audit/        inventory, bank_master, report_coverage, data_quality_report
   fintech/      taxonomy, crosswalk, fintech_evidence, validation_sample

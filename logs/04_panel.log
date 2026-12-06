@@ -1,3 +1,6 @@
 2026-12-07 00:39:41,528 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
 2026-12-07 00:39:41,529 INFO panel (6750, 26) | mentioned 1=3174 0=3526 NaN=50 | implemented 1=1007 0=3968 NaN=1775
 2026-12-07 00:39:41,529 INFO self-checks passed
+2026-12-07 01:12:18,401 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
+2026-12-07 01:12:18,405 INFO panel (6750, 26) | mentioned 1=3174 0=3526 NaN=50 | implemented 1=1007 0=3968 NaN=1775
+2026-12-07 01:12:18,407 INFO self-checks passed
