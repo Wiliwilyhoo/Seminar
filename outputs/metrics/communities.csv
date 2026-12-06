@@ -1,0 +1,109 @@
+﻿network,year,community,size,members
+A_mention,2016,0,4,BVB; LPB; OCB; SHB
+A_mention,2016,1,1,SGB
+A_mention,2016,2,11,ABB; BAB; EIB; HDB; KLB; MSB; NAB; NVB; SSB; STB; VCB
+A_mention,2016,3,10,ACB; BID; CTG; MBB; PGB; TCB; TPB; VAB; VIB; VPB
+A_mention,2017,0,11,ABB; BAB; BVB; EIB; LPB; MBB; NAB; NVB; SHB; VBB; VCB
+A_mention,2017,1,14,ACB; BID; CTG; HDB; KLB; MSB; OCB; SSB; STB; TCB; TPB; VAB; VIB; VPB
+A_mention,2017,2,1,SGB
+A_mention,2018,0,10,BAB; BVB; KLB; LPB; NAB; NVB; SSB; VAB; VBB; VCB
+A_mention,2018,1,16,ABB; ACB; BID; CTG; EIB; HDB; MBB; MSB; OCB; SGB; SHB; STB; TCB; TPB; VIB; VPB
+A_mention,2018,2,1,PGB
+A_mention,2019,0,14,BID; CTG; HDB; MBB; MSB; NAB; OCB; SHB; SSB; STB; TCB; TPB; VIB; VPB
+A_mention,2019,1,2,PGB; SGB
+A_mention,2019,2,11,ABB; ACB; BAB; BVB; EIB; KLB; LPB; NVB; VAB; VBB; VCB
+A_mention,2020,0,13,BID; CTG; HDB; MBB; MSB; NVB; SHB; SSB; STB; TCB; TPB; VIB; VPB
+A_mention,2020,1,14,ABB; ACB; BAB; BVB; EIB; KLB; LPB; NAB; OCB; PGB; SGB; VAB; VBB; VCB
+A_mention,2021,0,14,ACB; BID; CTG; EIB; HDB; MBB; NVB; SHB; SSB; STB; TCB; TPB; VIB; VPB
+A_mention,2021,1,13,ABB; BAB; BVB; KLB; LPB; MSB; NAB; OCB; PGB; SGB; VAB; VBB; VCB
+A_mention,2022,0,1,EIB
+A_mention,2022,1,15,ABB; BID; CTG; HDB; LPB; MBB; MSB; NAB; NVB; SGB; SSB; STB; TCB; VIB; VPB
+A_mention,2022,2,11,ACB; BAB; BVB; KLB; OCB; PGB; SHB; TPB; VAB; VBB; VCB
+A_mention,2023,0,11,ABB; BAB; BID; BVB; OCB; PGB; SHB; TPB; VAB; VBB; VCB
+A_mention,2023,1,16,ACB; CTG; EIB; HDB; KLB; LPB; MBB; MSB; NAB; NVB; SGB; SSB; STB; TCB; VIB; VPB
+A_mention,2024,0,16,BID; CTG; EIB; HDB; KLB; LPB; MBB; MSB; NVB; OCB; SHB; SSB; STB; TCB; VIB; VPB
+A_mention,2024,1,11,ABB; ACB; BAB; BVB; NAB; PGB; SGB; TPB; VAB; VBB; VCB
+A_mention,2025,0,10,ABB; BAB; NAB; OCB; PGB; SGB; TCB; TPB; VAB; VPB
+A_mention,2025,1,17,ACB; BID; BVB; CTG; EIB; HDB; KLB; LPB; MBB; MSB; NVB; SHB; SSB; STB; VBB; VCB; VIB
+B_implementation,2016,0,2,ABB; NVB
+B_implementation,2016,1,1,ACB
+B_implementation,2016,2,1,BVB
+B_implementation,2016,3,2,KLB; VIB
+B_implementation,2016,4,1,OCB
+B_implementation,2016,5,1,PGB
+B_implementation,2016,6,1,SHB
+B_implementation,2016,7,4,BID; MBB; STB; VAB
+B_implementation,2016,8,1,TCB
+B_implementation,2016,9,1,VCB
+B_implementation,2017,0,4,ACB; MSB; TCB; VIB
+B_implementation,2017,1,1,BAB
+B_implementation,2017,2,3,BVB; KLB; LPB
+B_implementation,2017,3,1,SGB
+B_implementation,2017,4,1,VCB
+B_implementation,2017,5,7,ABB; MBB; OCB; STB; TPB; VAB; VPB
+B_implementation,2018,0,1,BVB
+B_implementation,2018,1,5,BAB; EIB; KLB; STB; TCB
+B_implementation,2018,2,1,LPB
+B_implementation,2018,3,8,ABB; BID; MBB; OCB; SHB; TPB; VIB; VPB
+B_implementation,2018,4,1,VAB
+B_implementation,2019,0,4,ABB; ACB; SSB; STB
+B_implementation,2019,1,1,BAB
+B_implementation,2019,2,1,LPB
+B_implementation,2019,3,6,MBB; NAB; OCB; TPB; VIB; VPB
+B_implementation,2019,4,5,BVB; EIB; NVB; TCB; VBB
+B_implementation,2019,5,1,PGB
+B_implementation,2019,6,1,SGB
+B_implementation,2019,7,1,VAB
+B_implementation,2020,0,1,ACB
+B_implementation,2020,1,1,BAB
+B_implementation,2020,2,6,ABB; KLB; OCB; SGB; SSB; VAB
+B_implementation,2020,3,5,LPB; MSB; NVB; TCB; VBB
+B_implementation,2020,4,1,PGB
+B_implementation,2020,5,7,MBB; NAB; SHB; STB; TPB; VIB; VPB
+B_implementation,2020,6,1,VCB
+B_implementation,2021,0,7,ABB; ACB; BVB; KLB; NVB; OCB; VCB
+B_implementation,2021,1,1,BAB
+B_implementation,2021,2,1,PGB
+B_implementation,2021,3,1,SGB
+B_implementation,2021,4,1,VAB
+B_implementation,2021,5,11,BID; CTG; EIB; LPB; MBB; NAB; SSB; STB; TCB; VIB; VPB
+B_implementation,2022,0,6,ABB; LPB; OCB; SHB; VAB; VPB
+B_implementation,2022,1,1,BAB
+B_implementation,2022,2,8,ACB; BVB; MSB; NAB; STB; TCB; VBB; VCB
+B_implementation,2022,3,1,CTG
+B_implementation,2022,4,6,BID; EIB; KLB; MBB; NVB; PGB
+B_implementation,2022,5,2,SGB; SSB
+B_implementation,2022,6,1,VIB
+B_implementation,2023,0,7,ABB; HDB; MSB; TPB; VAB; VCB; VIB
+B_implementation,2023,1,1,BAB
+B_implementation,2023,2,4,BID; BVB; NAB; VBB
+B_implementation,2023,3,1,PGB
+B_implementation,2023,4,10,ACB; CTG; EIB; MBB; OCB; SGB; SSB; STB; TCB; VPB
+B_implementation,2024,0,7,EIB; LPB; MSB; NAB; TPB; VAB; VCB
+B_implementation,2024,1,13,ACB; BID; CTG; HDB; MBB; OCB; SGB; SHB; SSB; STB; TCB; VIB; VPB
+B_implementation,2025,0,3,KLB; SHB; VAB
+B_implementation,2025,1,16,ACB; BID; CTG; EIB; HDB; LPB; MBB; MSB; NAB; OCB; SGB; SSB; STB; TCB; VCB; VPB
+A_matched199,2016,0,5,ABB; ACB; KLB; NVB; VCB
+A_matched199,2016,1,3,BVB; OCB; SHB
+A_matched199,2016,2,7,BID; MBB; PGB; STB; TCB; VAB; VIB
+A_matched199,2017,0,8,ABB; BAB; BVB; KLB; LPB; MBB; VAB; VCB
+A_matched199,2017,1,1,SGB
+A_matched199,2017,2,8,ACB; MSB; OCB; STB; TCB; TPB; VIB; VPB
+A_matched199,2018,0,9,ABB; BID; MBB; OCB; SHB; STB; TCB; VIB; VPB
+A_matched199,2018,1,7,BAB; BVB; EIB; KLB; LPB; TPB; VAB
+A_matched199,2019,0,8,ABB; BAB; BVB; EIB; LPB; NVB; VAB; VBB
+A_matched199,2019,1,10,ACB; MBB; NAB; OCB; SSB; STB; TCB; TPB; VIB; VPB
+A_matched199,2019,2,2,PGB; SGB
+A_matched199,2020,0,12,ABB; ACB; BAB; KLB; LPB; NAB; OCB; PGB; SGB; VAB; VBB; VCB
+A_matched199,2020,1,10,MBB; MSB; NVB; SHB; SSB; STB; TCB; TPB; VIB; VPB
+A_matched199,2021,0,11,ABB; BAB; BVB; KLB; LPB; NAB; OCB; PGB; SGB; VAB; VCB
+A_matched199,2021,1,11,ACB; BID; CTG; EIB; MBB; NVB; SSB; STB; TCB; VIB; VPB
+A_matched199,2022,0,16,ABB; BID; BVB; CTG; LPB; MBB; MSB; NAB; NVB; OCB; SGB; SSB; STB; TCB; VIB; VPB
+A_matched199,2022,1,1,EIB
+A_matched199,2022,2,8,ACB; BAB; KLB; PGB; SHB; VAB; VBB; VCB
+A_matched199,2023,0,12,ABB; BAB; BID; BVB; NAB; OCB; PGB; SGB; TPB; VAB; VBB; VCB
+A_matched199,2023,1,11,ACB; CTG; EIB; HDB; MBB; MSB; SSB; STB; TCB; VIB; VPB
+A_matched199,2024,0,14,ACB; BID; CTG; EIB; HDB; LPB; MBB; MSB; SHB; SSB; STB; TCB; VIB; VPB
+A_matched199,2024,1,6,NAB; OCB; SGB; TPB; VAB; VCB
+A_matched199,2025,0,13,ACB; BID; CTG; EIB; HDB; KLB; LPB; MBB; SHB; SSB; STB; VCB; VPB
+A_matched199,2025,1,6,MSB; NAB; OCB; SGB; TCB; VAB

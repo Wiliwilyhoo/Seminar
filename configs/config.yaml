@@ -1,0 +1,27 @@
+# Project config - VN bank FinTech similarity network
+paths:
+  data_dir: Data
+  outputs: outputs
+  logs: logs
+sources:
+  # Pre-extracted keyword panel (27 banks x 10 years, complete grid) + document provenance
+  bctt_workbook: Data/bctt_vn_27banks_fintech_keywords_2016_2025.xlsx
+  # Sentence-level keyword hits with page + context (evidence layer)
+  keyword_hits: Data/keyword_hits_raw.csv
+  # Second independent extraction (BCTN + news), category-level
+  fintech_raw: Data/fintech_raw_dataset.xlsx
+  # Auxiliary / triangulation only
+  press_signals: Data/press_signals.csv
+  jobs: Data/jobs_cleaned.csv
+  news_raw: Data/fintech_banks_raw_2016_2026.csv
+  keyword_report: Data/fintech_keyword_report.csv
+  wayback: Data/wayback_probe.csv
+  financials_dir: Data/master_financial_statements_27_banks_standardized
+panel:
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  n_banks_expected: 27
+  partial_years: [2026]   # present only in news/jobs sources - excluded from report-based panel
+quality:
+  min_words_valid_doc: 5000     # below this, treat extraction as degraded
+  ocr_flag_method: OCR
+seed: 42

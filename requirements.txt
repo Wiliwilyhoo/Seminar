@@ -1,0 +1,11 @@
+# Pinned to the versions this pipeline was executed with.
+pandas==2.2.2
+numpy>=1.26,<3
+scipy>=1.11
+networkx==3.6.1
+matplotlib>=3.8
+seaborn>=0.13
+openpyxl>=3.1
+pyarrow>=15
+PyYAML>=6.0
+tabulate>=0.9          # pandas .to_markdown()

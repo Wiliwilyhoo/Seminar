@@ -1,0 +1,5 @@
+2026-12-07 00:39:49,302 INFO A_mention built
+2026-12-07 00:39:50,485 INFO B_implementation built
+2026-12-07 00:39:51,737 INFO A_matched199 built
+2026-12-07 00:39:51,826 INFO edges=7312 grid=420 rows; adjacency matrices 2016-2025 written
+2026-12-07 00:39:51,826 INFO self-checks passed

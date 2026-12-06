@@ -1,0 +1,4 @@
+2026-12-07 00:39:37,300 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-07 00:39:38,177 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-07 00:39:39,836 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-07 00:39:39,836 INFO self-checks passed -> 29563 evidence records

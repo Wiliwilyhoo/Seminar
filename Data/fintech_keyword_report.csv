@@ -1,0 +1,1194 @@
+﻿keyword,bank_id,posted_year,record_type,mentions
+chuyển đổi số,AGR,2025,press_mention,20
+chuyển đổi số,BID,2026,press_mention,15
+chuyển đổi số,AGR,2026,press_mention,14
+chuyển đổi số,SHB,2026,press_mention,11
+ngân hàng số,HDB,2025,press_mention,11
+chuyển đổi số,CTG,2025,press_mention,10
+ngân hàng số,VPB,2025,press_mention,10
+chuyển đổi số,STB,2021,job_posting,9
+chuyển đổi số,TCB,2026,press_mention,9
+chuyển đổi số,TPB,2025,press_mention,9
+chuyển đổi số,VCB,2024,press_mention,9
+ngân hàng số,CTG,2026,press_mention,9
+ngân hàng số,VCB,2022,press_mention,9
+ngân hàng số,VPB,2026,press_mention,9
+chuyển đổi số,MBB,2026,press_mention,8
+chuyển đổi số,MSB,2026,job_posting,8
+chuyển đổi số,VCB,2025,press_mention,8
+ngân hàng số,CTG,2025,press_mention,8
+ngân hàng số,TPB,2026,press_mention,8
+ngân hàng số,VCB,2025,press_mention,8
+temenos,MSB,2026,job_posting,8
+cake,VPB,2025,press_mention,7
+chuyển đổi số,AGR,2024,press_mention,7
+chuyển đổi số,BID,2022,press_mention,7
+chuyển đổi số,CTG,2026,press_mention,7
+chuyển đổi số,HDB,2024,press_mention,7
+chuyển đổi số,TCB,2025,press_mention,7
+data warehouse,VPB,2026,job_posting,7
+etl,VPB,2026,job_posting,7
+microservices,VPB,2026,job_posting,7
+ngân hàng số,BID,2025,press_mention,7
+ngân hàng số,STB,2026,job_posting,7
+ngân hàng số,TCB,2024,press_mention,7
+ngân hàng số,TPB,2024,press_mention,7
+ngân hàng số,VCB,2020,press_mention,7
+ngân hàng số,VCB,2021,press_mention,7
+nlp,MBB,2026,job_posting,7
+cake,VPB,2026,press_mention,6
+chuyển đổi số,BID,2024,press_mention,6
+chuyển đổi số,BID,2025,press_mention,6
+chuyển đổi số,CTG,2024,press_mention,6
+chuyển đổi số,TPB,2026,press_mention,6
+chuyển đổi số,VCB,2021,press_mention,6
+chuyển đổi số,VPB,2025,press_mention,6
+digital banking,TPB,2020,job_posting,6
+ngân hàng số,AGR,2022,press_mention,6
+ngân hàng số,TPB,2025,press_mention,6
+ngân hàng số,VCB,2026,press_mention,6
+ngân hàng số,VPB,2023,press_mention,6
+timo,VPB,2020,press_mention,6
+vnpay,NAB,2023,press_mention,6
+api gateway,MBB,2026,job_posting,5
+chuyển đổi số,CTG,2023,press_mention,5
+chuyển đổi số,NAB,2024,press_mention,5
+chuyển đổi số,STB,2023,press_mention,5
+chuyển đổi số,VCB,2026,press_mention,5
+digital banking,OCB,2026,job_posting,5
+digital transformation,TCB,2020,job_posting,5
+digital transformation,TCB,2026,job_posting,5
+etl,TCB,2026,job_posting,5
+lakehouse,VPB,2026,job_posting,5
+llm,MBB,2026,job_posting,5
+microservices,OCB,2026,job_posting,5
+mlops,MBB,2026,job_posting,5
+ngân hàng số,CTG,2021,press_mention,5
+ngân hàng số,TPB,2020,job_posting,5
+ngân hàng số,VBB,2026,press_mention,5
+ngân hàng số,VPB,2024,press_mention,5
+nlp,MBB,2025,job_posting,5
+ui/ux,TCB,2020,job_posting,5
+cake by vpbank,VPB,2025,press_mention,4
+cdm,AGR,2022,press_mention,4
+chuyển đổi số,AGR,2023,press_mention,4
+chuyển đổi số,BID,2021,press_mention,4
+chuyển đổi số,CTG,2022,press_mention,4
+chuyển đổi số,HDB,2026,press_mention,4
+chuyển đổi số,KLB,2022,press_mention,4
+chuyển đổi số,NAB,2025,press_mention,4
+chuyển đổi số,TCB,2023,press_mention,4
+data lake,VPB,2026,job_posting,4
+data quality,VPB,2026,job_posting,4
+data warehouse,TPB,2020,job_posting,4
+digital transformation,HDB,2026,job_posting,4
+elt,VPB,2026,job_posting,4
+etl,MBB,2025,job_posting,4
+genai,HDB,2026,job_posting,4
+llm,MBB,2025,job_posting,4
+microservices,MBB,2025,job_posting,4
+mobile banking,AGR,2021,press_mention,4
+ngân hàng số,AGR,2024,press_mention,4
+ngân hàng số,AGR,2026,press_mention,4
+ngân hàng số,CTG,2023,press_mention,4
+ngân hàng số,NAB,2024,press_mention,4
+ngân hàng số,SHB,2025,press_mention,4
+ngân hàng số,TPB,2026,job_posting,4
+ngân hàng số,VCB,2024,press_mention,4
+ngân hàng số,VPB,2018,press_mention,4
+ocr,OCB,2026,job_posting,4
+pci dss,MBB,2025,job_posting,4
+quản trị dữ liệu,MBB,2025,job_posting,4
+rag,TCB,2026,job_posting,4
+sinh trắc học,HDB,2024,press_mention,4
+sinh trắc học,VCB,2024,press_mention,4
+vneid,TPB,2025,press_mention,4
+way4,MBB,2026,job_posting,4
+apple pay,SHB,2026,press_mention,3
+blockchain,TPB,2026,job_posting,3
+bpm,MBB,2026,job_posting,3
+chatbot,MBB,2025,job_posting,3
+chuyển đổi số,AGR,2021,press_mention,3
+chuyển đổi số,HDB,2025,press_mention,3
+chuyển đổi số,MBB,2025,job_posting,3
+chuyển đổi số,MSB,2025,job_posting,3
+chuyển đổi số,NAB,2026,press_mention,3
+chuyển đổi số,SHB,2025,press_mention,3
+chuyển đổi số,STB,2022,job_posting,3
+chuyển đổi số,STB,2026,press_mention,3
+chuyển đổi số,TPB,2022,press_mention,3
+chuyển đổi số,VBB,2026,press_mention,3
+chuyển đổi số,VPB,2020,press_mention,3
+chuyển đổi số,VPB,2026,press_mention,3
+cic,MBB,2026,job_posting,3
+cổng thanh toán,VPB,2024,press_mention,3
+data governance,TCB,2026,job_posting,3
+data quality,MBB,2026,job_posting,3
+digital transformation,TCB,2025,job_posting,3
+digital transformation,VPB,2026,job_posting,3
+etl,TPB,2020,job_posting,3
+hợp kênh,PGB,2026,press_mention,3
+llm,HDB,2026,job_posting,3
+microservices,MBB,2026,job_posting,3
+microservices,STB,2026,job_posting,3
+microservices,TCB,2025,job_posting,3
+mlops,CTG,2026,job_posting,3
+mlops,TCB,2026,job_posting,3
+momo,VCB,2025,press_mention,3
+momo,VCB,2026,press_mention,3
+mã qr,NAB,2023,press_mention,3
+mở tài khoản trực tuyến,AGR,2021,press_mention,3
+napas,AGR,2026,press_mention,3
+ngân hàng số,AGR,2025,press_mention,3
+ngân hàng số,BID,2021,press_mention,3
+ngân hàng số,BID,2026,press_mention,3
+ngân hàng số,NAB,2026,press_mention,3
+ngân hàng số,STB,2025,job_posting,3
+ngân hàng số,TCB,2025,press_mention,3
+ngân hàng số,TCB,2026,press_mention,3
+ngân hàng số,VPB,2020,press_mention,3
+open banking,MBB,2026,job_posting,3
+open banking,NAB,2026,press_mention,3
+pci dss,STB,2026,job_posting,3
+sinh trắc học,STB,2025,press_mention,3
+temenos,HDB,2026,job_posting,3
+temenos,MSB,2025,job_posting,3
+thông tin tín dụng,AGR,2021,press_mention,3
+vnpay,VAB,2025,press_mention,3
+ví điện tử,MBB,2026,job_posting,3
+ví điện tử,NAB,2023,press_mention,3
+way4,MBB,2025,job_posting,3
+aml,MBB,2026,job_posting,2
+api gateway,MBB,2025,job_posting,2
+api gateway,OCB,2026,job_posting,2
+api gateway,VPB,2026,job_posting,2
+backbase,OCB,2026,job_posting,2
+backbase,TCB,2024,press_mention,2
+basel iii,NAB,2025,press_mention,2
+basel iii,STB,2023,press_mention,2
+biometric,OCB,2026,job_posting,2
+bpm,MBB,2025,job_posting,2
+bpm,OCB,2026,job_posting,2
+bảo vệ dữ liệu cá nhân,HDB,2026,job_posting,2
+bảo vệ dữ liệu cá nhân,MBB,2026,job_posting,2
+cake,VPB,2023,press_mention,2
+cake,VPB,2024,press_mention,2
+cake by vpbank,VPB,2024,press_mention,2
+cake by vpbank,VPB,2026,press_mention,2
+callbot,VPB,2026,job_posting,2
+cdd,MBB,2026,job_posting,2
+chatbot,HDB,2026,job_posting,2
+chatbot,MBB,2026,job_posting,2
+chatbot,TPB,2026,job_posting,2
+chuyển tiền quốc tế,TPB,2026,job_posting,2
+chuyển đổi số,ABB,2026,job_posting,2
+chuyển đổi số,BAB,2025,press_mention,2
+chuyển đổi số,BID,2023,press_mention,2
+chuyển đổi số,KLB,2021,press_mention,2
+chuyển đổi số,KLB,2025,press_mention,2
+chuyển đổi số,LPB,2026,job_posting,2
+chuyển đổi số,MBB,2025,press_mention,2
+chuyển đổi số,MSB,2023,job_posting,2
+chuyển đổi số,NVB,2026,press_mention,2
+chuyển đổi số,PGB,2026,press_mention,2
+chuyển đổi số,SHB,2022,press_mention,2
+chuyển đổi số,SHB,2023,press_mention,2
+chuyển đổi số,STB,2020,press_mention,2
+chuyển đổi số,STB,2022,press_mention,2
+chuyển đổi số,STB,2023,job_posting,2
+chuyển đổi số,STB,2024,press_mention,2
+chuyển đổi số,TCB,2022,press_mention,2
+chuyển đổi số,TCB,2026,job_posting,2
+chuyển đổi số,TPB,2021,press_mention,2
+chuyển đổi số,VCB,2022,press_mention,2
+chuyển đổi số,VPB,2025,job_posting,2
+chất lượng dữ liệu,CTG,2026,job_posting,2
+chất lượng dữ liệu,MBB,2026,job_posting,2
+chất lượng dữ liệu,VIB,2026,job_posting,2
+cic,AGR,2021,press_mention,2
+cic,MBB,2025,job_posting,2
+cic,NAB,2024,press_mention,2
+circular 09,TCB,2026,job_posting,2
+credit scoring,HDB,2026,job_posting,2
+data governance,ACB,2025,job_posting,2
+data governance,ACB,2026,job_posting,2
+data governance,MBB,2026,job_posting,2
+data governance,MSB,2023,job_posting,2
+data governance,VCB,2026,job_posting,2
+data lake,VIB,2026,job_posting,2
+data privacy,MBB,2026,job_posting,2
+data quality,ACB,2025,job_posting,2
+data quality,TCB,2025,job_posting,2
+data warehouse,TCB,2025,job_posting,2
+data warehouse,TCB,2026,job_posting,2
+data warehouse,VIB,2026,job_posting,2
+digital bank,HDB,2026,press_mention,2
+digital bank,KLB,2021,press_mention,2
+digital banking,VPB,2026,job_posting,2
+digital lending,MBB,2026,job_posting,2
+ekyc,MBB,2026,job_posting,2
+ekyc,OCB,2026,job_posting,2
+ekyc,VPB,2020,press_mention,2
+etl,ACB,2025,job_posting,2
+etl,ACB,2026,job_posting,2
+etl,CTG,2026,job_posting,2
+etl,TPB,2021,job_posting,2
+etl,VIB,2026,job_posting,2
+feature store,MBB,2026,job_posting,2
+fico,MBB,2026,job_posting,2
+fingerprint,OCB,2026,job_posting,2
+fraud detection,HDB,2026,job_posting,2
+gdpr,ACB,2026,job_posting,2
+gdpr,MBB,2026,job_posting,2
+gdpr,TCB,2026,job_posting,2
+genai,VCB,2026,job_posting,2
+generative ai,ACB,2026,job_posting,2
+generative ai,CTG,2026,job_posting,2
+generative ai,HDB,2026,job_posting,2
+generative ai,TCB,2025,job_posting,2
+generative ai,TCB,2026,job_posting,2
+giọng nói,NVB,2025,press_mention,2
+giọng nói,VPB,2025,press_mention,2
+giọng nói,VPB,2026,job_posting,2
+internet banking,MSB,2021,job_posting,2
+internet banking,TPB,2020,job_posting,2
+internet banking,VIB,2020,job_posting,2
+kho dữ liệu,MSB,2021,job_posting,2
+kiosk,HDB,2024,press_mention,2
+kyc,MBB,2026,job_posting,2
+lakehouse,VIB,2026,job_posting,2
+livebank,TPB,2019,press_mention,2
+livebank,TPB,2020,job_posting,2
+livebank,TPB,2022,press_mention,2
+llm,ACB,2026,job_posting,2
+llm,CTG,2026,job_posting,2
+llm,TCB,2025,job_posting,2
+llm,TCB,2026,job_posting,2
+los,OCB,2026,job_posting,2
+los,STB,2021,job_posting,2
+los,TPB,2020,job_posting,2
+los,VIB,2019,job_posting,2
+los,VIB,2026,job_posting,2
+mdm,VPB,2026,job_posting,2
+microservices,ACB,2023,job_posting,2
+microservices,ACB,2026,job_posting,2
+microservices,HDB,2025,job_posting,2
+microservices,HDB,2026,job_posting,2
+microservices,LPB,2026,job_posting,2
+microservices,STB,2025,job_posting,2
+microservices,TCB,2026,job_posting,2
+microservices,VCB,2026,job_posting,2
+mlops,MBB,2025,job_posting,2
+mobile banking,MSB,2021,job_posting,2
+mobile banking,STB,2026,job_posting,2
+mobile banking,TPB,2020,job_posting,2
+model governance,TCB,2026,job_posting,2
+momo,TPB,2021,press_mention,2
+mã qr,NAB,2021,press_mention,2
+mã qr,NAB,2026,press_mention,2
+mã qr,NVB,2026,press_mention,2
+mã qr,STB,2017,press_mention,2
+napas,MBB,2026,job_posting,2
+napas,OCB,2026,job_posting,2
+napas,STB,2025,press_mention,2
+napas,TCB,2026,job_posting,2
+nghị định 13,MBB,2026,job_posting,2
+ngân hàng số,ABB,2026,job_posting,2
+ngân hàng số,AGR,2021,press_mention,2
+ngân hàng số,AGR,2023,press_mention,2
+ngân hàng số,BID,2022,press_mention,2
+ngân hàng số,BID,2023,press_mention,2
+ngân hàng số,BID,2024,press_mention,2
+ngân hàng số,CTG,2022,press_mention,2
+ngân hàng số,HDB,2021,press_mention,2
+ngân hàng số,HDB,2026,press_mention,2
+ngân hàng số,KLB,2022,press_mention,2
+ngân hàng số,MSB,2021,job_posting,2
+ngân hàng số,STB,2024,press_mention,2
+ngân hàng số,STB,2026,press_mention,2
+ngân hàng số,TPB,2020,press_mention,2
+ngân hàng số,TPB,2021,job_posting,2
+ngân hàng số,TPB,2021,press_mention,2
+ngân hàng số,TPB,2023,press_mention,2
+ngân hàng số,VAB,2025,press_mention,2
+ngân hàng số,VCB,2019,press_mention,2
+ngân hàng số,VPB,2025,job_posting,2
+nice actimize,MBB,2026,job_posting,2
+open banking,HDB,2026,job_posting,2
+open banking,OCB,2026,job_posting,2
+openapi,OCB,2026,job_posting,2
+payment hub,OCB,2026,job_posting,2
+pci dss,TCB,2026,job_posting,2
+pci dss,VPB,2026,job_posting,2
+phát hiện bất thường,CTG,2026,job_posting,2
+phát hiện bất thường,STB,2019,job_posting,2
+phòng chống rửa tiền,TPB,2026,job_posting,2
+qr code,OCB,2026,job_posting,2
+quản trị dữ liệu,MBB,2026,job_posting,2
+quản trị dữ liệu,MSB,2023,job_posting,2
+quản trị dữ liệu,TPB,2021,job_posting,2
+rag,CTG,2026,job_posting,2
+rag,MBB,2026,job_posting,2
+rag,TPB,2026,job_posting,2
+rule engine,MBB,2026,job_posting,2
+samsung pay,STB,2018,press_mention,2
+sinh trắc học,AGR,2024,press_mention,2
+sinh trắc học,SHB,2024,press_mention,2
+sinh trắc học,TPB,2024,press_mention,2
+sinh trắc học,VPB,2025,press_mention,2
+temenos,MSB,2023,job_posting,2
+temenos,MSB,2024,job_posting,2
+temenos,OCB,2026,job_posting,2
+temenos,SHB,2022,press_mention,2
+thanh toán không tiếp xúc,CTG,2026,press_mention,2
+thanh toán qr,MBB,2026,job_posting,2
+thanh toán qr,NVB,2026,press_mention,2
+thanh toán qr,STB,2026,press_mention,2
+thanh toán qr,VCB,2026,press_mention,2
+trả góp,STB,2019,press_mention,2
+tài sản số,STB,2026,press_mention,2
+ui/ux,MSB,2021,job_posting,2
+ui/ux,STB,2026,job_posting,2
+vietqr,NAB,2022,press_mention,2
+vietqr,STB,2021,press_mention,2
+vneid,AGR,2024,press_mention,2
+vneid,STB,2024,press_mention,2
+vneid,STB,2025,press_mention,2
+vneid,TCB,2025,press_mention,2
+vneid,TPB,2026,press_mention,2
+vnpay,NAB,2020,press_mention,2
+vnpay,SGB,2026,press_mention,2
+voicebot,HDB,2026,job_posting,2
+vân tay,CTG,2016,press_mention,2
+ví điện tử,AGR,2019,press_mention,2
+ví điện tử,VCB,2017,press_mention,2
+way4,OCB,2026,job_posting,2
+9pay,TCB,2024,press_mention,1
+aml,OCB,2026,job_posting,1
+aml,VAB,2026,job_posting,1
+aml,VIB,2020,job_posting,1
+aml,VIB,2026,job_posting,1
+anomaly detection,MBB,2026,job_posting,1
+anti-money laundering,MBB,2026,job_posting,1
+api gateway,ABB,2026,job_posting,1
+api gateway,HDB,2026,job_posting,1
+api gateway,LPB,2026,job_posting,1
+api gateway,MBB,2023,job_posting,1
+api gateway,MSB,2022,job_posting,1
+api gateway,MSB,2023,job_posting,1
+api gateway,MSB,2024,job_posting,1
+api gateway,MSB,2025,job_posting,1
+api gateway,MSB,2026,job_posting,1
+api gateway,STB,2026,job_posting,1
+api management,STB,2026,job_posting,1
+api management,VCB,2026,job_posting,1
+apigee,HDB,2026,job_posting,1
+apple pay,STB,2023,press_mention,1
+apple pay,VPB,2025,press_mention,1
+baas,MBB,2024,press_mention,1
+baas,MBB,2026,job_posting,1
+backbase,NVB,2024,press_mention,1
+backbase,TPB,2020,press_mention,1
+bancassurance,TPB,2022,press_mention,1
+bancassurance,VCB,2019,press_mention,1
+basel ii,AGR,2020,press_mention,1
+basel ii,STB,2021,job_posting,1
+basel iii,ACB,2026,job_posting,1
+basel iii,HDB,2022,press_mention,1
+basel iii,HDB,2023,press_mention,1
+basel iii,NAB,2026,press_mention,1
+basel iii,TCB,2026,job_posting,1
+basel iii,TPB,2023,press_mention,1
+basel iii,VCB,2024,press_mention,1
+blockchain,ACB,2019,job_posting,1
+blockchain,CTG,2023,press_mention,1
+blockchain,HDB,2020,press_mention,1
+blockchain,HDB,2026,job_posting,1
+blockchain,LPB,2025,job_posting,1
+blockchain,STB,2026,job_posting,1
+blockchain,TCB,2020,job_posting,1
+blockchain,TCB,2023,job_posting,1
+blockchain,TCB,2025,press_mention,1
+blockchain,TCB,2026,job_posting,1
+blockchain,TPB,2019,press_mention,1
+blockchain,TPB,2021,job_posting,1
+blockchain,VCB,2020,press_mention,1
+blockchain,VCB,2021,press_mention,1
+blockchain,VPB,2019,job_posting,1
+blockchain,VPB,2023,press_mention,1
+bpm,CTG,2021,job_posting,1
+bpm,LPB,2026,job_posting,1
+bpm,MBB,2023,job_posting,1
+bpm,MSB,2022,job_posting,1
+bpm,MSB,2024,job_posting,1
+bpm,OCB,2022,job_posting,1
+bpm,STB,2025,job_posting,1
+bpm,TPB,2020,job_posting,1
+bpm,VIB,2019,job_posting,1
+bpm,VPB,2019,job_posting,1
+bảo vệ dữ liệu cá nhân,MBB,2025,job_posting,1
+bảo vệ dữ liệu cá nhân,SSB,2026,job_posting,1
+bảo vệ dữ liệu cá nhân,TCB,2026,job_posting,1
+bảo vệ dữ liệu cá nhân,VAB,2026,job_posting,1
+bảo vệ dữ liệu cá nhân,VCB,2026,press_mention,1
+cake,NAB,2024,press_mention,1
+cake,TPB,2025,press_mention,1
+cake,VPB,2021,press_mention,1
+cake by vpbank,TPB,2025,press_mention,1
+cake by vpbank,VPB,2023,press_mention,1
+cbdc,NAB,2026,press_mention,1
+cccd gắn chip,AGR,2024,press_mention,1
+cccd gắn chip,HDB,2024,press_mention,1
+cccd gắn chip,TPB,2023,press_mention,1
+cdc,PGB,2025,job_posting,1
+cdc,PGB,2026,job_posting,1
+cdc,VAB,2026,job_posting,1
+cdc,VPB,2026,job_posting,1
+cdm,AGR,2020,press_mention,1
+cdm,AGR,2021,press_mention,1
+cdm,STB,2026,job_posting,1
+cdm,VPB,2017,press_mention,1
+cdp,HDB,2026,job_posting,1
+cdp,SSB,2026,job_posting,1
+cdp,TCB,2020,job_posting,1
+cdp,TCB,2026,job_posting,1
+cdp,VAB,2026,job_posting,1
+change data capture,TCB,2023,job_posting,1
+chatbot,BID,2024,press_mention,1
+chatbot,CTG,2025,job_posting,1
+chatbot,LPB,2026,job_posting,1
+chatbot,VPB,2026,job_posting,1
+cho vay ngang hàng,BID,2020,press_mention,1
+cho vay số,TPB,2026,press_mention,1
+chuyển tiền quốc tế,BAB,2026,press_mention,1
+chuyển tiền quốc tế,HDB,2023,press_mention,1
+chuyển tiền quốc tế,HDB,2026,press_mention,1
+chuyển tiền quốc tế,MBB,2023,press_mention,1
+chuyển tiền quốc tế,MSB,2022,job_posting,1
+chuyển tiền quốc tế,MSB,2025,job_posting,1
+chuyển tiền quốc tế,MSB,2026,job_posting,1
+chuyển tiền quốc tế,NVB,2026,job_posting,1
+chuyển tiền quốc tế,SSB,2026,job_posting,1
+chuyển tiền quốc tế,TCB,2026,job_posting,1
+chuyển tiền quốc tế,TPB,2019,press_mention,1
+chuyển tiền quốc tế,VBB,2022,press_mention,1
+chuyển tiền quốc tế,VCB,2026,press_mention,1
+chuyển đổi số,AGR,2018,press_mention,1
+chuyển đổi số,BAB,2026,press_mention,1
+chuyển đổi số,CTG,2020,press_mention,1
+chuyển đổi số,CTG,2021,press_mention,1
+chuyển đổi số,CTG,2025,job_posting,1
+chuyển đổi số,HDB,2020,press_mention,1
+chuyển đổi số,HDB,2022,press_mention,1
+chuyển đổi số,HDB,2026,job_posting,1
+chuyển đổi số,KLB,2024,press_mention,1
+chuyển đổi số,KLB,2026,press_mention,1
+chuyển đổi số,MBB,2019,press_mention,1
+chuyển đổi số,MBB,2022,press_mention,1
+chuyển đổi số,MBB,2024,job_posting,1
+chuyển đổi số,MBB,2024,press_mention,1
+chuyển đổi số,MBB,2026,job_posting,1
+chuyển đổi số,MSB,2021,job_posting,1
+chuyển đổi số,MSB,2022,job_posting,1
+chuyển đổi số,MSB,2024,job_posting,1
+chuyển đổi số,NAB,2020,press_mention,1
+chuyển đổi số,NAB,2022,press_mention,1
+chuyển đổi số,OCB,2026,job_posting,1
+chuyển đổi số,SHB,2020,press_mention,1
+chuyển đổi số,SHB,2021,press_mention,1
+chuyển đổi số,SHB,2024,press_mention,1
+chuyển đổi số,SHB,2025,recruitment_notice,1
+chuyển đổi số,STB,2021,press_mention,1
+chuyển đổi số,STB,2022,recruitment_notice,1
+chuyển đổi số,STB,2025,job_posting,1
+chuyển đổi số,STB,2026,job_posting,1
+chuyển đổi số,TCB,2021,job_posting,1
+chuyển đổi số,TCB,2025,job_posting,1
+chuyển đổi số,TPB,2019,press_mention,1
+chuyển đổi số,TPB,2020,press_mention,1
+chuyển đổi số,TPB,2021,job_posting,1
+chuyển đổi số,TPB,2023,press_mention,1
+chuyển đổi số,TPB,2024,press_mention,1
+chuyển đổi số,TPB,2026,job_posting,1
+chuyển đổi số,VAB,2025,press_mention,1
+chuyển đổi số,VAB,2026,press_mention,1
+chuyển đổi số,VBB,2025,press_mention,1
+chuyển đổi số,VCB,2023,press_mention,1
+chuyển đổi số,VCB,2026,job_posting,1
+chuyển đổi số,VIB,2025,job_posting,1
+chuyển đổi số,VIB,2026,job_posting,1
+chuyển đổi số,VPB,2019,press_mention,1
+chuyển đổi số,VPB,2023,press_mention,1
+chuyển đổi số,VPB,2024,press_mention,1
+chuyển đổi số,VPB,2026,job_posting,1
+chấm điểm tín dụng,AGR,2025,press_mention,1
+chấm điểm tín dụng,MBB,2025,job_posting,1
+chấm điểm tín dụng,VCB,2025,press_mention,1
+chất lượng dữ liệu,ABB,2026,job_posting,1
+chất lượng dữ liệu,ACB,2025,job_posting,1
+chất lượng dữ liệu,CTG,2021,job_posting,1
+chất lượng dữ liệu,HDB,2026,job_posting,1
+chất lượng dữ liệu,MBB,2023,job_posting,1
+chất lượng dữ liệu,MSB,2023,job_posting,1
+chất lượng dữ liệu,SSB,2026,job_posting,1
+chất lượng dữ liệu,TCB,2026,job_posting,1
+chất lượng dữ liệu,TPB,2021,job_posting,1
+chất lượng dữ liệu,TPB,2026,job_posting,1
+chất lượng dữ liệu,VAB,2026,job_posting,1
+chất lượng dữ liệu,VPB,2026,job_posting,1
+chống gian lận,HDB,2026,press_mention,1
+chống gian lận,VCB,2025,press_mention,1
+chứng chỉ quỹ,CTG,2022,press_mention,1
+chứng chỉ quỹ,NAB,2026,press_mention,1
+chữ ký số,AGR,2023,press_mention,1
+chữ ký số,STB,2022,press_mention,1
+chữ ký điện tử,MBB,2026,job_posting,1
+cic,BID,2025,press_mention,1
+cic,MBB,2023,job_posting,1
+cic,TPB,2025,press_mention,1
+cic,VAB,2026,job_posting,1
+cic,VIB,2023,job_posting,1
+contactless,BAB,2021,press_mention,1
+contactless,STB,2017,press_mention,1
+contactless,TPB,2021,press_mention,1
+contactless,VCB,2021,press_mention,1
+cross-border payment,VPB,2026,job_posting,1
+crs,ACB,2021,job_posting,1
+crs,ACB,2025,job_posting,1
+crs,TCB,2026,job_posting,1
+crs,VPB,2026,job_posting,1
+customer 360,VAB,2026,job_posting,1
+customer data platform,HDB,2026,job_posting,1
+customer journey,OCB,2026,job_posting,1
+customer journey,SHB,2026,job_posting,1
+customer journey,TCB,2020,job_posting,1
+customer journey,TCB,2021,job_posting,1
+cổng thanh toán,HDB,2019,job_posting,1
+cổng thanh toán,HDB,2020,job_posting,1
+data catalog,SSB,2026,job_posting,1
+data catalog,VAB,2026,job_posting,1
+data catalog,VPB,2026,job_posting,1
+data governance,ACB,2019,job_posting,1
+data governance,ACB,2021,job_posting,1
+data governance,CTG,2026,job_posting,1
+data governance,MBB,2025,job_posting,1
+data governance,OCB,2025,job_posting,1
+data governance,OCB,2026,job_posting,1
+data governance,VAB,2026,job_posting,1
+data governance,VPB,2026,job_posting,1
+data lake,ABB,2026,job_posting,1
+data lake,ACB,2019,job_posting,1
+data lake,ACB,2021,job_posting,1
+data lake,ACB,2025,job_posting,1
+data lake,CTG,2025,job_posting,1
+data lake,CTG,2026,job_posting,1
+data lake,MSB,2024,job_posting,1
+data lake,TCB,2023,job_posting,1
+data lake,TCB,2026,job_posting,1
+data lake,TPB,2022,job_posting,1
+data lake,TPB,2026,job_posting,1
+data mesh,ABB,2026,job_posting,1
+data mesh,CTG,2026,job_posting,1
+data mesh,VCB,2026,job_posting,1
+data privacy,TCB,2026,job_posting,1
+data quality,ACB,2019,job_posting,1
+data quality,ACB,2021,job_posting,1
+data quality,SSB,2026,job_posting,1
+data warehouse,ABB,2026,job_posting,1
+data warehouse,ACB,2023,job_posting,1
+data warehouse,CTG,2026,job_posting,1
+data warehouse,MBB,2025,job_posting,1
+data warehouse,SHB,2026,job_posting,1
+data warehouse,STB,2021,job_posting,1
+data warehouse,TCB,2021,job_posting,1
+data warehouse,TPB,2021,job_posting,1
+data warehouse,TPB,2026,job_posting,1
+data warehouse,VIB,2020,job_posting,1
+digital bank,HDB,2021,press_mention,1
+digital bank,HDB,2025,press_mention,1
+digital bank,NAB,2025,press_mention,1
+digital bank,NAB,2026,press_mention,1
+digital bank,TPB,2019,job_posting,1
+digital banking,ACB,2026,job_posting,1
+digital banking,MBB,2024,job_posting,1
+digital banking,MBB,2025,job_posting,1
+digital banking,MBB,2026,job_posting,1
+digital banking,OCB,2021,job_posting,1
+digital banking,OCB,2022,job_posting,1
+digital banking,OCB,2023,job_posting,1
+digital banking,SHB,2023,press_mention,1
+digital banking,STB,2021,job_posting,1
+digital banking,STB,2026,job_posting,1
+digital banking,TCB,2026,job_posting,1
+digital banking,TPB,2019,job_posting,1
+digital banking,TPB,2021,job_posting,1
+digital banking,VIB,2026,job_posting,1
+digital factory,MSB,2022,job_posting,1
+digital factory,MSB,2025,job_posting,1
+digital factory,MSB,2026,job_posting,1
+digital hub,MBB,2022,press_mention,1
+digital transformation,ACB,2026,job_posting,1
+digital transformation,BID,2026,press_mention,1
+digital transformation,CTG,2025,job_posting,1
+digital transformation,MSB,2021,job_posting,1
+digital transformation,MSB,2024,job_posting,1
+digital transformation,OCB,2026,job_posting,1
+digital transformation,SHB,2026,job_posting,1
+digital transformation,TCB,2021,job_posting,1
+e-banking,BID,2017,press_mention,1
+e-banking,TPB,2019,job_posting,1
+ebanking,AGR,2024,press_mention,1
+ebanking,AGR,2026,press_mention,1
+ebanking,SHB,2019,press_mention,1
+ebanking,SHB,2020,press_mention,1
+ebanking,SHB,2026,job_posting,1
+ebanking,STB,2021,job_posting,1
+ebanking,TPB,2020,job_posting,1
+ebanking,VAB,2026,job_posting,1
+ebanking,VIB,2025,job_posting,1
+ebanking,VIB,2026,job_posting,1
+ekyc,AGR,2021,press_mention,1
+ekyc,CTG,2021,press_mention,1
+ekyc,EIB,2025,job_posting,1
+ekyc,HDB,2020,press_mention,1
+ekyc,HDB,2022,press_mention,1
+ekyc,MBB,2021,press_mention,1
+ekyc,MSB,2024,job_posting,1
+ekyc,NVB,2022,press_mention,1
+ekyc,SHB,2024,press_mention,1
+ekyc,TCB,2025,press_mention,1
+ekyc,TPB,2020,press_mention,1
+ekyc,VBB,2024,press_mention,1
+elt,ABB,2026,job_posting,1
+elt,ACB,2026,job_posting,1
+elt,CTG,2026,job_posting,1
+elt,STB,2021,job_posting,1
+elt,TCB,2026,job_posting,1
+elt,TPB,2026,job_posting,1
+elt,VAB,2026,job_posting,1
+embedded finance,MBB,2026,job_posting,1
+ethereum,VPB,2019,job_posting,1
+etl,ABB,2026,job_posting,1
+etl,ACB,2023,job_posting,1
+etl,BID,2019,job_posting,1
+etl,LPB,2026,job_posting,1
+etl,MSB,2022,job_posting,1
+etl,PGB,2025,job_posting,1
+etl,PGB,2026,job_posting,1
+etl,SHB,2026,job_posting,1
+etl,STB,2021,job_posting,1
+etl,TCB,2021,job_posting,1
+etl,TCB,2025,job_posting,1
+etl,TPB,2026,job_posting,1
+etl,VAB,2026,job_posting,1
+etl,VCB,2026,job_posting,1
+etl,VIB,2020,job_posting,1
+event-driven architecture,LPB,2026,job_posting,1
+event-driven architecture,MSB,2026,job_posting,1
+event-driven architecture,OCB,2026,job_posting,1
+event-driven architecture,VPB,2026,job_posting,1
+ewallet,VPB,2022,job_posting,1
+feature store,VAB,2026,job_posting,1
+fico,BAB,2024,press_mention,1
+fis,HDB,2020,press_mention,1
+fis,HDB,2026,job_posting,1
+fraud detection,LPB,2026,job_posting,1
+fraud detection,MBB,2026,job_posting,1
+fraud detection,SHB,2026,job_posting,1
+fraud detection,VPB,2026,job_posting,1
+gdpr,LPB,2026,job_posting,1
+gdpr,MBB,2025,job_posting,1
+gen ai,NAB,2024,press_mention,1
+genai,ACB,2026,job_posting,1
+genai,CTG,2026,job_posting,1
+genai,OCB,2026,job_posting,1
+genai,SHB,2026,job_posting,1
+genai,TCB,2025,job_posting,1
+genai,TCB,2026,job_posting,1
+genai,TPB,2026,job_posting,1
+genai,VPB,2025,job_posting,1
+genai,VPB,2025,press_mention,1
+generative ai,LPB,2026,job_posting,1
+generative ai,SHB,2026,job_posting,1
+giao dịch đáng ngờ,TPB,2026,press_mention,1
+giám sát giao dịch,VPB,2019,job_posting,1
+giải ngân trực tuyến,STB,2024,press_mention,1
+giọng nói,BID,2020,press_mention,1
+giọng nói,CTG,2026,press_mention,1
+giọng nói,MBB,2024,press_mention,1
+giọng nói,NAB,2024,press_mention,1
+giọng nói,TPB,2024,press_mention,1
+giọng nói,VCB,2025,press_mention,1
+hành trình khách hàng,ABB,2026,job_posting,1
+hành trình khách hàng,OCB,2026,job_posting,1
+hành trình khách hàng,VAB,2026,job_posting,1
+hợp kênh,BAB,2026,press_mention,1
+hợp kênh,SHB,2022,press_mention,1
+hợp kênh,SHB,2025,press_mention,1
+hợp kênh,STB,2022,press_mention,1
+installment,VIB,2019,job_posting,1
+insurtech,MBB,2021,press_mention,1
+internet banking,AGR,2020,press_mention,1
+internet banking,CTG,2016,job_posting,1
+internet banking,CTG,2021,job_posting,1
+internet banking,HDB,2019,job_posting,1
+internet banking,HDB,2020,job_posting,1
+internet banking,LPB,2026,job_posting,1
+internet banking,MBB,2026,job_posting,1
+internet banking,OCB,2025,job_posting,1
+internet banking,SHB,2016,press_mention,1
+internet banking,SHB,2022,press_mention,1
+internet banking,SHB,2024,press_mention,1
+internet banking,STB,2021,job_posting,1
+internet banking,STB,2026,job_posting,1
+internet banking,TCB,2019,job_posting,1
+internet banking,TCB,2020,job_posting,1
+internet banking,VCB,2023,press_mention,1
+internet banking,VIB,2019,job_posting,1
+internet banking,VPB,2019,press_mention,1
+iso 20022,HDB,2026,job_posting,1
+iso 20022,OCB,2026,job_posting,1
+iso 8583,SSB,2026,job_posting,1
+iso 8583,STB,2026,job_posting,1
+kho dữ liệu,CTG,2025,job_posting,1
+kho dữ liệu,LPB,2025,job_posting,1
+kho dữ liệu,MBB,2025,job_posting,1
+kho dữ liệu,MBB,2026,job_posting,1
+kho dữ liệu,SHB,2026,job_posting,1
+kho dữ liệu,STB,2025,job_posting,1
+kho dữ liệu,TCB,2026,job_posting,1
+kho dữ liệu,TPB,2021,job_posting,1
+kho dữ liệu,TPB,2026,job_posting,1
+kho dữ liệu,VCB,2026,job_posting,1
+kho dữ liệu,VIB,2020,job_posting,1
+kho dữ liệu,VIB,2026,job_posting,1
+kho dữ liệu,VPB,2026,job_posting,1
+không giấy tờ,AGR,2026,press_mention,1
+không giấy tờ,HDB,2024,press_mention,1
+kiosk,AGR,2025,press_mention,1
+kiosk,AGR,2026,press_mention,1
+kiosk,BAB,2022,press_mention,1
+kiosk,BID,2025,press_mention,1
+lakehouse,ABB,2026,job_posting,1
+lakehouse,CTG,2026,job_posting,1
+lakehouse,VAB,2026,job_posting,1
+livebank,TPB,2017,press_mention,1
+livebank,TPB,2019,job_posting,1
+livebank,TPB,2024,press_mention,1
+livebank,TPB,2026,press_mention,1
+llm,CTG,2025,job_posting,1
+llm,LPB,2026,job_posting,1
+llm,OCB,2026,job_posting,1
+llm,SHB,2026,job_posting,1
+llm,VPB,2026,job_posting,1
+loan origination system,VIB,2020,job_posting,1
+los,LPB,2026,job_posting,1
+los,MSB,2022,job_posting,1
+los,VIB,2025,job_posting,1
+los,VPB,2026,job_posting,1
+low-code,LPB,2026,job_posting,1
+low-code,VPB,2026,job_posting,1
+mdm,ABB,2026,job_posting,1
+mdm,ACB,2025,job_posting,1
+mdm,SSB,2026,job_posting,1
+metadata management,ACB,2026,job_posting,1
+metadata management,TCB,2026,job_posting,1
+metadata management,VPB,2026,job_posting,1
+mfast,SHB,2022,press_mention,1
+microservices,ABB,2026,job_posting,1
+microservices,ACB,2021,job_posting,1
+microservices,ACB,2025,job_posting,1
+microservices,HDB,2021,job_posting,1
+microservices,HDB,2023,job_posting,1
+microservices,MBB,2023,job_posting,1
+microservices,MSB,2023,job_posting,1
+microservices,MSB,2024,job_posting,1
+microservices,MSB,2025,job_posting,1
+microservices,MSB,2026,job_posting,1
+microservices,SHB,2026,job_posting,1
+microservices,STB,2021,job_posting,1
+microservices,TCB,2023,job_posting,1
+mlops,LPB,2026,job_posting,1
+mlops,OCB,2026,job_posting,1
+mlops,TCB,2025,job_posting,1
+mlops,VAB,2026,job_posting,1
+mobile banking,AGR,2019,press_mention,1
+mobile banking,AGR,2020,press_mention,1
+mobile banking,AGR,2022,press_mention,1
+mobile banking,AGR,2024,press_mention,1
+mobile banking,CTG,2016,job_posting,1
+mobile banking,CTG,2021,job_posting,1
+mobile banking,HDB,2019,job_posting,1
+mobile banking,HDB,2020,job_posting,1
+mobile banking,LPB,2026,job_posting,1
+mobile banking,NAB,2026,press_mention,1
+mobile banking,SHB,2021,press_mention,1
+mobile banking,SHB,2026,press_mention,1
+mobile banking,STB,2021,job_posting,1
+mobile banking,VAB,2026,job_posting,1
+mobile banking,VCB,2020,press_mention,1
+mobile banking,VCB,2024,press_mention,1
+mobile banking,VIB,2026,job_posting,1
+momo,AGR,2019,press_mention,1
+momo,BAB,2020,press_mention,1
+momo,BAB,2026,press_mention,1
+momo,MBB,2025,press_mention,1
+momo,NAB,2021,press_mention,1
+momo,NAB,2022,press_mention,1
+momo,NVB,2025,press_mention,1
+momo,SHB,2019,press_mention,1
+money lover,VCB,2016,press_mention,1
+mpos,TPB,2020,job_posting,1
+mpos,TPB,2021,job_posting,1
+mpos,VIB,2019,job_posting,1
+mua trước trả sau,TPB,2025,press_mention,1
+mua trước trả sau,VPB,2024,press_mention,1
+mua trước trả sau,VPB,2025,press_mention,1
+mulesoft,HDB,2026,job_posting,1
+mã qr,AGR,2023,press_mention,1
+mã qr,BID,2020,press_mention,1
+mã qr,BID,2024,press_mention,1
+mã qr,CTG,2020,press_mention,1
+mã qr,CTG,2022,press_mention,1
+mã qr,KLB,2025,press_mention,1
+mã qr,NAB,2024,press_mention,1
+mã qr,NVB,2025,press_mention,1
+mã qr,STB,2024,press_mention,1
+mã qr,TCB,2023,press_mention,1
+mã qr,TPB,2020,job_posting,1
+mã qr,VCB,2019,press_mention,1
+mã qr,VCB,2026,press_mention,1
+mã qr,VPB,2025,press_mention,1
+mô hình chấm điểm,MBB,2026,job_posting,1
+mở tài khoản trực tuyến,STB,2025,press_mention,1
+napas,AGR,2023,press_mention,1
+napas,BAB,2021,press_mention,1
+napas,BID,2025,press_mention,1
+napas,CTG,2020,press_mention,1
+napas,CTG,2023,press_mention,1
+napas,HDB,2024,press_mention,1
+napas,NAB,2024,press_mention,1
+napas,NVB,2026,press_mention,1
+napas,STB,2022,press_mention,1
+napas,STB,2023,press_mention,1
+napas,STB,2024,press_mention,1
+napas,VAB,2026,job_posting,1
+nghị định 13,MBB,2025,job_posting,1
+ngân hàng số,AGR,2019,press_mention,1
+ngân hàng số,BAB,2026,press_mention,1
+ngân hàng số,BID,2018,press_mention,1
+ngân hàng số,HDB,2020,press_mention,1
+ngân hàng số,HDB,2021,job_posting,1
+ngân hàng số,KLB,2026,press_mention,1
+ngân hàng số,MBB,2023,job_posting,1
+ngân hàng số,MBB,2024,job_posting,1
+ngân hàng số,MBB,2024,press_mention,1
+ngân hàng số,MBB,2025,job_posting,1
+ngân hàng số,MBB,2026,job_posting,1
+ngân hàng số,NAB,2023,press_mention,1
+ngân hàng số,NVB,2023,press_mention,1
+ngân hàng số,OCB,2026,job_posting,1
+ngân hàng số,SHB,2023,press_mention,1
+ngân hàng số,SHB,2024,press_mention,1
+ngân hàng số,SHB,2024,recruitment_notice,1
+ngân hàng số,SHB,2026,job_posting,1
+ngân hàng số,STB,2020,press_mention,1
+ngân hàng số,STB,2021,job_posting,1
+ngân hàng số,STB,2023,job_posting,1
+ngân hàng số,STB,2023,press_mention,1
+ngân hàng số,STB,2025,press_mention,1
+ngân hàng số,TCB,2022,press_mention,1
+ngân hàng số,TCB,2023,press_mention,1
+ngân hàng số,TPB,2016,press_mention,1
+ngân hàng số,TPB,2017,job_posting,1
+ngân hàng số,TPB,2017,press_mention,1
+ngân hàng số,TPB,2019,job_posting,1
+ngân hàng số,TPB,2019,press_mention,1
+ngân hàng số,TPB,2022,press_mention,1
+ngân hàng số,TPB,2025,job_posting,1
+ngân hàng số,VAB,2026,job_posting,1
+ngân hàng số,VBB,2022,press_mention,1
+ngân hàng số,VCB,2016,press_mention,1
+ngân hàng số,VIB,2019,job_posting,1
+ngân hàng số,VIB,2020,job_posting,1
+ngân hàng số,VIB,2020,press_mention,1
+ngân hàng số,VIB,2025,job_posting,1
+ngân hàng số,VIB,2026,job_posting,1
+ngân hàng số,VPB,2016,press_mention,1
+ngân hàng số,VPB,2021,press_mention,1
+nhận diện khuôn mặt,CTG,2020,press_mention,1
+nhận diện khuôn mặt,TPB,2020,press_mention,1
+nlp,ACB,2019,job_posting,1
+nlp,CTG,2026,job_posting,1
+nlp,LPB,2026,job_posting,1
+nlp,TCB,2026,job_posting,1
+no-code,VPB,2026,job_posting,1
+nền tảng giao dịch,SHB,2022,press_mention,1
+nền tảng giao dịch,VPB,2025,job_posting,1
+oauth2,MBB,2025,job_posting,1
+oauth2,OCB,2026,job_posting,1
+oauth2,STB,2026,job_posting,1
+oauth2,TCB,2026,job_posting,1
+oauth2,VPB,2026,job_posting,1
+ocr,ACB,2026,job_posting,1
+ocr,MBB,2026,job_posting,1
+open api,ABB,2026,job_posting,1
+open api,AGR,2024,press_mention,1
+open api,AGR,2025,press_mention,1
+open api,BID,2023,press_mention,1
+open api,BID,2024,press_mention,1
+open api,HDB,2021,job_posting,1
+open api,HDB,2023,job_posting,1
+open api,HDB,2025,job_posting,1
+open api,HDB,2026,job_posting,1
+open api,MSB,2022,job_posting,1
+open api,OCB,2025,job_posting,1
+open api,OCB,2026,job_posting,1
+open api,TPB,2021,press_mention,1
+open api,VCB,2025,press_mention,1
+open banking,ABB,2026,job_posting,1
+open banking,BID,2024,press_mention,1
+open banking,CTG,2023,press_mention,1
+open banking,TPB,2024,press_mention,1
+open banking,VPB,2023,press_mention,1
+openid connect,MSB,2026,job_posting,1
+payment gateway,HDB,2019,job_posting,1
+payment gateway,HDB,2020,job_posting,1
+payment hub,LPB,2026,job_posting,1
+payment orchestration,OCB,2026,job_posting,1
+pci dss,HDB,2026,job_posting,1
+pci dss,OCB,2026,job_posting,1
+pci dss,STB,2024,press_mention,1
+pci dss,TCB,2020,job_posting,1
+pci dss,TPB,2026,job_posting,1
+pci dss,VBB,2023,press_mention,1
+pci dss,VBB,2026,job_posting,1
+phát hiện bất thường,SHB,2026,job_posting,1
+phát hiện gian lận,LPB,2026,job_posting,1
+phân khúc khách hàng,BID,2024,press_mention,1
+phân khúc khách hàng,EIB,2025,job_posting,1
+phân khúc khách hàng,MSB,2021,job_posting,1
+phân khúc khách hàng,SHB,2017,press_mention,1
+phân khúc khách hàng,VAB,2026,job_posting,1
+phân khúc khách hàng,VCB,2024,press_mention,1
+phòng chống rửa tiền,MBB,2026,job_posting,1
+phòng chống rửa tiền,NVB,2026,job_posting,1
+phòng chống rửa tiền,SSB,2026,job_posting,1
+phòng chống rửa tiền,TCB,2026,job_posting,1
+pki,SSB,2026,job_posting,1
+pki,VPB,2026,job_posting,1
+private banking,BID,2022,press_mention,1
+private banking,BID,2023,press_mention,1
+private banking,BID,2026,press_mention,1
+qr code,BID,2023,press_mention,1
+qr code,CTG,2023,press_mention,1
+qr code,VCB,2018,press_mention,1
+quản lý tài sản,AGR,2021,press_mention,1
+quản lý tài sản,CTG,2026,press_mention,1
+quản lý tài sản,MBB,2025,job_posting,1
+quản lý tài sản,OCB,2026,job_posting,1
+quản lý tài sản,TCB,2019,job_posting,1
+quản lý tài sản,TPB,2021,job_posting,1
+quản lý tài sản,VPB,2019,job_posting,1
+quản trị dữ liệu,ABB,2026,job_posting,1
+quản trị dữ liệu,ACB,2025,job_posting,1
+quản trị dữ liệu,AGR,2026,press_mention,1
+quản trị dữ liệu,HDB,2026,job_posting,1
+quản trị dữ liệu,MSB,2024,job_posting,1
+quản trị dữ liệu,SSB,2026,job_posting,1
+quản trị dữ liệu,TCB,2019,job_posting,1
+quản trị dữ liệu,TCB,2026,job_posting,1
+quản trị dữ liệu,TCB,2026,press_mention,1
+quản trị dữ liệu,VAB,2026,job_posting,1
+quản trị dữ liệu,VCB,2026,job_posting,1
+quản trị dữ liệu,VPB,2026,job_posting,1
+rag,ACB,2026,job_posting,1
+rag,HDB,2026,job_posting,1
+rag,LPB,2026,job_posting,1
+rag,OCB,2026,job_posting,1
+rag,TCB,2025,job_posting,1
+rag,VPB,2026,job_posting,1
+regtech,MBB,2022,press_mention,1
+remittance,TCB,2026,job_posting,1
+rpa,CTG,2025,job_posting,1
+rpa,TCB,2020,job_posting,1
+rpa,TCB,2023,job_posting,1
+samsung pay,BID,2017,press_mention,1
+samsung pay,STB,2017,press_mention,1
+self-service,ACB,2026,job_posting,1
+self-service,VAB,2026,job_posting,1
+self-service,VPB,2026,job_posting,1
+sendo,CTG,2020,press_mention,1
+shopeepay,TCB,2025,press_mention,1
+sinh trắc học,BID,2024,press_mention,1
+sinh trắc học,KLB,2026,press_mention,1
+sinh trắc học,MBB,2024,press_mention,1
+sinh trắc học,NAB,2024,press_mention,1
+sinh trắc học,SHB,2026,press_mention,1
+sinh trắc học,STB,2024,press_mention,1
+sinh trắc học,TCB,2024,press_mention,1
+sinh trắc học,VPB,2024,press_mention,1
+siêu ứng dụng,NVB,2025,press_mention,1
+siêu ứng dụng,VCB,2021,press_mention,1
+smart contract,VPB,2019,job_posting,1
+smartpay,VPB,2020,press_mention,1
+smartpay,VPB,2026,job_posting,1
+smartpay,VPB,2026,press_mention,1
+smartvista,LPB,2026,job_posting,1
+smartvista,OCB,2026,job_posting,1
+smartvista,TPB,2020,job_posting,1
+smartvista,VIB,2019,job_posting,1
+softpos,TCB,2024,press_mention,1
+stp,MSB,2023,job_posting,1
+str,MBB,2026,job_posting,1
+stress testing,SHB,2026,job_posting,1
+super app,BID,2025,press_mention,1
+super app,MSB,2024,job_posting,1
+suspicious transaction,MBB,2026,job_posting,1
+swift gpi,AGR,2021,press_mention,1
+swift gpi,STB,2021,press_mention,1
+temenos,AGR,2023,press_mention,1
+temenos,MBB,2026,job_posting,1
+temenos,MSB,2021,job_posting,1
+temenos,MSB,2022,job_posting,1
+temenos,OCB,2025,job_posting,1
+temenos,SHB,2023,press_mention,1
+temenos,SSB,2026,job_posting,1
+temenos,STB,2022,press_mention,1
+thanh toán không tiếp xúc,NAB,2023,press_mention,1
+thanh toán không tiếp xúc,STB,2017,press_mention,1
+thanh toán không tiếp xúc,STB,2025,press_mention,1
+thanh toán không tiếp xúc,TPB,2017,press_mention,1
+thanh toán không tiếp xúc,VPB,2026,press_mention,1
+thanh toán qr,BID,2023,press_mention,1
+thanh toán qr,KLB,2020,press_mention,1
+thanh toán qr,NAB,2020,press_mention,1
+thanh toán qr,STB,2019,press_mention,1
+thanh toán qr,STB,2024,press_mention,1
+thanh toán qr,TPB,2026,press_mention,1
+thanh toán xuyên biên giới,CTG,2024,press_mention,1
+thanh toán xuyên biên giới,NAB,2023,press_mention,1
+thanh toán xuyên biên giới,NVB,2025,press_mention,1
+thanh toán xuyên biên giới,VPB,2026,press_mention,1
+thought machine,HDB,2022,press_mention,1
+thông tin tín dụng,NAB,2024,press_mention,1
+thông tin tín dụng,TPB,2025,press_mention,1
+thông tư 09,SSB,2026,job_posting,1
+tima,NAB,2019,press_mention,1
+tima,NAB,2021,press_mention,1
+tima,NVB,2019,press_mention,1
+timo,NAB,2026,press_mention,1
+timo,STB,2026,press_mention,1
+timo,TPB,2025,press_mention,1
+timo,VCB,2020,press_mention,1
+timo,VCB,2021,press_mention,1
+timo,VPB,2016,press_mention,1
+timo,VPB,2026,press_mention,1
+tokenization,MBB,2025,job_posting,1
+tokenization,MBB,2026,job_posting,1
+trading platform,VPB,2026,job_posting,1
+transaction monitoring,MBB,2026,job_posting,1
+transaction monitoring,VPB,2026,job_posting,1
+trusting social,TPB,2026,press_mention,1
+trả góp,HDB,2024,press_mention,1
+trả góp,NAB,2023,press_mention,1
+trả góp,STB,2017,press_mention,1
+trả góp,STB,2021,press_mention,1
+trả góp,VIB,2022,job_posting,1
+trả góp,VPB,2023,press_mention,1
+trợ lý ảo,BAB,2025,press_mention,1
+trợ lý ảo,KLB,2025,press_mention,1
+trợ lý ảo,LPB,2026,job_posting,1
+tài sản số,BAB,2026,press_mention,1
+tài sản số,BID,2025,press_mention,1
+tài sản số,TCB,2025,press_mention,1
+tài sản số,TCB,2026,press_mention,1
+tư vấn tự động,LPB,2026,job_posting,1
+tự động hóa quy trình,ACB,2023,job_posting,1
+tự động hóa quy trình,CTG,2024,press_mention,1
+tự động hóa quy trình,CTG,2026,job_posting,1
+tự động hóa quy trình,LPB,2026,job_posting,1
+tự động hóa quy trình,MBB,2026,job_posting,1
+tự động hóa quy trình,MSB,2025,job_posting,1
+tự động hóa quy trình,MSB,2026,job_posting,1
+ui/ux,ACB,2025,job_posting,1
+ui/ux,HDB,2021,job_posting,1
+ui/ux,HDB,2022,job_posting,1
+ui/ux,MBB,2025,job_posting,1
+ui/ux,MSB,2022,job_posting,1
+ui/ux,SHB,2026,job_posting,1
+ui/ux,STB,2023,job_posting,1
+vietqr,AGR,2022,press_mention,1
+vietqr,BAB,2021,press_mention,1
+vietqr,BID,2023,press_mention,1
+vietqr,NAB,2021,press_mention,1
+vietqr,NAB,2023,press_mention,1
+vietqr,OCB,2026,job_posting,1
+vietqr,SHB,2022,press_mention,1
+vietqr,STB,2023,press_mention,1
+viettel money,VPB,2023,press_mention,1
+vneid,BID,2026,press_mention,1
+vneid,CTG,2024,press_mention,1
+vneid,CTG,2025,press_mention,1
+vneid,HDB,2025,press_mention,1
+vneid,MBB,2026,press_mention,1
+vneid,NVB,2024,press_mention,1
+vneid,NVB,2025,press_mention,1
+vneid,SHB,2026,press_mention,1
+vneid,TCB,2024,press_mention,1
+vneid,TPB,2024,press_mention,1
+vneid,VCB,2024,press_mention,1
+vneid,VCB,2025,press_mention,1
+vnpay,AGR,2025,press_mention,1
+vnpay,BAB,2021,press_mention,1
+vnpay,CTG,2026,press_mention,1
+vnpay,NAB,2021,press_mention,1
+vnpay,SHB,2021,press_mention,1
+vnpay,STB,2026,press_mention,1
+vnpay,VBB,2025,press_mention,1
+vnpay,VBB,2026,press_mention,1
+vnpay,VPB,2026,press_mention,1
+voicebot,ACB,2026,job_posting,1
+voicebot,CTG,2026,press_mention,1
+voicebot,VPB,2026,job_posting,1
+vtm,TPB,2019,job_posting,1
+vân tay,TPB,2019,press_mention,1
+vân tay,VBB,2024,press_mention,1
+vân tay,VCB,2019,press_mention,1
+vân tay,VPB,2023,press_mention,1
+ví điện tử,ABB,2026,job_posting,1
+ví điện tử,ACB,2025,job_posting,1
+ví điện tử,BAB,2020,press_mention,1
+ví điện tử,BAB,2024,press_mention,1
+ví điện tử,BAB,2026,press_mention,1
+ví điện tử,HDB,2021,job_posting,1
+ví điện tử,HDB,2021,press_mention,1
+ví điện tử,NAB,2022,press_mention,1
+ví điện tử,SGB,2023,press_mention,1
+ví điện tử,SHB,2019,press_mention,1
+ví điện tử,STB,2020,press_mention,1
+ví điện tử,STB,2021,job_posting,1
+ví điện tử,STB,2024,press_mention,1
+ví điện tử,VAB,2026,job_posting,1
+ví điện tử,VPB,2020,press_mention,1
+way4,MBB,2023,job_posting,1
+way4,MSB,2021,job_posting,1
+way4,VIB,2019,job_posting,1
+way4,VPB,2026,job_posting,1
+wealth management,VPB,2026,job_posting,1
+workflow automation,ACB,2026,job_posting,1
+workflow automation,CTG,2026,job_posting,1
+workflow automation,LPB,2026,job_posting,1
+workflow automation,OCB,2026,job_posting,1
+workflow automation,SHB,2026,job_posting,1
+wso2,STB,2026,job_posting,1
+xử lý ngôn ngữ tự nhiên,LPB,2026,job_posting,1
+xử lý ngôn ngữ tự nhiên,TPB,2026,job_posting,1
+zalopay,AGR,2019,press_mention,1
+zalopay,STB,2022,press_mention,1
+zalopay,VCB,2025,press_mention,1
+zalopay,VPB,2025,press_mention,1
+đa kênh,CTG,2021,press_mention,1
+đa kênh,CTG,2026,press_mention,1
+đa kênh,HDB,2026,job_posting,1
+định danh số,AGR,2025,press_mention,1

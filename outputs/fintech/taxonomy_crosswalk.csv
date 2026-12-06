@@ -1,0 +1,100 @@
+﻿technology_id,source,source_term
+T01,keyword_hits_raw,ngân hàng số
+T02,keyword_hits_raw,internet banking
+T03,keyword_hits_raw,mobile banking
+T05,keyword_hits_raw,QR code/VietQR
+T06,keyword_hits_raw,ví điện tử
+T07,keyword_hits_raw,thanh toán không dùng tiền mặt
+T07,keyword_hits_raw,thanh toán di động
+T07,keyword_hits_raw,thẻ không tiếp xúc/NFC
+T07,keyword_hits_raw,cổng thanh toán
+T07,keyword_hits_raw,thanh toán xuyên biên giới
+T07,keyword_hits_raw,Napas/liên ngân hàng
+T08,keyword_hits_raw,AI/trí tuệ nhân tạo
+T09,keyword_hits_raw,machine learning
+T10,keyword_hits_raw,chatbot/trợ lý ảo
+T11,keyword_hits_raw,big data
+T11,keyword_hits_raw,data analytics/phân tích dữ liệu
+T12,keyword_hits_raw,cloud
+T13,keyword_hits_raw,core banking
+T15,keyword_hits_raw,blockchain
+T15,keyword_hits_raw,tài sản mã hóa/CBDC
+T16,keyword_hits_raw,an ninh mạng
+T17,keyword_hits_raw,eKYC
+T18,keyword_hits_raw,sinh trắc học
+T18,keyword_hits_raw,VNeID/căn cước điện tử
+T19,keyword_hits_raw,OCR
+T20,keyword_hits_raw,RPA/tự động hóa
+T21,keyword_hits_raw,open banking
+T21,keyword_hits_raw,API
+T22,keyword_hits_raw,hệ sinh thái số
+T22,keyword_hits_raw,hệ sinh thái (chung)
+T22,keyword_hits_raw,omnichannel/đa kênh
+T23,keyword_hits_raw,fintech
+T23,keyword_hits_raw,hợp tác fintech/startup
+T23,keyword_hits_raw,sandbox
+T23,keyword_hits_raw,đổi mới sáng tạo
+T24,keyword_hits_raw,cho vay trực tuyến/số
+T24,keyword_hits_raw,P2P/BNPL
+T24,keyword_hits_raw,robo-advisor/tư vấn số
+T24,keyword_hits_raw,tài chính toàn diện
+T25,keyword_hits_raw,chuyển đổi số
+T01,fintech_raw_dataset,Digital Banking
+T04,fintech_raw_dataset,Smart Kiosk & LiveBank
+T05,fintech_raw_dataset,QR Payment & VietQR
+T06,fintech_raw_dataset,E-Wallet
+T07,fintech_raw_dataset,Cashless & Digital Payment
+T07,fintech_raw_dataset,Contactless & NFC
+T07,fintech_raw_dataset,Cross-Border Digital Payment
+T08,fintech_raw_dataset,Artificial Intelligence & Machine Learning
+T08,fintech_raw_dataset,Generative AI & LLM
+T10,fintech_raw_dataset,Chatbot & Virtual Assistant
+T11,fintech_raw_dataset,Big Data & Data Lake
+T12,fintech_raw_dataset,Cloud Computing
+T13,fintech_raw_dataset,Core Banking & Microservices
+T15,fintech_raw_dataset,Blockchain & Smart Contract
+T15,fintech_raw_dataset,CBDC & Digital Assets
+T16,fintech_raw_dataset,Cybersecurity & RegTech
+T17,fintech_raw_dataset,eKYC
+T17,fintech_raw_dataset,Digital Onboarding
+T18,fintech_raw_dataset,Biometrics & VNeID
+T19,fintech_raw_dataset,RPA & OCR Automation
+T20,fintech_raw_dataset,RPA & OCR Automation
+T21,fintech_raw_dataset,Open Banking
+T21,fintech_raw_dataset,Open API
+T21,fintech_raw_dataset,Banking as a Service (BaaS)
+T21,fintech_raw_dataset,Embedded Finance
+T22,fintech_raw_dataset,Super App & Digital Ecosystem
+T22,fintech_raw_dataset,Omnichannel
+T22,fintech_raw_dataset,Fintech Ecosystem & Partnership
+T23,fintech_raw_dataset,Regulatory Sandbox
+T24,fintech_raw_dataset,Digital Lending
+T24,fintech_raw_dataset,BNPL & P2P Lending
+T24,fintech_raw_dataset,Automated Credit Scoring
+T24,fintech_raw_dataset,WealthTech & Robo-Advisor
+T25,fintech_raw_dataset,Digital Transformation
+T01,Tu_dien_Keyword,Ngan_hang_so
+T02,Tu_dien_Keyword,Internet_Banking
+T03,Tu_dien_Keyword,Mobile_Banking
+T04,Tu_dien_Keyword,Ngan_hang_tu_dong
+T05,Tu_dien_Keyword,QR_Code
+T06,Tu_dien_Keyword,Vi_dien_tu
+T07,Tu_dien_Keyword,Thanh_toan_so
+T08,Tu_dien_Keyword,AI_Tri_tue_nhan_tao
+T09,Tu_dien_Keyword,Machine_Learning
+T10,Tu_dien_Keyword,Chatbot_Tro_ly_ao
+T11,Tu_dien_Keyword,Big_Data
+T12,Tu_dien_Keyword,Cloud_Dam_may
+T13,Tu_dien_Keyword,Core_Banking_Hien_dai
+T14,Tu_dien_Keyword,IoT
+T15,Tu_dien_Keyword,Blockchain
+T16,Tu_dien_Keyword,An_ninh_mang
+T17,Tu_dien_Keyword,eKYC
+T18,Tu_dien_Keyword,Sinh_trac_hoc
+T19,Tu_dien_Keyword,Chu_ky_so_OCR
+T20,Tu_dien_Keyword,RPA_Tu_dong_hoa
+T21,Tu_dien_Keyword,Open_Banking_API
+T22,Tu_dien_Keyword,He_sinh_thai_so
+T23,Tu_dien_Keyword,Fintech
+T24,Tu_dien_Keyword,Tin_dung_so
+T25,Tu_dien_Keyword,Chuyen_doi_so
