@@ -30,7 +30,12 @@ logging.basicConfig(
               logging.StreamHandler(sys.stdout)])
 log = logging.getLogger("panel")
 YEARS = CFG["panel"]["years"]
-OBSERVED = {"FINTECH_FOUND", "NO_FINTECH", "DEGRADED"}
+NEWS_YEARS = set(CFG["panel"]["news_only_years"])
+# A cell is "observed" when its instrument actually looked at that bank-year.
+# NEWS_ONLY qualifies: press coverage for 2026 exists and was searched with the same
+# keyword dictionary. What differs is the INSTRUMENT, carried as `source_regime`,
+# not whether the cell was observed.
+OBSERVED = {"FINTECH_FOUND", "NO_FINTECH", "DEGRADED", "NEWS_ONLY"}
 
 
 def main() -> None:
@@ -40,6 +45,7 @@ def main() -> None:
     ev = pd.read_csv(ROOT / "outputs/fintech/fintech_evidence.csv")
     cov = pd.read_csv(ROOT / "outputs/audit/report_coverage.csv")
     bm = pd.read_csv(ROOT / "outputs/audit/bank_master.csv")
+    xw = pd.read_csv(ROOT / "outputs/fintech/taxonomy_crosswalk.csv")
 
     col2tid = tax.set_index("source_a_column").technology_id.to_dict()
 
@@ -49,6 +55,30 @@ def main() -> None:
     m["technology_id"] = m.source_a_column.map(col2tid)
     m = m.rename(columns={"Ma_CK": "bank_id", "Nam": "year"})
     m["mention_count"] = pd.to_numeric(m.mention_count, errors="coerce").fillna(0)
+
+    # --- news-measured years (2026): the mention layer comes from press coverage ---
+    # Source A has no rows at all for a fiscal year whose annual reports do not exist
+    # yet, so the counts are read from `bank_year_keywords` and mapped onto the same
+    # 25-technology axis via the taxonomy crosswalk. 21 of its 33 canonical keywords
+    # appear in 2026, reaching 17 of the 25 technologies; the other 8 technologies are
+    # genuinely unobservable from press coverage and are recorded as NaN, not 0.
+    if NEWS_YEARS:
+        fr = pd.ExcelFile(ROOT / CFG["sources"]["fintech_raw"])
+        nw = fr.parse("bank_year_keywords")
+        nw = nw[(nw.source_group == "NEWS") & (nw.year.isin(NEWS_YEARS))]
+        k2t = (xw[xw.source == "fintech_raw_dataset"]
+               .set_index("source_term").technology_id.to_dict())
+        nw["technology_id"] = nw.keyword_canonical.map(k2t)
+        assert nw.technology_id.notna().all(), "unmapped 2026 news keyword"
+        nm = (nw.groupby(["ticker", "year", "technology_id"]).total_mentions.sum()
+                .reset_index()
+                .rename(columns={"ticker": "bank_id", "total_mentions": "mention_count"}))
+        # technologies that press coverage can reach at all in these years
+        NEWS_REACHABLE = sorted(nw.technology_id.unique())
+        m = pd.concat([m[~m.year.isin(NEWS_YEARS)],
+                       nm.assign(source_a_column=None)], ignore_index=True)
+    else:
+        NEWS_REACHABLE = []
 
     # --- complete grid: every bank x year x technology must exist ---
     grid = pd.MultiIndex.from_product(
@@ -62,6 +92,13 @@ def main() -> None:
                      "extraction_method", "has_sentence_evidence"]],
                 on=["bank_id", "year"], how="left")
     p["observed"] = p.coverage_state.isin(OBSERVED)
+    p["source_regime"] = np.where(p.year.isin(NEWS_YEARS), "news", "report")
+    # In a news-measured year, only the technologies press coverage can express are
+    # observable. The rest are NaN: a technology absent from the news is not evidence
+    # the bank did not disclose it - no disclosure document exists to check.
+    if NEWS_YEARS:
+        unreachable = p.year.isin(NEWS_YEARS) & ~p.technology_id.isin(NEWS_REACHABLE)
+        p.loc[unreachable, "observed"] = False
 
     # mentioned: 0/1/NaN driven by observability
     p["mention_count"] = p.mention_count.where(p.observed)
@@ -108,7 +145,8 @@ def main() -> None:
     p["evidence_layer_observed"] = ec
 
     cols = ["bank_id", "bank_name", "year", "technology_id", "technology_name",
-            "technology_category", "is_umbrella", "coverage_state", "observed",
+            "technology_category", "is_umbrella", "coverage_state", "source_regime",
+            "observed",
             "evidence_layer_observed", "extraction_method", "total_words",
             "mentioned", "mention_count", "mentions_per_1k_words",
             "implemented", "planned", "negated", "confidence",
@@ -158,9 +196,18 @@ def main() -> None:
     (OUT / "panel_summary.md").write_text("\n".join(L), encoding="utf-8")
 
     # ---- self-checks ----
-    assert len(p) == nb * ny * nt == 27 * 10 * 25, f"grid incomplete: {len(p)}"
+    assert len(p) == nb * ny * nt == 27 * len(YEARS) * 25, f"grid incomplete: {len(p)}"
     assert not p.duplicated(["bank_id", "year", "technology_id"]).any()
-    assert p.mentioned.isna().sum() == 2 * nt, "exactly 2 uncollected bank-years"
+    # NaN budget: 2 uncollected report bank-years (all 25 technologies), plus, in each
+    # news-measured year, the technologies press coverage cannot express for 27 banks.
+    n_unreach = nt - len(NEWS_REACHABLE)
+    expected_nan = 2 * nt + len(NEWS_YEARS) * 27 * n_unreach
+    assert p.mentioned.isna().sum() == expected_nan, (
+        f"NaN count {p.mentioned.isna().sum()} != expected {expected_nan}")
+    if NEWS_YEARS:
+        assert (p.loc[p.year.isin(NEWS_YEARS), "source_regime"] == "news").all()
+        # a news year must never masquerade as report-measured evidence
+        assert p.loc[p.year.isin(NEWS_YEARS), "implemented"].isna().all(),             "news years carry no implementation evidence"
     assert p.loc[p.mentioned == 1, "mention_count"].min() > 0
     assert p.loc[p.observed & (p.mention_count == 0), "mentioned"].eq(0).all()
     assert p.loc[~p.evidence_layer_observed, "implemented"].isna().all(), \

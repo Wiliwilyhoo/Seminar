@@ -1,35 +1,38 @@
 ﻿check,specification,first_year_value,last_year_value,kendall_tau,p_value,trend,note
-R0_baseline,"Jaccard, mention layer, all 27 banks, all 25 technologies",0.31419,0.53768,0.82222,0.00036,increasing,the headline specification
-R1_measure,mean jaccard,0.31419,0.53768,0.82222,0.00036,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
-R1_measure,mean idf_jaccard,0.24889,0.47936,0.91111,3e-05,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
-R1_measure,mean cosine,0.54203,0.81546,0.82222,0.00036,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
-R1_measure,mean weighted_jaccard,0.20082,0.37675,0.91111,3e-05,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
-R2_construct,"weighted density, A_mention",0.31419,0.53768,0.82222,0.00036,increasing,A_matched199 isolates construct from sample
-R2_construct,"weighted density, A_matched199",0.26824,0.58181,0.73333,0.00221,increasing,A_matched199 isolates construct from sample
-R2_construct,"weighted density, B_implementation",0.05238,0.42911,0.86667,0.00012,increasing,A_matched199 isolates construct from sample
-R3_threshold,"absolute=0.3, binary density",0.53538,0.93447,0.86667,0.00012,increasing,
-R3_threshold,"absolute=0.4, binary density",0.36923,0.78063,0.73333,0.00221,increasing,
-R3_threshold,"absolute=0.5, binary density",0.25538,0.63248,0.77778,0.00095,increasing,
-R3_threshold,"absolute=0.6, binary density",0.08923,0.35897,0.86667,0.00012,increasing,
-R3_threshold,"percentile=50.0, binary density",0.51385,0.51282,0.13484,0.59001,flat,
-R3_threshold,"percentile=60.0, binary density",0.36923,0.41026,0.55556,0.02861,increasing,
-R3_threshold,"percentile=70.0, binary density",0.28308,0.31909,0.42222,0.10831,flat,
-R3_threshold,"percentile=75.0, binary density",0.25538,0.25926,0.046,0.85592,flat,
-R3_threshold,"percentile=80.0, binary density",0.25538,0.20513,-0.40452,0.106,flat,
-R3_threshold,"percentile=90.0, binary density",0.08923,0.10826,0.31463,0.20867,flat,
-R3_threshold,"topk=3.0, binary density",0.16923,0.17949,0.53936,0.03114,increasing,
-R3_threshold,"topk=4.0, binary density",0.21538,0.23932,0.70473,0.00519,increasing,
-R3_threshold,"topk=5.0, binary density",0.27692,0.30199,0.6,0.01667,increasing,
-R3_threshold,"topk=6.0, binary density",0.32923,0.35897,0.6742,0.00706,increasing,
-R4_missing_reports,"drop banks with any non-clean year (EIB, PGB, SGB, VBB)",0.35759,0.56639,0.86667,0.00012,increasing,"4 banks dropped, 23 retained"
-R4_missing_reports,"complete-case years only (drop 2016, 2017)",,0.53768,0.78571,0.00551,increasing,VBB 2016 and PGB 2017 are the only uncollected cells
-R5_prevalence,"drop umbrella technologies (T23 Fintech, T25 Chuyen_doi_so)",0.3358,0.52206,0.77778,0.00095,increasing,
-R5_prevalence,drop ubiquitous (prevalence>0.75),0.21822,0.48356,0.86667,0.00012,increasing,
-R5_prevalence,informative band only (0.15<=prevalence<=0.75),0.21822,0.49374,0.91111,3e-05,increasing,
-R5_prevalence,IDF-weighted Jaccard (down-weights ubiquitous),0.28533,0.49112,0.86667,0.00012,increasing,
-R6_taxonomy,aggregate to 11 categories instead of 25 technologies,0.38062,0.78142,0.86667,0.00012,increasing,coarser axis; a technology counts if any member is mentioned
-R6_taxonomy,leave-one-technology-out (25 runs): min tau,0.31419,0.54492,0.73333,0.00221,increasing,tau range across all 25 drops: 0.733 to 0.911; all p<0.05: True
-R7_ocr,drop all OCR-extracted bank-years (70 of 270),0.41356,0.55653,0.68889,0.00469,increasing,OCR docs average 27.3k words vs 58.0k for text-layer docs
-R7_ocr,drop banks with a DEGRADED year (SGB),0.34037,0.55948,0.73333,0.00221,increasing,
-R8_volume,long documents only (>= median 45456 words),0.44574,0.63845,0.91111,3e-05,increasing,tests whether the trend is an artefact of growing report length
-R8_volume,short documents only (< median words),0.26043,0.47014,0.64444,0.00915,increasing,
+R0_baseline,"Jaccard, mention layer, all 27 banks, all 25 technologies",0.31419,0.27362,0.49091,0.04053,increasing,the headline specification
+R1_measure,mean jaccard,0.31419,0.27362,0.49091,0.04053,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
+R1_measure,mean idf_jaccard,0.24889,0.21409,0.56364,0.01654,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
+R1_measure,mean cosine,0.54203,,0.82222,0.00036,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
+R1_measure,mean weighted_jaccard,0.20082,,0.91111,3e-05,increasing,"cosine/weighted use length-normalised intensity, not binary presence"
+R2_construct,"weighted density, A_mention",0.31419,0.27284,0.49091,0.04053,increasing,A_matched199 isolates construct from sample
+R2_construct,"weighted density, A_matched199",0.26824,,0.73333,0.00221,increasing,A_matched199 isolates construct from sample
+R2_construct,"weighted density, B_implementation",0.05238,,0.86667,0.00012,increasing,A_matched199 isolates construct from sample
+R3_threshold,"absolute=0.3, binary density",0.53538,0.45014,0.52727,0.02638,increasing,
+R3_threshold,"absolute=0.4, binary density",0.36923,0.2906,0.41818,0.08656,flat,
+R3_threshold,"absolute=0.5, binary density",0.25538,0.18519,0.45455,0.06017,flat,
+R3_threshold,"absolute=0.6, binary density",0.08923,0.06838,0.56364,0.01654,increasing,
+R3_threshold,"percentile=50.0, binary density",0.51385,0.43875,-0.0734,0.75478,flat,
+R3_threshold,"percentile=60.0, binary density",0.36923,0.33048,0.27273,0.28297,flat,
+R3_threshold,"percentile=70.0, binary density",0.28308,0.23647,0.16364,0.54226,flat,
+R3_threshold,"percentile=75.0, binary density",0.25538,0.19373,-0.14959,0.5288,flat,
+R3_threshold,"percentile=80.0, binary density",0.25538,0.18519,-0.51378,0.02878,decreasing,
+R3_threshold,"percentile=90.0, binary density",0.08923,0.09117,0.1101,0.63941,flat,
+R3_threshold,"topk=3.0, binary density",0.16923,0.1567,0.25689,0.2743,flat,
+R3_threshold,"topk=4.0, binary density",0.21538,0.20798,0.426,0.07162,flat,
+R3_threshold,"topk=5.0, binary density",0.27692,0.25356,0.30909,0.21835,flat,
+R3_threshold,"topk=6.0, binary density",0.32923,0.2963,0.36699,0.11835,flat,
+R4_missing_reports,"drop banks with any non-clean year (EIB, PGB, SGB, VBB)",0.35759,0.30725,0.52727,0.02638,increasing,"4 banks dropped, 23 retained"
+R4_missing_reports,"complete-case years only (drop 2016, 2017)",,0.27362,0.38889,0.18018,flat,VBB 2016 and PGB 2017 are the only uncollected cells
+R5_prevalence,"drop umbrella technologies (T23 Fintech, T25 Chuyen_doi_so)",0.3358,0.2263,0.45455,0.06017,flat,
+R5_prevalence,drop ubiquitous (prevalence>0.75),0.21822,0.18829,0.52727,0.02638,increasing,
+R5_prevalence,informative band only (0.15<=prevalence<=0.75),0.21822,0.19561,0.56364,0.01654,increasing,
+R5_prevalence,IDF-weighted Jaccard (down-weights ubiquitous),0.28533,0.24304,0.52727,0.02638,increasing,
+R6_taxonomy,aggregate to 11 categories instead of 25 technologies,0.38062,0.35329,0.52727,0.02638,increasing,coarser axis; a technology counts if any member is mentioned
+R6_taxonomy,leave-one-technology-out (25 runs): min tau,0.31419,0.27697,0.41818,0.08656,flat,tau range across all 25 drops: 0.418 to 0.564; all p<0.05: False
+R7_ocr,drop all OCR-extracted bank-years (70 of 270),0.41356,0.27362,0.38182,0.12097,flat,OCR docs average 27.3k words vs 58.0k for text-layer docs
+R7_ocr,drop banks with a DEGRADED year (SGB),0.34037,0.29467,0.41818,0.08656,flat,
+R9_source_regime,"report-measured years only (2016-2025, drop 2026)",0.31419,,0.82222,0.00036,increasing,the pre-decision baseline; 2026 excluded
+R9_source_regime,all years incl. news-measured [2026] (headline specification),0.31419,0.27362,0.49091,0.04053,increasing,2026 included by researcher decision
+R9_source_regime,"all years, restricted to the 17 news-reachable technologies",0.25161,0.27362,0.56364,0.01654,increasing,holds the technology set fixed across the regime break
+R8_volume,long documents only (>= median 45456 words),0.44574,,0.91111,3e-05,increasing,tests whether the trend is an artefact of growing report length
+R8_volume,short documents only (< median words),0.26043,0.27362,0.38182,0.12097,flat,

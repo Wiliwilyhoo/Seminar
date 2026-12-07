@@ -1,13 +1,13 @@
 # Bank x Year x Technology Panel
 
-27 banks x 10 years x 25 technologies = 6,750 rows.
+27 banks x 11 years x 25 technologies = 7,425 rows.
 
 ## 0 / 1 / missing accounting
 
 | layer | 1 | 0 | missing | missing cells |
 |---|---:|---:|---:|---|
-| mentioned | 3,174 | 3,526 | 50 | 2 bank-years not collected (VBB 2016, PGB 2017) |
-| implemented | 1,007 | 3,968 | 1,775 | 71 bank-years without context evidence |
+| mentioned | 3,285 | 3,874 | 266 | 2 bank-years not collected (VBB 2016, PGB 2017) |
+| implemented | 1,007 | 3,968 | 2,450 | 71 bank-years without context evidence |
 
 Missing is never silently 0. A row is 0 only where the audit confirmed the report was read; where no report exists, or no context was exported, the cell is `NaN` and every downstream similarity computation drops it pairwise.
 
@@ -25,6 +25,7 @@ Missing is never silently 0. A row is 0 only where the audit confirmed the repor
 |   2023 |  14.74 |     4 |    23 |
 |   2024 |  16.56 |     5 |    24 |
 |   2025 |  15.3  |     6 |    22 |
+|   2026 |   4.11 |     0 |     9 |
 
 ## Technology breadth per bank-year (implementation layer)
 
@@ -40,30 +41,31 @@ Missing is never silently 0. A row is 0 only where the audit confirmed the repor
 |   2023 |      23 |   6.3  |     0 |    14 |
 |   2024 |      20 |   8.8  |     1 |    15 |
 |   2025 |      19 |  11.37 |     1 |    17 |
+|   2026 |       0 | nan    |   nan |   nan |
 
-Breadth grows from a mean of 5.3 technologies in 2016 to 15.3 in 2025. Part of this is disclosure-volume growth rather than technology growth, which is why the temporal analysis tests convergence against a breadth-matched null.
+Breadth grows from a mean of 5.3 technologies in 2016 to 4.1 in 2026. Part of this is disclosure-volume growth rather than technology growth, which is why the temporal analysis tests convergence against a breadth-matched null.
 
 ## Top technologies by mention prevalence
 
 |                                                 |   mentioned |
 |:------------------------------------------------|------------:|
-| ('T01', 'Ngân hàng số / Digital Banking')       |       0.903 |
-| ('T25', 'Chuyển đổi số / Số hóa')               |       0.806 |
+| ('T01', 'Ngân hàng số / Digital Banking')       |       0.878 |
+| ('T25', 'Chuyển đổi số / Số hóa')               |       0.8   |
 | ('T02', 'Internet Banking / Ngân hàng điện tử') |       0.787 |
-| ('T13', 'Core Banking / Microservices / Agile') |       0.772 |
-| ('T07', 'Thanh toán số / Không dùng tiền mặt')  |       0.731 |
-| ('T16', 'An ninh mạng / An toàn thông tin')     |       0.694 |
+| ('T13', 'Core Banking / Microservices / Agile') |       0.712 |
+| ('T07', 'Thanh toán số / Không dùng tiền mặt')  |       0.702 |
 | ('T03', 'Mobile Banking / Ứng dụng di động')    |       0.672 |
-| ('T11', 'Dữ liệu lớn / Phân tích dữ liệu')      |       0.575 |
-| ('T08', 'Trí tuệ nhân tạo (AI / GenAI)')        |       0.571 |
-| ('T22', 'Hệ sinh thái số / Nền tảng số')        |       0.481 |
+| ('T16', 'An ninh mạng / An toàn thông tin')     |       0.634 |
+| ('T08', 'Trí tuệ nhân tạo (AI / GenAI)')        |       0.58  |
+| ('T11', 'Dữ liệu lớn / Phân tích dữ liệu')      |       0.529 |
+| ('T05', 'QR Code / VietQR')                     |       0.471 |
 
 ## Least prevalent
 
 |                                                       |   mentioned |
 |:------------------------------------------------------|------------:|
 | ('T14', 'Internet vạn vật (IoT)')                     |       0.03  |
-| ('T15', 'Blockchain / Chuỗi khối')                    |       0.131 |
-| ('T04', 'Ngân hàng tự động / Chi nhánh số (STM/CDM)') |       0.231 |
+| ('T15', 'Blockchain / Chuỗi khối')                    |       0.129 |
+| ('T04', 'Ngân hàng tự động / Chi nhánh số (STM/CDM)') |       0.214 |
 | ('T09', 'Học máy / Machine Learning')                 |       0.254 |
-| ('T19', 'Chữ ký số / Hợp đồng điện tử / OCR')         |       0.28  |
+| ('T10', 'Chatbot / Trợ lý ảo')                        |       0.261 |

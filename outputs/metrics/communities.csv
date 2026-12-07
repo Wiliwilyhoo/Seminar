@@ -25,6 +25,11 @@ A_mention,2024,0,16,BID; CTG; EIB; HDB; KLB; LPB; MBB; MSB; NVB; OCB; SHB; SSB; 
 A_mention,2024,1,11,ABB; ACB; BAB; BVB; NAB; PGB; SGB; TPB; VAB; VBB; VCB
 A_mention,2025,0,10,ABB; BAB; NAB; OCB; PGB; SGB; TCB; TPB; VAB; VPB
 A_mention,2025,1,17,ACB; BID; BVB; CTG; EIB; HDB; KLB; LPB; MBB; MSB; NVB; SHB; SSB; STB; VBB; VCB; VIB
+A_mention,2026,0,8,ACB; BID; CTG; NVB; SHB; STB; TPB; VPB
+A_mention,2026,1,11,BAB; BVB; HDB; LPB; MSB; NAB; OCB; PGB; VAB; VBB; VIB
+A_mention,2026,2,1,SGB
+A_mention,2026,3,1,SSB
+A_mention,2026,4,6,ABB; EIB; KLB; MBB; TCB; VCB
 B_implementation,2016,0,2,ABB; NVB
 B_implementation,2016,1,1,ACB
 B_implementation,2016,2,1,BVB
