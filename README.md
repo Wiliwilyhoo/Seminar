@@ -1,8 +1,14 @@
-# Vietnamese Bank FinTech Disclosure-Similarity Network, 2016–2025
+# Vietnamese Bank FinTech Disclosure-Similarity Network, 2016–2026
 
 A reproducible empirical study constructing yearly networks of 27 Vietnamese commercial
-banks, where an edge measures how similar two banks are in the FinTech technologies their
-annual and sustainability reports **disclose**.
+banks, 2016–2026, where an edge measures how similar two banks are in the FinTech
+technologies their annual and sustainability reports **disclose**.
+
+> **2026 is measured differently.** Annual reports for fiscal 2026 publish in 2027, so none
+> exists yet: the year rests on press coverage instead (0 annual reports, 1,073 news items).
+> It is included in the main network by researcher decision, flagged by a `source_regime`
+> column and a `NEWS_ONLY` coverage state throughout. Its numbers are **not continuous**
+> with 2016–2025 — see `docs/limitations.md` §11.
 
 > **What this study measures.** The corpus is report text. An edge therefore measures
 > *disclosure* similarity, not verified technology adoption. A bank with a strong
@@ -18,7 +24,7 @@ Two editions of the same pipeline, producing **byte-identical** outputs. Pick on
 
 ```bash
 pip install -r requirements.txt
-python run_pipeline.py                 # all 12 phases, ~12 min (the null model dominates)
+python run_pipeline.py                 # all 12 phases, ~14 min (the null model dominates)
 python run_pipeline.py --only 05       # a single phase
 python run_pipeline.py --from 07       # resume
 ```
@@ -42,22 +48,22 @@ Seed 42 throughout. **`Data/` is never written to.**
 
 | Phase | Script | Produces |
 |---|---|---|
-| 01 | `01_data_audit.py` | File inventory, bank master, 270-cell coverage matrix with 5 distinct states, quality report |
+| 01 | `01_data_audit.py` | File inventory, bank master, 297-cell coverage matrix with 6 distinct states, quality report |
 | 02 | `02_fintech_taxonomy.py` | 25 technologies in 11 categories, harmonised from the **three** dictionaries already in the corpus, with a full crosswalk |
 | 03 | `03_fintech_extraction.py` | 29,563 evidence records classified IMPLEMENTED / PLANNED / MENTIONED / GENERIC / NEGATED, each traceable to document + page |
-| 04 | `04_panel_construction.py` | Bank × Year × Technology panel (6,750 rows) with **explicit 0 / 1 / missing** |
+| 04 | `04_panel_construction.py` | Bank × Year × Technology panel (7,425 rows) with **explicit 0 / 1 / missing** |
 | 05 | `05_similarity.py` | Jaccard (primary) + IDF-Jaccard, cosine, weighted Jaccard, per year |
-| 06 | `06_network_construction.py` | Weighted W_t for 2016–2025, three networks, 420-cell threshold grid |
+| 06 | `06_network_construction.py` | Weighted W_t for 2016–2026, three networks, 420-cell threshold grid |
 | 07 | `07_network_analysis.py` | Centralities, cohesion, Louvain communities |
 | 08 | `08_temporal_analysis.py` | Trends + **breadth-matched null model** (the inferential core) |
-| 09 | `09_robustness.py` | The brief's 8 checks, ~35 specifications |
+| 09 | `09_robustness.py` | The brief's 8 checks plus R9 (source regime), 37 specifications |
 | 10 | `10_visualization.py` | 10 publication figures |
 | 11 | `11_validation_metrics.py` | Stratified sample for hand-labelling; scores it on request |
 
 ## Key design decisions
 
 **Three extractions exist in the corpus and disagree** (`corr = 0.498`). The one with
-complete 270-cell coverage defines the technology axis; the one with page-level context
+complete 297-cell coverage defines the technology axis; the one with page-level context
 supplies evidence; the third serves as an external check. The disagreement is reported as a
 construct-validity finding, not averaged away.
 

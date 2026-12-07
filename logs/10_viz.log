@@ -8,3 +8,12 @@
 2026-12-07 01:30:20,014 INFO inputs: nodes=(666, 13) global=(30, 19) panel=(6750, 26) taxonomy=(25, 18) similarity=(5385, 11) tech=(250, 7)
 2026-12-07 01:30:29,125 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
 2026-12-07 01:30:29,127 INFO self-checks passed
+2026-12-07 14:28:06,577 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-07 14:28:06,577 INFO self-checks passed
+2026-12-07 20:17:49,329 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-07 20:17:49,330 INFO self-checks passed
+2026-12-07 20:32:43,505 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-07 20:32:43,505 INFO self-checks passed
+2026-12-07 20:49:33,811 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 18) similarity=(5736, 11) tech=(267, 7)
+2026-12-07 20:49:41,099 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-07 20:49:41,099 INFO self-checks passed

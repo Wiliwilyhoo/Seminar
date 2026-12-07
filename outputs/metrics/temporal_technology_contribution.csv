@@ -9,6 +9,7 @@ T01,2022,0.8519,0.7208,0.2621,Ngân hàng số / Digital Banking,False
 T01,2023,0.963,0.9259,0.0741,Ngân hàng số / Digital Banking,False
 T01,2024,0.963,0.9259,0.0741,Ngân hàng số / Digital Banking,False
 T01,2025,0.963,0.9259,0.0741,Ngân hàng số / Digital Banking,False
+T01,2026,0.6296,0.3875,0.4843,Ngân hàng số / Digital Banking,False
 T02,2016,0.8462,0.7108,0.2708,Internet Banking / Ngân hàng điện tử,False
 T02,2017,0.9615,0.9231,0.0769,Internet Banking / Ngân hàng điện tử,False
 T02,2018,0.8148,0.6581,0.3134,Internet Banking / Ngân hàng điện tử,False
@@ -39,6 +40,7 @@ T04,2022,0.4074,0.1567,0.5014,Ngân hàng tự động / Chi nhánh số (STM/CD
 T04,2023,0.3704,0.1282,0.4843,Ngân hàng tự động / Chi nhánh số (STM/CDM),False
 T04,2024,0.3704,0.1282,0.4843,Ngân hàng tự động / Chi nhánh số (STM/CDM),False
 T04,2025,0.1852,0.0285,0.3134,Ngân hàng tự động / Chi nhánh số (STM/CDM),False
+T04,2026,0.037,0.0,0.0741,Ngân hàng tự động / Chi nhánh số (STM/CDM),False
 T05,2016,0.0769,0.0031,0.1477,QR Code / VietQR,False
 T05,2017,0.3462,0.1108,0.4708,QR Code / VietQR,False
 T05,2018,0.3704,0.1282,0.4843,QR Code / VietQR,False
@@ -49,6 +51,7 @@ T05,2022,0.6296,0.3875,0.4843,QR Code / VietQR,False
 T05,2023,0.7037,0.4872,0.433,QR Code / VietQR,False
 T05,2024,0.5926,0.3419,0.5014,QR Code / VietQR,False
 T05,2025,0.4074,0.1567,0.5014,QR Code / VietQR,False
+T05,2026,0.4444,0.188,0.5128,QR Code / VietQR,False
 T06,2016,0.0385,0.0,0.0769,Ví điện tử / Mobile Money,False
 T06,2017,0.1538,0.0185,0.2708,Ví điện tử / Mobile Money,False
 T06,2018,0.3704,0.1282,0.4843,Ví điện tử / Mobile Money,False
@@ -59,6 +62,7 @@ T06,2022,0.4074,0.1567,0.5014,Ví điện tử / Mobile Money,False
 T06,2023,0.4074,0.1567,0.5014,Ví điện tử / Mobile Money,False
 T06,2024,0.5556,0.2991,0.5128,Ví điện tử / Mobile Money,False
 T06,2025,0.4074,0.1567,0.5014,Ví điện tử / Mobile Money,False
+T06,2026,0.1481,0.0171,0.2621,Ví điện tử / Mobile Money,False
 T07,2016,0.4615,0.2031,0.5169,Thanh toán số / Không dùng tiền mặt,False
 T07,2017,0.5769,0.3231,0.5077,Thanh toán số / Không dùng tiền mặt,False
 T07,2018,0.5926,0.3419,0.5014,Thanh toán số / Không dùng tiền mặt,False
@@ -69,6 +73,7 @@ T07,2022,0.7037,0.4872,0.433,Thanh toán số / Không dùng tiền mặt,False
 T07,2023,0.8148,0.6581,0.3134,Thanh toán số / Không dùng tiền mặt,False
 T07,2024,0.8148,0.6581,0.3134,Thanh toán số / Không dùng tiền mặt,False
 T07,2025,0.8519,0.7208,0.2621,Thanh toán số / Không dùng tiền mặt,False
+T07,2026,0.4074,0.1567,0.5014,Thanh toán số / Không dùng tiền mặt,False
 T08,2016,0.0385,0.0,0.0769,Trí tuệ nhân tạo (AI / GenAI),False
 T08,2017,0.1923,0.0308,0.3231,Trí tuệ nhân tạo (AI / GenAI),False
 T08,2018,0.2963,0.0798,0.433,Trí tuệ nhân tạo (AI / GenAI),False
@@ -79,6 +84,7 @@ T08,2022,0.7037,0.4872,0.433,Trí tuệ nhân tạo (AI / GenAI),False
 T08,2023,0.7778,0.5983,0.359,Trí tuệ nhân tạo (AI / GenAI),False
 T08,2024,0.8889,0.7863,0.2051,Trí tuệ nhân tạo (AI / GenAI),False
 T08,2025,0.8889,0.7863,0.2051,Trí tuệ nhân tạo (AI / GenAI),False
+T08,2026,0.6667,0.4359,0.4615,Trí tuệ nhân tạo (AI / GenAI),False
 T09,2016,0.0,0.0,0.0,Học máy / Machine Learning,False
 T09,2017,0.0385,0.0,0.0769,Học máy / Machine Learning,False
 T09,2018,0.1111,0.0085,0.2051,Học máy / Machine Learning,False
@@ -99,6 +105,7 @@ T10,2022,0.2963,0.0798,0.433,Chatbot / Trợ lý ảo,False
 T10,2023,0.3704,0.1282,0.4843,Chatbot / Trợ lý ảo,False
 T10,2024,0.5185,0.2593,0.5185,Chatbot / Trợ lý ảo,False
 T10,2025,0.5556,0.2991,0.5128,Chatbot / Trợ lý ảo,False
+T10,2026,0.037,0.0,0.0741,Chatbot / Trợ lý ảo,False
 T11,2016,0.2308,0.0462,0.3692,Dữ liệu lớn / Phân tích dữ liệu,False
 T11,2017,0.4615,0.2031,0.5169,Dữ liệu lớn / Phân tích dữ liệu,False
 T11,2018,0.4444,0.188,0.5128,Dữ liệu lớn / Phân tích dữ liệu,False
@@ -109,6 +116,7 @@ T11,2022,0.6667,0.4359,0.4615,Dữ liệu lớn / Phân tích dữ liệu,False
 T11,2023,0.6296,0.3875,0.4843,Dữ liệu lớn / Phân tích dữ liệu,False
 T11,2024,0.8889,0.7863,0.2051,Dữ liệu lớn / Phân tích dữ liệu,False
 T11,2025,0.7778,0.5983,0.359,Dữ liệu lớn / Phân tích dữ liệu,False
+T11,2026,0.0741,0.0028,0.1425,Dữ liệu lớn / Phân tích dữ liệu,False
 T12,2016,0.0769,0.0031,0.1477,Điện toán đám mây (Cloud),False
 T12,2017,0.1154,0.0092,0.2123,Điện toán đám mây (Cloud),False
 T12,2018,0.0741,0.0028,0.1425,Điện toán đám mây (Cloud),False
@@ -119,6 +127,7 @@ T12,2022,0.4815,0.2222,0.5185,Điện toán đám mây (Cloud),False
 T12,2023,0.7407,0.5413,0.3989,Điện toán đám mây (Cloud),False
 T12,2024,0.5556,0.2991,0.5128,Điện toán đám mây (Cloud),False
 T12,2025,0.6296,0.3875,0.4843,Điện toán đám mây (Cloud),False
+T12,2026,0.1111,0.0085,0.2051,Điện toán đám mây (Cloud),False
 T13,2016,0.6538,0.4185,0.4708,Core Banking / Microservices / Agile,False
 T13,2017,0.6154,0.3692,0.4923,Core Banking / Microservices / Agile,False
 T13,2018,0.8148,0.6581,0.3134,Core Banking / Microservices / Agile,False
@@ -129,6 +138,7 @@ T13,2022,0.6667,0.4359,0.4615,Core Banking / Microservices / Agile,False
 T13,2023,0.8889,0.7863,0.2051,Core Banking / Microservices / Agile,False
 T13,2024,0.9259,0.8547,0.1425,Core Banking / Microservices / Agile,False
 T13,2025,0.8148,0.6581,0.3134,Core Banking / Microservices / Agile,False
+T13,2026,0.1111,0.0085,0.2051,Core Banking / Microservices / Agile,False
 T14,2016,0.0,0.0,0.0,Internet vạn vật (IoT),False
 T14,2017,0.0,0.0,0.0,Internet vạn vật (IoT),False
 T14,2018,0.0,0.0,0.0,Internet vạn vật (IoT),False
@@ -149,6 +159,7 @@ T15,2022,0.1481,0.0171,0.2621,Blockchain / Chuỗi khối,False
 T15,2023,0.2593,0.0598,0.3989,Blockchain / Chuỗi khối,False
 T15,2024,0.2963,0.0798,0.433,Blockchain / Chuỗi khối,False
 T15,2025,0.1481,0.0171,0.2621,Blockchain / Chuỗi khối,False
+T15,2026,0.1111,0.0085,0.2051,Blockchain / Chuỗi khối,False
 T16,2016,0.5385,0.28,0.5169,An ninh mạng / An toàn thông tin,False
 T16,2017,0.5385,0.28,0.5169,An ninh mạng / An toàn thông tin,False
 T16,2018,0.5926,0.3419,0.5014,An ninh mạng / An toàn thông tin,False
@@ -159,6 +170,7 @@ T16,2022,0.6667,0.4359,0.4615,An ninh mạng / An toàn thông tin,False
 T16,2023,0.8148,0.6581,0.3134,An ninh mạng / An toàn thông tin,False
 T16,2024,0.8519,0.7208,0.2621,An ninh mạng / An toàn thông tin,False
 T16,2025,0.963,0.9259,0.0741,An ninh mạng / An toàn thông tin,False
+T16,2026,0.037,0.0,0.0741,An ninh mạng / An toàn thông tin,False
 T17,2016,0.0,0.0,0.0,Định danh điện tử (eKYC),False
 T17,2017,0.0,0.0,0.0,Định danh điện tử (eKYC),False
 T17,2018,0.0,0.0,0.0,Định danh điện tử (eKYC),False
@@ -169,6 +181,7 @@ T17,2022,0.7037,0.4872,0.433,Định danh điện tử (eKYC),False
 T17,2023,0.6667,0.4359,0.4615,Định danh điện tử (eKYC),False
 T17,2024,0.7778,0.5983,0.359,Định danh điện tử (eKYC),False
 T17,2025,0.5926,0.3419,0.5014,Định danh điện tử (eKYC),False
+T17,2026,0.037,0.0,0.0741,Định danh điện tử (eKYC),False
 T18,2016,0.0769,0.0031,0.1477,Sinh trắc học / Biometrics / VNeID,False
 T18,2017,0.0385,0.0,0.0769,Sinh trắc học / Biometrics / VNeID,False
 T18,2018,0.1481,0.0171,0.2621,Sinh trắc học / Biometrics / VNeID,False
@@ -179,6 +192,7 @@ T18,2022,0.2963,0.0798,0.433,Sinh trắc học / Biometrics / VNeID,False
 T18,2023,0.4444,0.188,0.5128,Sinh trắc học / Biometrics / VNeID,False
 T18,2024,0.8889,0.7863,0.2051,Sinh trắc học / Biometrics / VNeID,False
 T18,2025,0.6296,0.3875,0.4843,Sinh trắc học / Biometrics / VNeID,False
+T18,2026,0.2593,0.0598,0.3989,Sinh trắc học / Biometrics / VNeID,False
 T19,2016,0.0769,0.0031,0.1477,Chữ ký số / Hợp đồng điện tử / OCR,False
 T19,2017,0.1154,0.0092,0.2123,Chữ ký số / Hợp đồng điện tử / OCR,False
 T19,2018,0.0741,0.0028,0.1425,Chữ ký số / Hợp đồng điện tử / OCR,False
@@ -209,6 +223,7 @@ T21,2022,0.4444,0.188,0.5128,Ngân hàng mở / Open API,False
 T21,2023,0.5556,0.2991,0.5128,Ngân hàng mở / Open API,False
 T21,2024,0.7407,0.5413,0.3989,Ngân hàng mở / Open API,False
 T21,2025,0.7407,0.5413,0.3989,Ngân hàng mở / Open API,False
+T21,2026,0.1111,0.0085,0.2051,Ngân hàng mở / Open API,False
 T22,2016,0.0,0.0,0.0,Hệ sinh thái số / Nền tảng số,False
 T22,2017,0.0385,0.0,0.0769,Hệ sinh thái số / Nền tảng số,False
 T22,2018,0.2222,0.0427,0.359,Hệ sinh thái số / Nền tảng số,False
@@ -219,6 +234,7 @@ T22,2022,0.6667,0.4359,0.4615,Hệ sinh thái số / Nền tảng số,False
 T22,2023,0.7037,0.4872,0.433,Hệ sinh thái số / Nền tảng số,False
 T22,2024,0.8148,0.6581,0.3134,Hệ sinh thái số / Nền tảng số,False
 T22,2025,0.8889,0.7863,0.2051,Hệ sinh thái số / Nền tảng số,False
+T22,2026,0.1481,0.0171,0.2621,Hệ sinh thái số / Nền tảng số,False
 T23,2016,0.1538,0.0185,0.2708,Fintech / Công nghệ tài chính,True
 T23,2017,0.3077,0.0862,0.4431,Fintech / Công nghệ tài chính,True
 T23,2018,0.4444,0.188,0.5128,Fintech / Công nghệ tài chính,True
@@ -249,3 +265,4 @@ T25,2022,0.8889,0.7863,0.2051,Chuyển đổi số / Số hóa,True
 T25,2023,0.963,0.9259,0.0741,Chuyển đổi số / Số hóa,True
 T25,2024,1.0,1.0,0.0,Chuyển đổi số / Số hóa,True
 T25,2025,1.0,1.0,0.0,Chuyển đổi số / Số hóa,True
+T25,2026,0.7407,0.5413,0.3989,Chuyển đổi số / Số hóa,True

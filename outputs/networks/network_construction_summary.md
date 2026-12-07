@@ -6,7 +6,7 @@ Primary network: **weighted**, no threshold. Edge weight = Jaccard similarity of
 
 | network | layer | bank-years | pairs | note |
 |---|---|---:|---:|---|
-| A_mention | mention | 268 | 3,458 | primary, full coverage |
+| A_mention | mention | 268 | 3,809 | primary, full coverage |
 | B_implementation | implementation | 199 | 1,927 | context-classified |
 | A_matched199 | mention | 199 | 1,927 | sample-matched control for A vs B |
 | C_vendor_couse | - | - | - | **not constructed**: 30/592 vendor rows, 5 vendors, 2025-26 only |
@@ -25,6 +25,7 @@ Primary network: **weighted**, no threshold. Edge weight = Jaccard similarity of
 |   2023 |               0.823 |               0.613 |               0.49  |               0.293 |                  0.51  |                  0.402 |                  0.313 |                  0.251 |                  0.202 |                  0.111 |           0.182 |           0.242 |           0.305 |           0.359 |
 |   2024 |               0.909 |               0.789 |               0.687 |               0.459 |                  0.507 |                  0.405 |                  0.336 |                  0.251 |                  0.217 |                  0.114 |           0.202 |           0.268 |           0.325 |           0.373 |
 |   2025 |               0.934 |               0.781 |               0.632 |               0.359 |                  0.513 |                  0.41  |                  0.319 |                  0.259 |                  0.205 |                  0.108 |           0.179 |           0.239 |           0.302 |           0.359 |
+|   2026 |               0.45  |               0.291 |               0.185 |               0.068 |                  0.439 |                  0.33  |                  0.236 |                  0.194 |                  0.185 |                  0.091 |           0.157 |           0.208 |           0.254 |           0.296 |
 
 Density is highly threshold-dependent, which is exactly why no single cutoff is treated as the result. The weighted network carries the primary findings; the binary families below are reported as a sensitivity band.
 
@@ -32,19 +33,19 @@ Density is highly threshold-dependent, which is exactly why no single cutoff is 
 
 |                      |   mean_components |   mean_isolates |   mean_density |
 |:---------------------|------------------:|----------------:|---------------:|
-| ('absolute', 0.3)    |               1.7 |             0.7 |          0.767 |
-| ('absolute', 0.4)    |               2.4 |             1.4 |          0.584 |
-| ('absolute', 0.5)    |               3.1 |             2.1 |          0.405 |
-| ('absolute', 0.6)    |               7.5 |             6.2 |          0.204 |
-| ('percentile', 50.0) |               2.8 |             1.8 |          0.497 |
-| ('percentile', 60.0) |               3.3 |             2.3 |          0.398 |
-| ('percentile', 70.0) |               4.2 |             3.1 |          0.314 |
-| ('percentile', 75.0) |               5.7 |             4.5 |          0.25  |
-| ('percentile', 80.0) |               6.3 |             4.9 |          0.219 |
-| ('percentile', 90.0) |              11.6 |            10.1 |          0.107 |
-| ('topk', 3.0)        |               1.4 |             0.4 |          0.176 |
-| ('topk', 4.0)        |               1.4 |             0.4 |          0.23  |
-| ('topk', 5.0)        |               1.4 |             0.4 |          0.286 |
-| ('topk', 6.0)        |               1.4 |             0.4 |          0.338 |
+| ('absolute', 0.3)    |             1.818 |           0.818 |          0.739 |
+| ('absolute', 0.4)    |             2.455 |           1.455 |          0.557 |
+| ('absolute', 0.5)    |             3.364 |           2.273 |          0.385 |
+| ('absolute', 0.6)    |             7.818 |           6.455 |          0.192 |
+| ('percentile', 50.0) |             2.818 |           1.818 |          0.492 |
+| ('percentile', 60.0) |             3.273 |           2.273 |          0.391 |
+| ('percentile', 70.0) |             4.364 |           3.182 |          0.307 |
+| ('percentile', 75.0) |             5.727 |           4.455 |          0.244 |
+| ('percentile', 80.0) |             6.273 |           4.818 |          0.216 |
+| ('percentile', 90.0) |            11.455 |           9.909 |          0.105 |
+| ('topk', 3.0)        |             1.545 |           0.545 |          0.174 |
+| ('topk', 4.0)        |             1.545 |           0.545 |          0.228 |
+| ('topk', 5.0)        |             1.545 |           0.545 |          0.283 |
+| ('topk', 6.0)        |             1.545 |           0.545 |          0.334 |
 
 Schemes that isolate nodes discard information about the least-similar banks; `topk` guarantees every bank keeps edges and so never isolates, at the cost of forcing edges where similarity is weak. Both failure modes are reported.
