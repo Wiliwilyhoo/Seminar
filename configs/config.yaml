@@ -18,15 +18,9 @@ sources:
   wayback: Data/wayback_probe.csv
   financials_dir: Data/master_financial_statements_27_banks_standardized
 panel:
-  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   n_banks_expected: 27
-  # 2026 is included in the main network by explicit researcher decision (2026-12-07).
-  # It is measured from a DIFFERENT source: 0 annual reports exist for fiscal 2026
-  # (they publish in 2027), so 2026 rests on Google-News coverage. Every output carries
-  # `source_regime` so the break is visible, and robustness check R9 re-runs the
-  # headline result without 2026.
-  report_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
-  news_only_years: [2026]
+  partial_years: [2026]   # present only in news/jobs sources - excluded from report-based panel
 quality:
   min_words_valid_doc: 5000     # below this, treat extraction as degraded
   ocr_flag_method: OCR

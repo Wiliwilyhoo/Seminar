@@ -14,24 +14,3 @@
 2026-12-07 01:12:45,673 INFO states: {'FINTECH_FOUND': 264, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
 2026-12-07 01:12:45,674 INFO wrote inventory/bank_master/report_coverage/data_quality_report
 2026-12-07 01:12:45,674 INFO self-checks passed
-2026-12-07 14:06:35,668 INFO files=35 readable=35
-2026-12-07 14:06:48,528 INFO files=35 readable=35
-2026-12-07 14:06:49,842 INFO states: {'FINTECH_FOUND': 264, 'NEWS_ONLY': 27, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
-2026-12-07 14:06:49,857 INFO wrote inventory/bank_master/report_coverage/data_quality_report
-2026-12-07 14:06:49,859 INFO self-checks passed
-2026-12-07 14:30:14,695 INFO files=35 readable=35
-2026-12-07 14:30:16,493 INFO states: {'FINTECH_FOUND': 264, 'NEWS_ONLY': 27, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
-2026-12-07 14:30:16,493 INFO wrote inventory/bank_master/report_coverage/data_quality_report
-2026-12-07 14:30:16,495 INFO self-checks passed
-2026-12-07 20:18:44,052 INFO files=35 readable=35
-2026-12-07 20:18:45,576 INFO states: {'FINTECH_FOUND': 264, 'NEWS_ONLY': 27, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
-2026-12-07 20:18:45,576 INFO wrote inventory/bank_master/report_coverage/data_quality_report
-2026-12-07 20:18:45,581 INFO self-checks passed
-2026-12-07 20:33:21,154 INFO files=35 readable=35
-2026-12-07 20:33:22,407 INFO states: {'FINTECH_FOUND': 264, 'NEWS_ONLY': 27, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
-2026-12-07 20:33:22,408 INFO wrote inventory/bank_master/report_coverage/data_quality_report
-2026-12-07 20:33:22,415 INFO self-checks passed
-2026-12-07 20:36:27,662 INFO files=35 readable=35
-2026-12-07 20:36:28,813 INFO states: {'FINTECH_FOUND': 264, 'NEWS_ONLY': 27, 'NO_FINTECH': 2, 'NO_REPORT': 2, 'DEGRADED': 2}
-2026-12-07 20:36:28,814 INFO wrote inventory/bank_master/report_coverage/data_quality_report
-2026-12-07 20:36:28,825 INFO self-checks passed

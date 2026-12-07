@@ -142,8 +142,8 @@ footnotes in the financial statements. Researcher-approved (Q3).
 
 ## 10. Smaller limitations
 
-- **2026 is measured with a different instrument.** See §11 below — it is now the single
-  most important caveat when reading any 2026 number.
+- **2026 is absent from report data.** It exists only in news and job-ad sources, so it is
+  excluded entirely rather than reported as a partial year.
 - **Louvain community ids are arbitrary labels** and not comparable across years;
   persistence is therefore measured by membership-set Jaccard, not by id matching.
 - **Binary density saturates** near 1.0 in Network A, making unweighted density, average
@@ -158,50 +158,3 @@ footnotes in the financial statements. Researcher-approved (Q3).
 - **Umbrella terms retained.** `T23 Fintech` and `T25 Chuyển đổi số` are rhetoric rather
   than specific technologies; they are kept (deleting them would be a silent judgement) but
   flagged, and robustness check R5 re-runs everything without them.
-
----
-
-## 11. 2026 rests on press coverage, not bank disclosure
-
-**The limitation.** Annual reports for fiscal 2026 publish in 2027, so **none exists
-today**: `documents_log` holds **0 annual reports and 1,073 news items** for 2026. The year
-is included in the main panel by explicit researcher decision (`docs/decisions.md` Q4), and
-every 2026 cell is measured from Google-News coverage instead of from the bank's own
-reporting.
-
-**Why this is a change of instrument, not a weaker version of the same one.** At 2025, both
-instruments observe the same 19 banks, so they can be compared directly:
-
-| | news-measured | report-measured |
-|---|---:|---:|
-| mean technologies per bank | 3.68 | 18.21 |
-| ratio | 0.20 | 1.00 |
-| Spearman rank correlation between the two | **−0.106** | |
-
-The near-zero, slightly negative rank correlation is the decisive number. If press coverage
-were simply a sparser view of the same thing, it would rank banks similarly and merely
-report fewer technologies. It does not. A bank's press volume tracks **media attention** —
-SHB appears 101 times in 2026 and SGB once — which is a different construct from what a
-bank chooses to disclose about itself.
-
-**What this means for reading the results.**
-
-- 2026's weighted density is **0.273** against 2025's **0.538**. This drop is the
-  instrument changing, **not** banks becoming less similar. Mean breadth falls from 15.30
-  to 4.11 technologies per bank-year for the same reason.
-- Only **17 of 25** technologies are expressible from 2026 press coverage. The remaining 8
-  are coded `NaN`, never 0 — absence from the news is not evidence a bank did not disclose
-  something, because there is no disclosure document to check.
-- **2026 carries no implementation evidence at all** (`implemented` is `NaN` for every 2026
-  cell): the context classifier operates on report text, which does not exist for 2026.
-- Two banks (MBB, SSB) have no 2026 news rows mapping onto the taxonomy.
-
-**How it is handled.** A sixth coverage state `NEWS_ONLY` keeps these cells distinct from
-the five report-based states; a `source_regime` column is carried on every downstream file;
-and robustness check **R9** reports the headline trend three ways — with 2026 included,
-with it excluded, and with the technology set held fixed across the break — so a reader can
-see exactly what the inclusion does.
-
-**The honest summary.** Any comparison *between* 2026 and earlier years confounds the
-instrument with the phenomenon. 2026 is best read as a separate, press-based observation
-that happens to sit in the same table, not as the next point in a continuous series.

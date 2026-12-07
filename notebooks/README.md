@@ -26,34 +26,14 @@ Notebooks must be run **in numeric order**: each reads the files the previous on
 They can be run from `notebooks/` or from the project root — `nbtools.find_root()` walks
 upward to locate `configs/config.yaml`, so no path editing is ever needed.
 
-**Runtime:** about 17 minutes total. Phase 08 is ~15 of those, because the breadth-matched
-null model runs 200 randomisations per year for 11 years.
-
-## The 2026 source break
-
-The panel covers **2016-2026 (11 years)**, but 2026 is not measured the same way as the
-other ten. No annual report exists for fiscal 2026 yet (those publish in 2027), so 2026
-rests on Google-News coverage instead. This was an explicit researcher decision
-(see `../docs/decisions.md` Q4); the pipeline makes the break visible rather than hiding it:
-
-- `01` assigns those 27 bank-years a sixth coverage state, `NEWS_ONLY`, kept separate from
-  the five report-based states.
-- Every downstream table carries a `source_regime` column (`report` / `news`).
-- Only 17 of the 25 technologies are reachable from news keywords; the other 8 are `NaN`
-  in 2026, never `0`.
-- `09` check family **R9** re-runs the headline trend without 2026, and restricted to the
-  17 news-reachable technologies.
-
-News-measured breadth is ~5x lower than report-measured breadth (3.68 vs 18.21 technologies
-per bank), so 2026 levels are **not comparable** to 2016-2025 levels. What does transfer is
-the null-model comparison: 2026 also sits below its breadth-matched null, so the central
-finding survives a complete change of instrument. See `../docs/limitations.md` §11.
+**Runtime:** about 12 minutes total. Phase 08 is ~11 of those, because the breadth-matched
+null model runs 200 randomisations per year for 10 years.
 
 ## Notebooks
 
 | Notebook | Does | Key output |
 |---|---|---|
-| `01_data_audit.ipynb` | Audit `Data/`, classify all 297 bank-years | `report_coverage.csv`, `data_quality_report.md` |
+| `01_data_audit.ipynb` | Audit `Data/`, classify all 270 bank-years | `report_coverage.csv`, `data_quality_report.md` |
 | `02_fintech_taxonomy.ipynb` | Harmonise 3 dictionaries into 25 technologies | `fintech_taxonomy.csv` |
 | `03_fintech_extraction.ipynb` | Classify 29,563 evidence records | `fintech_evidence.csv` |
 | `04_panel_construction.ipynb` | Bank × Year × Technology panel, 0/1/NaN | `bank_technology_panel.parquet` |
@@ -61,7 +41,7 @@ finding survives a complete change of instrument. See `../docs/limitations.md` �
 | `06_network_construction.ipynb` | W_t, adjacency matrices, threshold grid | `adjacency_matrix_<year>.csv` |
 | `07_network_analysis.ipynb` | Centralities, communities, cohesion | `node_metrics.csv`, `network_metrics.csv` |
 | `08_temporal_analysis.ipynb` | Trends + **breadth-matched null model** | `temporal_null_model.csv` |
-| `09_robustness.ipynb` | Specifications across 9 check families (incl. R9 source regime) | `robustness_results.csv` |
+| `09_robustness.ipynb` | 34 specifications across 9 check families | `robustness_results.csv` |
 | `10_visualization.ipynb` | 10 figures, rendered inline **and** saved | `outputs/visualizations/F01..F10.png` |
 | `11_validation_metrics.ipynb` | Stratified sample; scores it only if labelled | `validation_sample.csv` |
 | `12_research_report.ipynb` | Publish report, verify its headline numbers | `outputs/research_report.md` |
