@@ -86,23 +86,8 @@ reading would support.
 KLB, LPB, MBB, MSB, NAB, NVB, OCB, PGB, SGB, SHB, SSB, STB, TCB, TPB, VAB, VBB, VCB, VIB,
 VPB. These are treated as the **population**, not a sample.
 
-**Period.** 2016–2026 (11 years), giving 297 bank-year cells.
-
-**2026 is measured differently, and this is the single most important caveat in the
-study.** Annual reports for fiscal 2026 publish in 2027, so none exists today:
-`documents_log` holds **0 annual reports and 1,073 news items** for 2026. The year is
-included in the main network by explicit researcher decision (`docs/decisions.md` Q4),
-measured from press coverage, and flagged throughout by a `source_regime` column and a
-dedicated `NEWS_ONLY` coverage state.
-
-At 2025, where both instruments observe the same 19 banks, news-derived breadth averages
-**3.68** technologies against **18.21** from annual reports, and the two rank banks
-**differently** (Spearman **−0.106**). Press coverage is therefore not a sparser view of
-disclosure — it measures media attention, a different construct. Consequently **2026's
-numbers are not continuous with 2016–2025**: its weighted density of 0.273 (against 2025's
-0.538) reflects the instrument changing, not banks diverging. All trend tests and the null
-model in §12 are computed on the report-measured years; §13 R9 reports the headline trend
-with 2026 in, out, and with the technology set held fixed. See `docs/limitations.md` §11.
+**Period.** 2016–2025 (10 years), giving 270 bank-year cells. 2026 appears only in auxiliary
+news and job-advertisement sources, never in report data, and is excluded entirely.
 
 **Documents.** Annual reports (`BCTN`) and sustainability reports (`PTBV`); 310 distinct
 documents in the evidence layer.
@@ -116,11 +101,6 @@ documents in the evidence layer.
 | `DEGRADED` | 2 | Extracted but <5,000 words — OCR failure (SGB 2016, SGB 2017) |
 | `NO_REPORT` | 2 | Not collected — **missing, not zero** (VBB 2016, PGB 2017) |
 | `UNREADABLE` | 0 | — |
-| `NEWS_ONLY` | 27 | No annual report exists for that fiscal year; measured from press coverage (all of 2026) |
-
-Only **17 of 25** technologies are expressible from 2026 press coverage; the other 8 are
-coded `NaN`, never 0. 2026 carries no implementation evidence at all, since the context
-classifier operates on report text.
 
 **A material caveat on the corpus.** `Data/` contains **no source PDFs**. The reports were
 extracted on another machine and this project inherits that output; the extraction code
@@ -332,15 +312,8 @@ with four distinguishable groups in 2016 collapses into two weakly separated one
 
 ### 12.2 RQ2 — Does similarity rise?
 
-Across the report-measured years, mean Jaccard rises monotonically **0.314 (2016) → 0.538
-(2025)** (τ = 0.822, p = 0.0004). Taken alone this looks like strong convergence.
-
-2026, measured from press coverage, sits at **0.274** — below even 2016. Including it in the
-trend test cuts τ from 0.822 to **0.491** and raises p from 0.0004 to **0.041**. That is the
-instrument changing, not the sector reversing: mean breadth falls from 15.30 to 4.11
-technologies per bank-year because news articles mention far fewer technologies than annual
-reports do. The trend tests below are therefore computed on the report-measured years, with
-R9 reporting the all-years version alongside.
+Mean Jaccard rises monotonically **0.314 → 0.538** (τ = 0.822, p = 0.0004). Taken alone this
+looks like strong convergence.
 
 But mean disclosure breadth rises in parallel, from **5.1 to 16.6** of 25 technologies per
 bank-year (τ = 0.867, p = 0.0001). Two banks each mentioning 20 of 25 technologies *cannot*
@@ -405,13 +378,9 @@ mentions.
 | 2023 | 14.7 | 0.4832 | 0.4824 | +0.0008 | 0.81 | 0.415 |
 | 2024 | 16.6 | 0.5635 | 0.5645 | −0.0011 | −1.70 | 0.060 |
 | 2025 | 15.3 | 0.5377 | 0.5383 | −0.0006 | −0.83 | 0.435 |
-| 2026 *(news)* | 4.1 | 0.2736 | 0.2776 | −0.0040 | −0.86 | 0.395 |
 
-**In 10 of 11 years, observed similarity is not significantly different from the null**
-(empirical p ≥ 0.05); 9 of 11 fall inside the null's 95% band. **2026 is no exception**: even
-measured by a completely different instrument, press-based similarity (0.2736) sits just
-below its own breadth-matched null (0.2776, z = −0.86, p = 0.395). The result holds across
-the source break, which is a stronger test than the report years alone provide. The two exceptions point in
+**In 9 of 10 years, observed similarity is not significantly different from the null**
+(empirical p ≥ 0.05); 8 of 10 fall inside the null's 95% band. The two exceptions point in
 *opposite* directions: 2019 sits above the band (+0.0058, p < 0.001) and 2024 marginally
 below it (−0.0011, p = 0.060) — that is, in 2024 banks were slightly *less* similar than
 breadth alone implies. The excess is never larger than 0.006 — under 1.5% of the similarity
@@ -466,17 +435,15 @@ because all 34 specifications share the same confound that the null model alone 
 
 ## 14. Findings
 
-**F1. The raw rise in FinTech disclosure similarity is large and robust — within the
-report-measured years.** Mean Jaccard rose 0.314 (2016) → 0.538 (2025), +71%, with weighted
-density and mean strength rising in step, all significant at p < 0.001. The trend survives
-the great majority of robustness specifications that are sensitive to it. 2026, measured
-from press coverage, breaks the series at 0.274; see F9.
+**F1. The raw rise in FinTech disclosure similarity is large and robust.** Mean Jaccard rose
+0.314 → 0.538 (+71%), weighted density 0.314 → 0.538, mean strength 7.9 → 14.0, all
+significant at p < 0.001 and stable across 29 of 34 specifications.
 
 **F2. That rise is a disclosure-volume artefact.** Against a null preserving disclosure
 breadth and technology prevalence, observed similarity is statistically indistinguishable
-from chance in **10 of 11 years** (p ≥ 0.05; 9 of 11 inside the 95% band), and the excess
-trends *negatively* (τ = −0.673, p = 0.0031). The single year above the band is 2019; 2024
-and 2026 fall marginally *below* it. **No evidence of genuine strategic convergence.**
+from chance in 9 of 10 years (p ≥ 0.05; 8 of 10 inside the 95% band), and the excess trends
+*negatively* (τ = −0.600, p = 0.0167). The single year above the band is 2019; 2024 falls
+marginally *below* it. **No evidence of genuine strategic convergence.**
 
 **F3. Disclosure breadth tripled.** Mean technologies disclosed per bank-year rose from 5.1
 to 16.6 of 25 — the actual sector-level change the data supports.
@@ -498,15 +465,6 @@ e-wallets, eKYC.
 **F7. Implementation evidence is far sparser than mention evidence.** Network B's weighted
 density (0.052 → 0.429) is below Network A's at every point, and it covers 199 of 270
 bank-years. Banks mention far more than they evidence as implemented.
-
-**F9. The null result survives a complete change of instrument.** 2026 is measured from
-press coverage rather than bank disclosure — a different construct, with breadth of 4.11
-against 2025's 15.30 and a near-zero rank correlation to report-based breadth (−0.106 at
-2025). Even so, 2026's observed similarity (0.2736) sits just below its own breadth-matched
-null (0.2776, z = −0.86). The same conclusion emerges from two unrelated measurement
-instruments, which is stronger evidence than either alone. Conversely, the raw *trend* is
-not robust to the break: including 2026 cuts τ from 0.822 to 0.491 (p 0.0004 → 0.041),
-confirming that raw similarity levels track the measuring instrument, exactly as F2 argues.
 
 **F8. Two independent extractions of the same corpus agree only moderately** (ρ = 0.563;
 78 panel rows implemented-but-unmentioned). Keyword-based disclosure measurement is

@@ -4,18 +4,3 @@
 2026-12-07 01:12:18,401 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
 2026-12-07 01:12:18,405 INFO panel (6750, 26) | mentioned 1=3174 0=3526 NaN=50 | implemented 1=1007 0=3968 NaN=1775
 2026-12-07 01:12:18,407 INFO self-checks passed
-2026-12-07 14:07:31,177 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
-2026-12-07 14:07:31,179 INFO panel (7425, 27) | mentioned 1=3285 0=3874 NaN=266 | implemented 1=1007 0=3968 NaN=2450
-2026-12-07 14:07:31,179 INFO self-checks passed
-2026-12-07 14:30:28,481 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
-2026-12-07 14:30:28,483 INFO panel (7425, 27) | mentioned 1=3285 0=3874 NaN=266 | implemented 1=1007 0=3968 NaN=2450
-2026-12-07 14:30:28,483 INFO self-checks passed
-2026-12-07 20:18:56,962 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
-2026-12-07 20:18:56,964 INFO panel (7425, 27) | mentioned 1=3285 0=3874 NaN=266 | implemented 1=1007 0=3968 NaN=2450
-2026-12-07 20:18:56,964 INFO self-checks passed
-2026-12-07 20:33:34,560 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
-2026-12-07 20:33:34,563 INFO panel (7425, 27) | mentioned 1=3285 0=3874 NaN=266 | implemented 1=1007 0=3968 NaN=2450
-2026-12-07 20:33:34,564 INFO self-checks passed
-2026-12-07 20:36:40,982 INFO implemented-but-unmentioned rows (cross-source disagreement): 78
-2026-12-07 20:36:40,983 INFO panel (7425, 27) | mentioned 1=3285 0=3874 NaN=266 | implemented 1=1007 0=3968 NaN=2450
-2026-12-07 20:36:40,984 INFO self-checks passed

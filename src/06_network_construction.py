@@ -166,18 +166,10 @@ def main() -> None:
     A = pd.read_csv(OUT / "adjacency_binary_2020.csv", index_col=0)
     assert set(np.unique(A.values)) <= {0, 1}
     assert np.allclose(A.values, A.values.T), "binary matrix must be symmetric"
-    # NaN weight is legitimate in exactly two situations, and both become 0-weight
-    # non-edges rather than being silently treated as similarity:
-    #   (a) the pair shares fewer than MIN_SHARED usable technologies (implementation
-    #       layer, where context coverage is thin);
-    #   (b) the union is empty - neither bank has a single positive technology, so
-    #       Jaccard is undefined, not zero. In 2026 this happens for SGB-SSB, both of
-    #       which have no press coverage mapping onto the taxonomy.
+    # NaN weight is legitimate: pairs below MIN_SHARED usable technologies (47 in the
+    # implementation layer) carry no similarity and become 0-weight non-edges.
     assert ed.weight.dropna().between(0, 1).all()
-    nan_rows = ed[ed.weight.isna()]
-    bad = nan_rows[(nan_rows.n_shared_tech >= 10) & (nan_rows.n_union > 0)]
-    assert bad.empty, "unexplained NaN weights" + bad[
-        ["network", "year", "source", "target"]].to_string()
+    assert ed.loc[ed.weight.isna(), 'network'].eq('B_implementation').all()
     log.info("edges=%d grid=%d rows; adjacency matrices %d-%d written",
              len(ed), len(gd), YEARS[0], YEARS[-1])
     log.info("self-checks passed")
