@@ -18,6 +18,43 @@ and are described in §0; all other sections describe files this pipeline writes
 | `press_signals.csv`, `jobs_cleaned.csv`, `fintech_banks_raw_2016_2026.csv` | mention / job ad | auxiliary triangulation only; not used in the panel |
 | `master_financial_statements_27_banks_standardized/*.xlsx` | bank | balance sheet, P&L, NPL/CASA, ratios; bank-level controls, not used in the network |
 
+## 0b. Configuration (edit these, not the notebooks)
+
+These files carry the choices the pipeline used to hardcode. Changing them changes the
+result; nothing downstream assumes a fixed technology count.
+
+**`configs/taxonomy_axis.csv`** — one row per technology
+
+| Variable | Type | Definition |
+|---|---|---|
+| `technology_id` | str | `T01`…; must be unique. A new row adds a technology |
+| `technology_name`, `technology_category` | str | Display name and the category it rolls up to |
+| `source_a_column` | str | The `Tu_dien_Keyword` column this technology reads its terms from |
+| `is_umbrella` | bool | Cross-cutting rhetoric rather than a specific technology; the robustness suite re-runs everything with these excluded |
+| `provenance` | cat | `QD810` · `FSB` · `LIT` — which normative source names this technology |
+| **`provenance_source`** | str | The full citation for that band. **Required**; the build refuses a blank |
+| `provenance_locator` | str | The specific phrase in the source document, so the claim is checkable rather than asserted |
+| **`enabled`** | bool | `False` drops the technology from the axis entirely |
+| `literature_note` | str | Free text; the place to justify a `LIT` row |
+
+**`configs/keyword_overrides.csv`** — one row per term added to or dropped from the
+inherited dictionary
+
+| Variable | Type | Definition |
+|---|---|---|
+| `technology_id` | str | Which technology the term belongs to; must exist in the axis |
+| `term` | str | The term itself. **Write Vietnamese with diacritics** — matching is NFC-normalised, not accent-folded, so `ngan hang mo` finds nothing and `ngân hàng mở` finds 246 hits |
+| `case_sensitive` | bool | `True` routes the term to the case-sensitive abbreviation list, so `AI` cannot match inside `email` |
+| `action` | cat | `add` or `drop` |
+| **`source_citation`** | str | Where the term comes from. **Required** — an uncited term is exactly the provenance gap this file exists to close |
+| `note` | str | Free text |
+
+**`configs/config.yaml` → `threshold:`** — `null_alphas`, `headline_alpha`, `null_reps`.
+The network's edge cutoff is **derived** from each year's curveball null rather than picked;
+see §8 and `PROJECT_REPORT.md` Phase 06.
+
+---
+
 ---
 
 ## 1. `outputs/audit/data_inventory.csv` — one row per file in `Data/`
@@ -98,7 +135,42 @@ and are described in §0; all other sections describe files this pipeline writes
 | `report_id`, `report_type`, `page_number` | | **Traceability to the source document and page** |
 | `source_group`, `source_file` | str | Originating keyword group and input file |
 
-## 6. `outputs/panel/bank_technology_panel.{csv,parquet}` — 27 × 10 × 25 = 6,750 rows
+## 5b. `outputs/fintech/validation_sample.csv` — 300 records
+
+Stratified by predicted status × period × bank tier × technology category, seed 42. Rare
+classes are oversampled on purpose: a simple random sample would hold ~1 `NEGATED` record.
+
+| Variable | Type | Definition |
+|---|---|---|
+| `evidence_id` … `rules_fired` | | Carried over from `fintech_evidence.csv` (§5) |
+| `bank_tier`, `period` | cat | The stratification keys: `large`/`mid`/`small` and `2016-2018`/`2019-2021`/`2022-2025` |
+| **`manual_status`** | cat | The reference label under which metrics are reported. Same five values as `implementation_status`. **Produced by an AI, not a human reader** — see `label_source` |
+| `manual_status_v1` | cat | First labelling pass, kept for audit. Pass 2 reclassified 22 award/recognition records to `GENERIC` per codebook case E; that correction was made *after* seeing the confusion matrix and raised accuracy from 0.310 to 0.347 |
+| **`label_source`** | str | Who produced `manual_status`. Currently `AI (Claude Opus) - blind to prediction; NOT human ground truth`. **Any accuracy figure drawn from this file must be reported with this provenance.** |
+| `manual_notes` | str | Free text; intended for marking records the context window cannot decide |
+
+283 of 300 `evidence_text` values begin mid-word and are capped at 250 characters, so some
+records carry too little context to separate `IMPLEMENTED` from `PLANNED`. This limits any
+labeller, human or otherwise.
+
+## 5c. `outputs/fintech/validation_metrics.csv` — one row per status class
+
+Written only when `11_validation_metrics.ipynb` runs with `SCORE_MODE = True`; the notebook
+raises rather than scoring an unlabelled sample.
+
+| Variable | Type | Definition |
+|---|---|---|
+| `status` | cat | The class being scored |
+| `n_manual`, `n_predicted` | int | Reference count and predicted count in the 300-record sample |
+| `true_positives`, `false_positives`, `false_negatives` | int | Confusion counts for this class |
+| `precision`, `recall`, `f1` | float | Per-class metrics; `f1` is `NaN` when precision and recall are both 0 |
+| `precision_ci_low/high`, `recall_ci_low/high` | float | **Wilson score 95% intervals**, not normal-approximation. A class with `n_manual` under 20 has an uninformative interval and must not be quoted as a point estimate |
+
+Headline figures (`validation_metrics.md`): accuracy **0.347** (Wilson CI 0.295–0.402,
+n = 300), Cohen's kappa **0.172**. These measure agreement between the rules and AI labels,
+not against human ground truth.
+
+## 6. `outputs/panel/bank_technology_panel.{csv,parquet}` — 27 × 11 × 25 = 7,425 rows
 
 | Variable | Type | Definition |
 |---|---|---|
@@ -134,13 +206,13 @@ and are described in §0; all other sections describe files this pipeline writes
 
 | File | Content |
 |---|---|
-| `adjacency/adjacency_matrix_<year>.csv` | **Primary** weighted matrix W_t for Network A. Symmetric, diagonal 0, entries = Jaccard ∈ [0,1] |
+| `adjacency/adjacency_<network>_weighted_<year>.csv` | **Primary** weighted matrix W_t, one per network (`A_mention`, `B_implementation`, `A_matched199`). Symmetric, diagonal 0, entries = Jaccard ∈ [0,1]. Read by phases 07 and 10 |
 | `adjacency/adjacency_<network>_weighted_<year>.csv` | Same for each of the three networks |
-| `adjacency/adjacency_binary_<year>.csv` | Binary A_t at the 75th-percentile cutoff (reference binarisation) |
+| `adjacency_binary_<year>.csv` | Binary A_t at the **derived** cutoff: the `headline_alpha`-th percentile (default 95) of that year's own curveball null. An edge survives only where the two banks are more similar than that share of equally-prolific pairs would be by chance. The cutoff is re-estimated per year, so it tracks rising disclosure breadth instead of being frozen. **A year with fewer than 3 banks holding a complete technology vector gets no file at all** rather than an invented cutoff; no year currently trips that guard. 2026 does get a cutoff, but the null it comes from is drawn on the 17-technology axis the NEWS branch reaches, not the 25-technology axis, so its cutoff and density are not comparable with the report-measured years |
 | `network_edges.csv` | Long edge list: `network`, `year`, `source`, `target`, `weight` (= Jaccard), plus the three alternative measures and `n_intersect`/`n_union`/`n_shared_tech` |
-| `threshold_grid.csv` | One row per network × year × binarisation scheme × parameter, with `n_edges`, `density`, `n_components`, `largest_cc`, `avg_clustering`, `isolates`. Schemes: `percentile` {50,60,70,75,80,90}, `topk` {3,4,5,6}, `absolute` {0.3,0.4,0.5,0.6} |
+| `threshold_grid.csv` | One row per network × year × binarisation scheme × parameter, with `n_edges`, `density`, `n_components`, `largest_cc`, `avg_clustering`, `isolates`. Schemes: `percentile` {50,60,70,75,80,90}, `topk` {3,4,5,6}, `absolute` {0.3,0.4,0.5,0.6}, `null_model` {90,95,99}. The `cutoff` column holds the derived threshold and is `NaN` for the fixed schemes.<br><br>**The two kinds of scheme answer different questions.** `percentile` and `topk` fix the retained share of edges *by construction*, so their density cannot trend and a flat reading there is arithmetic, not evidence. Only `null_model` leaves that share free to move. The scheme is named `null_model`, not `null`, because `pandas.read_csv` parses the bare string `null` as a missing value and silently empties the column |
 
-Networks: `A_mention` (primary, 270 cells) · `B_implementation` (199 cells) · `A_matched199` (mention layer restricted to B's cells, so A-vs-B differences reflect the construct, not the sample) · `C_vendor_couse` **not constructed** (see `docs/limitations.md`).
+Networks: `A_mention` (primary, 270 cells) · `B_implementation` (199 cells) · `A_matched199` (mention layer restricted to B's cells, so A-vs-B differences reflect the construct, not the sample) · `C_vendor_couse` **not constructed** (see `docs/PROJECT_REPORT.md`).
 
 ## 9. `outputs/metrics/node_metrics.csv` — bank × year × network
 
@@ -195,10 +267,78 @@ Robustness is judged on the **trend's sign and significance**, not its level: le
 
 ---
 
+## 13. `outputs/method_comparison/` — phase 13, three measurement models
+
+Phase 13 re-measures convergence with three independent models on the **same 199 observed
+bank-year cells**, each against its own null. All three operate on documents **rarefied to a
+common token budget** (default 500, drawn without replacement), because raw context length
+rises monotonically across years (Kendall tau = +1.000) and would otherwise drive any
+text-based measure on its own.
+
+**`method_trend_comparison.csv`** — one row per model (`M1_jaccard`, `M2_tfidf_cosine`, `M3_nmf_topic`)
+
+| Variable | Type | Definition |
+|---|---|---|
+| `observed_first`, `observed_last`, `observed_tau`, `observed_p`, `observed_verdict` | | Raw mean similarity in the first and last year, plus the Kendall trend over the raw series |
+| `excess_*` | | The same quantities for **observed minus null mean**, which is what the convergence claim rests on |
+| `excess_sign` | cat | Whether the observed series sits `above null` or `below null` |
+| `years_differing_from_null` / `n_years` | int | How many years fall outside the null's 95% band |
+
+The headline disagreement lives in this file: M1's raw series rises (tau +0.689) while its
+**excess falls** (tau −0.511), whereas M2 and M3 sit *below* their nulls with rising excess.
+A raw trend and an excess trend are different claims; see `PROJECT_REPORT.md` §6.5.
+
+**`method_null_models.csv`** — one row per model × year: `observed`, `null_mean`, `null_sd`,
+the 2.5/97.5 percentiles, `excess`, `z_score` and `p_empirical`. M1 uses the curveball move
+(degree-preserving: both margins held fixed); M2 and M3 use a pooled-term multinomial null.
+
+**`method_pair_agreement.csv`** — one row per year. Spearman rho between each pair of models
+over the `n_pairs` bank pairs, plus `mean_tokens_raw` and `rarefy_sd_tfidf` (the measure's
+own sampling noise across rarefaction draws).
+
+**`method_length_confound.csv`** — one row per model: Spearman rho of the observed series and
+of the excess series against mean token count. **Reported because it is unflattering**:
+rarefaction moved the confound rather than removing it — M2's excess still tracks length at
+rho = +0.96, and M3's at +0.78.
+
+**`method_budget_sensitivity.csv`** — one row per token budget (200/300/500/1000) with each
+text model's tau, p and verdict, plus how many documents survive that budget. The verdicts
+are identical at all four budgets, so the choice of 500 is not load-bearing.
+
+## 14. `outputs/dashboard/` — phase 14, per-bank source register
+
+**`bank_source_register.csv`** — one row per document or signal attached to a bank
+
+| Variable | Type | Definition |
+|---|---|---|
+| `bank_id`, `year` | | Keys |
+| `source_kind` | cat | `annual_report` (the only source the panel is built from) · `news` · `press` · `job_ad`. The last three are triangulation only and never enter the network |
+| `doc_type` | cat | `BCTN` (annual report) or `PTBV` (sustainability report); blank for auxiliary rows |
+| `extraction_method` | cat | `TEXT` (PDF text layer) or `OCR`. OCR documents average 27,297 words against 57,956 for text-layer ones, so this column is the OCR-bias flag at document level |
+| `status` | cat | `OK` or `MISSING`. The two `MISSING` rows (VBB 2016, PGB 2017) are **kept**: a bank-year with no document is a coverage fact, and dropping it would make the register look complete |
+| `n_pages`, `n_words`, `n_keyword_hits` | num | Document size and raw hit count; `NaN` on auxiliary rows |
+| `title`, `url` | str | The document's own title and the URL it was collected from. **This is the only surviving pointer to the source** — the PDFs themselves are gone (`PROJECT_REPORT.md` §6.1 limit 2) |
+| `pdf_file` | str | Original file name only; the collector's local path is stripped as it is a dead reference |
+| `publisher` | str | For auxiliary rows, who published the item |
+
+**`bank_source_summary.csv`** — one row per bank: `reports_ok`, `reports_missing`,
+`ocr_docs`, `total_pages`, `total_words`, `first_year`, `last_year`, plus a column per
+auxiliary `source_kind`. Counts **documents**, not keyword hits, so it answers "what is this
+bank's evidence base" rather than "how much did it disclose".
+
+**`dashboard_data.json`** — the same data plus disclosure breadth, per-bank technology lists
+and mention-layer centrality, bundled for the viewer. Every value is copied from an existing
+output; notebook 14 asserts the copy back against the panel bank-year by bank-year.
+
+**`bank_explorer_standalone.html`** — the viewer, with the bundle inlined by
+`notebooks/build_dashboard.py`. Self-contained because the artifact sandbox blocks `fetch`
+of a sibling `.json`.
+
 ## Conventions
 
 - **Bank key** is always `bank_id` (3-letter ticker). **Technology key** is always `technology_id` (`T01`–`T25`).
 - **Missing is never 0.** Every 0 in the panel is backed by a `coverage_state` confirming the report was read; unobserved cells are `NaN` and are dropped pairwise in similarity computation.
 - All similarity measures lie in [0,1]; all adjacency matrices are symmetric with a zero diagonal.
 - Random seed 42 everywhere (Louvain, betweenness, spring layouts, null models).
-- Years 2016–2025 only. 2026 exists solely in news and job-ad sources, never in report data, and is excluded rather than shown as a partial year.
+- **Accuracy figures are self-graded.** `manual_status` in the validation sample is AI-produced, never human-coded; `label_source` carries that provenance and it must travel with every metric quoted from it.
+- **2026 is measured by a different instrument.** It exists solely in news and job-ad sources, never in report data. It is kept in the panel and in every network, flagged by `source_regime`, and its levels are never compared with the report-measured years 2016–2025.

@@ -2,11 +2,12 @@
 
 This document records each step: its purpose, method, formula, implementing code, inputs,
 outputs, quality checks, and the data-handling decisions taken. Read it alongside
-`docs/decisions.md` (the three researcher-approved framing choices) and
-`docs/limitations.md`.
+[`PROJECT_REPORT.md`](PROJECT_REPORT.md) (architecture and findings) and
+[`HUONG_DAN_VA_PHAN_TICH.md`](HUONG_DAN_VA_PHAN_TICH.md) (how to run it, and what the
+results mean).
 
 **Unit of analysis:** bank × year. **Population:** 27 Vietnamese commercial banks,
-2016–2025. **Object measured:** similarity between banks in the FinTech technologies
+2016–2026 (2026 is news-measured; see Step 8). **Object measured:** similarity between banks in the FinTech technologies
 their annual and sustainability reports *disclose*.
 
 ---
@@ -41,7 +42,7 @@ to average away.
 
 ---
 
-## Step 1. Data audit — `src/01_data_audit.py`
+## Step 1. Data audit — `notebooks/01_data_audit.ipynb`
 
 **Purpose.** Inventory every file, verify readability, and decide for each of the 270
 bank-years what we can and cannot claim to have observed.
@@ -78,7 +79,7 @@ one of the five; file paths unique.
 
 ---
 
-## Step 2. FinTech taxonomy — `src/02_fintech_taxonomy.py`
+## Step 2. FinTech taxonomy — `notebooks/02_fintech_taxonomy.ipynb`
 
 **Purpose.** One hierarchical technology axis, mapped onto the brief's 10 categories, with
 every term traceable to the dictionary that produced it.
@@ -111,7 +112,7 @@ R5 (prevalence) and R6 (taxonomy) rather than being discovered afterwards.
 
 ---
 
-## Step 3. Evidence extraction and status classification — `src/03_fintech_extraction.py`
+## Step 3. Evidence extraction and status classification — `notebooks/03_fintech_extraction.ipynb`
 
 **Purpose.** Turn 29,599 keyword hits into auditable evidence records, each classified by
 implementation status, each traceable to a document and page.
@@ -174,11 +175,11 @@ classifier behaviour assertions.
 
 **What is not claimed.** These labels are **reproducible, not validated**. No ground truth
 exists, so — as the brief requires — **no precision, recall or F1 is reported.** See
-`docs/fintech_extraction_validation.md` for what is reported instead.
+`docs/PROJECT_REPORT.md` for what is reported instead.
 
 ---
 
-## Step 4. Panel construction — `src/04_panel_construction.py`
+## Step 4. Panel construction — `notebooks/04_panel_construction.ipynb`
 
 **Purpose.** A complete bank × year × technology panel in which 0, 1 and missing are
 distinct and justified.
@@ -207,9 +208,9 @@ length; per-1,000-word normalisation reduces this to **0.078**. Binary presence 
 Jaccard primitive) is largely immune to length, which is a substantive reason to prefer it
 as the primary measure rather than a convenience.
 
-**Result.** 6,750 rows. `mentioned`: 3,174 ones / 3,526 zeros / **50 NaN** (the 2
-uncollected bank-years × 25). `implemented`: 1,007 / 3,968 / **1,775 NaN** (the 71 cells
-without context × 25).
+**Result.** 7,425 rows (27 banks × 11 years × 25 technologies). `mentioned`: 3,285 ones /
+3,874 zeros / **266 NaN**. `implemented`: 1,007 / 3,968 / **2,450 NaN** (cells with no
+retrievable context).
 
 **Cross-source disagreement recorded, not hidden.** 78 rows are `implemented=1` while
 `mentioned=0` — source B found implementation evidence where source A's narrower
@@ -223,7 +224,7 @@ exactly 2×25; every `mentioned=1` has a positive count; every observed zero-cou
 
 ---
 
-## Step 5. Similarity — `src/05_similarity.py`
+## Step 5. Similarity — `notebooks/05_similarity.ipynb`
 
 **Purpose.** Quantify, per year, how alike two banks' disclosed technology portfolios are.
 
@@ -264,13 +265,14 @@ vectors score exactly 1.0 and disjoint vectors 0.0.
 
 ---
 
-## Step 6. Network construction — `src/06_network_construction.py`
+## Step 6. Network construction — `notebooks/06_network_construction.ipynb`
 
 **Purpose.** Build W_t for each year, plus the binarisation families needed for the
 sensitivity analysis.
 
 **Adjacency matrix.** W_t = [w_ij,t] with w_ij,t = J(X_i,t, X_j,t), **symmetric**, **zero
-diagonal**, entries in [0,1]. Written as `adjacency_matrix_<year>.csv` for 2016–2025.
+diagonal**, entries in [0,1]. Written as `adjacency/adjacency_<network>_weighted_<year>.csv`
+for 2016–2026.
 
 **Networks.**
 
@@ -290,7 +292,7 @@ networks differ" would be uninterpretable.
 (temenos 24, backbase 2, fico/nice 2, fis 1, smartpay 1), concentrated in 2025–26.
 Shared-vendor edges would rest on under 10 bank pairs in two years. The brief forbids the
 shortcut of inferring co-use from co-mention, so nothing is fabricated. Researcher-approved
-(`docs/decisions.md` Q3); recorded in `docs/limitations.md`.
+(`docs/PROJECT_REPORT.md` Q3); recorded in `docs/PROJECT_REPORT.md`.
 
 **Thresholding — not chosen by fiat.** The **weighted network is primary and uses no
 threshold at all**. Three binarisation families are emitted purely for sensitivity:
@@ -301,12 +303,12 @@ least-similar banks (discarding information about them); `topk` never isolates b
 edges where similarity is weak.
 
 **Quality checks.** Weighted and binary matrices symmetric with zero diagonal; binary
-values ⊆ {0,1}; all ten required `adjacency_matrix_<year>.csv` files exist; NaN weights
+values ⊆ {0,1}; every required `adjacency/adjacency_<network>_weighted_<year>.csv` exists; NaN weights
 occur only in the implementation layer.
 
 ---
 
-## Step 7. Network analysis — `src/07_network_analysis.py`
+## Step 7. Network analysis — `notebooks/07_network_analysis.ipynb`
 
 **Purpose.** Characterise position and structure per network-year.
 
@@ -341,7 +343,7 @@ partition the nodes exactly.
 
 ---
 
-## Step 8. Temporal analysis — `src/08_temporal_analysis.py`
+## Step 8. Temporal analysis — `notebooks/08_temporal_analysis.ipynb`
 
 **Purpose.** Answer the six research questions, and test whether rising similarity is real.
 
@@ -373,12 +375,14 @@ community); per-technology `co_mention_rate` (what drives measured similarity) r
 *alongside* `discriminative_rate` (what actually separates banks) — a ubiquitous
 technology scores high on the first and near zero on the second.
 
-**2026.** Excluded entirely. It appears only in news and job-ad sources, never in report
-data, so there is no partial year to adjust — there is no year.
+**2026.** Kept in the panel and in every network, flagged by `source_regime`. It appears
+only in news and job-ad sources, never in report data, so its levels are never compared
+with the report-measured years — see `PROJECT_REPORT.md` §F5 and robustness family R9,
+which reports every trend with 2026, without 2026, and on a fixed technology set.
 
 ---
 
-## Step 9. Robustness — `src/09_robustness.py`
+## Step 9. Robustness — `notebooks/09_robustness.ipynb`
 
 **Purpose.** Test whether the headline conclusion survives alternative defensible choices.
 
@@ -404,7 +408,7 @@ Spearman correlation per year.
 
 ---
 
-## Step 10. Visualisation — `src/10_visualization.py`
+## Step 10. Visualisation — `notebooks/10_visualization.ipynb`
 
 **Purpose.** Ten print-ready figures, one idea each.
 
@@ -435,7 +439,7 @@ states that Louvain ids are arbitrary labels and **not comparable across years**
 
 ## Methodological limitations
 
-See `docs/limitations.md`. The four that most constrain interpretation: no access to source
+See `docs/PROJECT_REPORT.md`. The four that most constrain interpretation: no access to source
 documents (inherited extraction, unauditable); OCR bias correlated with bank size (70/270
 documents, 2.1× fewer words); coverage asymmetry between the mention and implementation
 layers (270 vs 199 cells); and no ground truth for the status classifier.

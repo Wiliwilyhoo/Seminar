@@ -77,6 +77,6 @@ Coverage: 27 banks, 10 years, 199 of 270 bank-year cells, 310 documents, 23 of 2
 
 ## What is NOT claimed
 
-- These rules are **unvalidated against ground truth**; the labels are reproducible, not verified. Phase 4 hand-labels a stratified sample and reports agreement on that sample only.
+- These rules score **accuracy 0.347 (Wilson CI 0.295-0.402, n=300) and kappa 0.172** against the phase-11 validation sample, whose reference labels are **AI-produced, not human ground truth** (see `validation_metrics.md` and `PROJECT_REPORT.md` Appendix B). `MENTIONED` is the no-rule-fired default and scores precision 0.197; `NEGATED` is wrong on all 22 sampled predictions. Read every status breakdown below as the distribution of a rule, not of reality.
 - `IMPLEMENTED` means *the report states completion*, not that the system is independently confirmed to operate.
 - Evidence exists for 199/270 bank-year cells only. The 71 cells without context are `NaN` for implementation, never 0.

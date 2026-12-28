@@ -1,4 +1,4 @@
-"""Shared bootstrap for the notebook edition of the pipeline.
+"""Shared bootstrap for every notebook in the pipeline.
 
 Notebooks differ from scripts in three ways that matter, and this module is the single
 place each is handled so all 13 notebooks behave identically:
@@ -76,8 +76,8 @@ def setup(name: str, logfile: str):
 def check(condition: bool, message: str) -> None:
     """Assertion that survives `python -O` and reads clearly in a notebook traceback.
 
-    The script edition uses bare `assert`; notebooks use this so the quality gates
-    cannot be silently stripped and the failure message is always shown.
+    Preferred over a bare `assert`, which `python -O` strips: the quality gates cannot
+    be silently removed and the failure message is always shown.
     """
     if not condition:
         raise PipelineError(f"CHECK FAILED: {message}")

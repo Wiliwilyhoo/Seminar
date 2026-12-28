@@ -1,16 +1,26 @@
-2026-12-07 00:54:59,027 INFO published research_report.md (549 lines); headline numbers verified against results
-2026-12-07 00:54:59,027 INFO 29/34 robustness specs increasing; 8/10 years inside null band
-2026-12-07 00:55:27,117 INFO published research_report.md (549 lines); headline numbers verified against results
-2026-12-07 00:55:27,117 INFO 29/34 robustness specs increasing; 8/10 years inside null band
-2026-12-07 01:29:52,747 INFO published research_report.md (549 lines); headline numbers verified against results
-2026-12-07 01:29:52,748 INFO 29/34 robustness specs increasing; 8/10 years inside null band
-2026-12-07 01:30:35,375 INFO published research_report.md (549 lines); headline numbers verified against results
-2026-12-07 01:30:35,376 INFO 29/34 robustness specs increasing; 8/10 years inside null band
-2026-12-07 14:29:59,001 INFO published research_report.md (591 lines); headline numbers verified against results
-2026-12-07 14:29:59,002 INFO 37 robustness specs; 9/11 years inside null band; R9 rows=3
-2026-12-07 20:17:52,231 INFO published research_report.md (591 lines); headline numbers verified against results
-2026-12-07 20:17:52,231 INFO 37 robustness specs; 9/11 years inside null band; R9 rows=3
-2026-12-07 20:32:46,371 INFO published research_report.md (591 lines); headline numbers verified against results
-2026-12-07 20:32:46,372 INFO 37 robustness specs; 9/11 years inside null band; R9 rows=3
-2026-12-07 20:50:29,863 INFO published research_report.md (591 lines); headline numbers verified against results
-2026-12-07 20:50:29,864 INFO 37 robustness specs; 9/11 years inside null band; R9 rows=3
+2026-12-28 00:56:48,091 INFO published research_report.md (609 lines); headline numbers verified against results
+2026-12-28 00:56:48,091 INFO 41 robustness specs; 9/11 years inside null band; R9 rows=3
+2026-12-28 01:24:36,598 INFO published research_report.md (609 lines); headline numbers verified against results
+2026-12-28 01:24:36,599 INFO 41 robustness specs; 9/11 years inside null band; R9 rows=3
+2026-12-28 01:46:54,276 INFO published research_report.md (629 lines); headline numbers verified against results
+2026-12-28 01:46:54,277 INFO 41 robustness specs; 9/11 years inside null band; R9 rows=3
+2026-12-28 01:48:48,608 INFO published research_report.md (629 lines); headline numbers verified against results
+2026-12-28 01:48:48,609 INFO 41 robustness specs; 9/11 years inside null band; R9 rows=3
+2026-12-28 03:58:53,203 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 03:58:53,204 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 04:49:58,250 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 04:49:58,250 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 04:56:11,342 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 04:56:11,344 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 15:32:16,511 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 15:32:16,512 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 16:09:20,257 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 16:09:20,260 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 16:11:59,480 INFO published research_report.md (632 lines); headline numbers verified against results
+2026-12-28 16:11:59,481 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 16:21:36,230 INFO verified research_report_source.md (632 lines); headline numbers match the result files
+2026-12-28 16:21:36,231 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 16:24:12,096 INFO verified research_report_source.md (632 lines); headline numbers match the result files
+2026-12-28 16:24:12,098 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3
+2026-12-28 16:32:56,176 INFO verified research_report_source.md (632 lines); headline numbers match the result files
+2026-12-28 16:32:56,178 INFO 44 robustness specs; 10/11 years inside null band; R9 rows=3

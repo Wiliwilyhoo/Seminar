@@ -21,7 +21,7 @@ exceeds what disclosure growth alone would mechanically produce.
 **A statement of what is measured.** The corpus is report text. An edge measures
 *disclosure* similarity, not verified technology adoption. A bank with a strong
 investor-relations function is indistinguishable here from one with strong engineering.
-This framing is deliberate (`docs/decisions.md`) and constrains every claim below.
+This framing is deliberate (`docs/PROJECT_REPORT.md`) and constrains every claim below.
 
 ---
 
@@ -91,7 +91,7 @@ VPB. These are treated as the **population**, not a sample.
 **2026 is measured differently, and this is the single most important caveat in the
 study.** Annual reports for fiscal 2026 publish in 2027, so none exists today:
 `documents_log` holds **0 annual reports and 1,073 news items** for 2026. The year is
-included in the main network by explicit researcher decision (`docs/decisions.md` Q4),
+included in the main network by explicit researcher decision (`docs/PROJECT_REPORT.md` Q4),
 measured from press coverage, and flagged throughout by a `source_regime` column and a
 dedicated `NEWS_ONLY` coverage state.
 
@@ -102,7 +102,7 @@ disclosure — it measures media attention, a different construct. Consequently 
 numbers are not continuous with 2016–2025**: its weighted density of 0.273 (against 2025's
 0.538) reflects the instrument changing, not banks diverging. All trend tests and the null
 model in §12 are computed on the report-measured years; §13 R9 reports the headline trend
-with 2026 in, out, and with the technology set held fixed. See `docs/limitations.md` §11.
+with 2026 in, out, and with the technology set held fixed. See `docs/PROJECT_REPORT.md` §6.0.
 
 **Documents.** Annual reports (`BCTN`) and sustainability reports (`PTBV`); 310 distinct
 documents in the evidence layer.
@@ -126,7 +126,7 @@ classifier operates on report text.
 extracted on another machine and this project inherits that output; the extraction code
 cannot be inspected or re-run. Provenance (document id, page, source URL) is preserved on
 every evidence record, so every number traces to a document and page, but the extraction
-step itself is not auditable here. See `docs/limitations.md` §3.
+step itself is not auditable here. See `docs/PROJECT_REPORT.md` §6.2.
 
 **Auxiliary data not used in the network.** Standardised financial statements for all 27
 banks (balance sheet, P&L, NPL/CASA, ratios) are available for bank-level controls; press
@@ -136,7 +136,7 @@ mentions (1,072 rows) and job advertisements (592 rows) for weak triangulation.
 
 ## 6. Data Collection and Processing
 
-Full detail in `docs/methodology.md`; record-level accounting in `docs/processing_log.md`.
+Full detail in `docs/methodology.md`; record-level accounting in `docs/PROJECT_REPORT.md`.
 
 **Three independent extractions exist in the corpus** and they disagree substantially
 (`corr = 0.498`, Spearman 0.563; totals 20,885 vs 29,599), using different dictionaries
@@ -218,17 +218,30 @@ that fail the build on regression.
 score adjusted by three observable signals (keyword specificity tier, context truncation,
 OCR noise ratio).
 
-**No accuracy metrics are reported.** No ground truth exists for Vietnamese bank FinTech
-implementation status. A 300-record stratified sample is provided for hand-labelling, and
-the scoring script **refuses to run while it is unlabelled**. Until then, `implemented`
-must be read as *"the report contains language asserting completion"*, not *"the technology
-is in production"*. See `docs/fintech_extraction_validation.md`.
+**Accuracy metrics exist but rest on AI-produced reference labels, not human ground truth.**
+No human-coded ground truth exists for Vietnamese bank FinTech implementation status. The
+300-record stratified sample was labelled blind by an AI (Claude Opus) at the author's
+request; the `label_source` column records this. Because the classification rules and the
+reference labels share one source, this is **self-grading, not independent validation**.
+
+On that basis the status classifier scores **accuracy 0.347** (95% Wilson CI 0.295-0.402,
+n = 300) and **Cohen's kappa 0.172** - slight agreement. Two failure modes are localised:
+`MENTIONED` is the default branch when no rule fires, so its precision is only 0.197
+(25/127); and `NEGATED` is wrong on all 22 predictions, because the negation guard masks
+fixed `không` phrases but not `không` negating a *different* clause in the same window.
+
+Consequence: every figure broken down by `implementation_status` should be read as the
+distribution of a rule, not of reality, and `NEGATED` should be treated as unmeasured. The
+**network results are unaffected** - the binary panel asks only whether a technology appears
+in a report, never its status. `implemented` must still be read as *"the report contains
+language asserting completion"*, not *"the technology is in production"*. See
+`docs/PROJECT_REPORT.md` §6.1 and Appendix B.
 
 ---
 
 ## 9. Bank-Technology Panel Construction
 
-27 banks × 10 years × 25 technologies = **6,750 rows**, with 0, 1 and missing kept distinct:
+27 banks × 11 years × 25 technologies = **7,425 rows**, with 0, 1 and missing kept distinct:
 
 | Layer | 1 | 0 | Missing | Missing because |
 |---|---:|---:|---:|---|
@@ -395,27 +408,30 @@ mentions.
 
 | Year | Mean breadth | Observed J | Null mean | Excess | z | p |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2016 | 5.3 | 0.3142 | 0.3124 | +0.0018 | 0.49 | 0.585 |
-| 2017 | 7.4 | 0.3618 | 0.3597 | +0.0022 | 0.80 | 0.375 |
-| 2018 | 8.6 | 0.3587 | 0.3575 | +0.0012 | 0.60 | 0.595 |
-| 2019 | 10.9 | 0.4098 | 0.4039 | +0.0058 | 3.43 | **0.000** |
-| 2020 | 11.9 | 0.4126 | 0.4106 | +0.0021 | 1.47 | 0.135 |
-| 2021 | 14.1 | 0.4659 | 0.4655 | +0.0004 | 0.38 | 0.700 |
-| 2022 | 13.3 | 0.4100 | 0.4106 | −0.0005 | −0.56 | 0.585 |
-| 2023 | 14.7 | 0.4832 | 0.4824 | +0.0008 | 0.81 | 0.415 |
-| 2024 | 16.6 | 0.5635 | 0.5645 | −0.0011 | −1.70 | 0.060 |
-| 2025 | 15.3 | 0.5377 | 0.5383 | −0.0006 | −0.83 | 0.435 |
-| 2026 *(news)* | 4.1 | 0.2736 | 0.2776 | −0.0040 | −0.86 | 0.395 |
+| 2016 | 5.3 | 0.3142 | 0.3122 | +0.0020 | 0.56 | 0.590 |
+| 2017 | 7.4 | 0.3618 | 0.3594 | +0.0024 | 0.92 | 0.355 |
+| 2018 | 8.6 | 0.3587 | 0.3570 | +0.0017 | 0.77 | 0.410 |
+| 2019 | 10.9 | 0.4098 | 0.4041 | +0.0057 | 3.35 | 0.000 |
+| 2020 | 11.9 | 0.4126 | 0.4102 | +0.0024 | 1.67 | 0.090 |
+| 2021 | 14.1 | 0.4659 | 0.4653 | +0.0005 | 0.58 | 0.515 |
+| 2022 | 13.3 | 0.4101 | 0.4106 | -0.0005 | -0.53 | 0.630 |
+| 2023 | 14.7 | 0.4832 | 0.4825 | +0.0007 | 0.64 | 0.515 |
+| 2024 | 16.6 | 0.5635 | 0.5645 | -0.0010 | -1.59 | 0.100 |
+| 2025 | 15.3 | 0.5377 | 0.5381 | -0.0005 | -0.60 | 0.535 |
+| 2026 *(news)* | 4.1 | 0.2736 | 0.2777 | -0.0041 | -0.78 | 0.405 |
 
 **In 10 of 11 years, observed similarity is not significantly different from the null**
-(empirical p ≥ 0.05); 9 of 11 fall inside the null's 95% band. **2026 is no exception**: even
+(empirical p ≥ 0.05); 10 of 11 fall inside the null's 95% band. **2026 is no exception**: even
 measured by a completely different instrument, press-based similarity (0.2736) sits just
-below its own breadth-matched null (0.2776, z = −0.86, p = 0.395). The result holds across
-the source break, which is a stronger test than the report years alone provide. The two exceptions point in
-*opposite* directions: 2019 sits above the band (+0.0058, p < 0.001) and 2024 marginally
-below it (−0.0011, p = 0.060) — that is, in 2024 banks were slightly *less* similar than
-breadth alone implies. The excess is never larger than 0.006 — under 1.5% of the similarity
-level — and its trend over time is significantly **negative** (τ = **−0.600**, p = 0.0167).
+below its own breadth-matched null (0.2777, z = −0.78, p = 0.405). The result holds across
+the source break, which is a stronger test than the report years alone provide. The single
+exception is 2019 (+0.0057, p < 0.001); the nearest other reading, 2024, sits *below* the
+null mean (−0.0010, p = 0.100), so what deviation there is does not point one way. The
+excess is never larger than 0.006 — under 1.5% of the similarity level — and its trend over
+time is significantly **negative** (τ = **−0.636**, p = 0.0057).
+
+One year above the band in eleven is what a 5% test produces by construction, so 2019 should
+be read as noise unless a mechanism is proposed for it, not as a finding.
 
 > ### Principal finding
 >
@@ -432,8 +448,9 @@ level — and its trend over time is significantly **negative** (τ = **−0.600
 
 ## 13. Robustness Checks
 
-34 specifications across 9 check families; **29 of 34 (85%) reproduce the baseline
-increasing trend** in raw similarity.
+38 specifications across 10 check families (excluding the three R9 regime
+specifications, reported separately in F9); **19 of 38 reproduce the baseline increasing
+trend** in raw similarity over the full 2016–2026 window.
 
 | Check | Threat | Specs | Result |
 |---|---|---:|---|
@@ -445,13 +462,30 @@ increasing trend** in raw similarity.
 | R6 taxonomy | 11-category axis; 25 leave-one-out | 2 | all increasing |
 | R7 OCR | drop all 70 OCR bank-years | 2 | all increasing |
 | R8 volume | long vs short document subsamples | 2 | all increasing |
+| R10 provenance | QD 810 / FSB technology bands | 4 | 3 increasing, 1 flat |
 
 **The five flat results are all percentile thresholds** (p50, p70, p75, p80, p90). This is
 mechanical, not a counter-finding: a percentile cutoff fixes the share of retained edges by
 construction, so binary density cannot trend. Reported for completeness.
 
-**Leave-one-technology-out:** dropping any single technology leaves τ in a narrow band, and
-all 25 runs remain significant at 5%. **No single technology drives the raw trend.**
+**Leave-one-technology-out:** dropping any single technology leaves τ in a narrow band
+(0.418–0.564), so no single technology reverses or flattens the direction of the trend.
+Significance is more fragile: **13 of the 25 runs fall above p = 0.05**, with the baseline
+itself at p = 0.041. That fragility is driven by the news-measured 2026 point, not by the
+technology axis — on the report-measured years the baseline stands at p = 0.0004 (see R9
+and R10 below). **No single technology drives the raw trend; the 2026 instrument change
+drives the p-value.**
+
+**R10 dictionary provenance.** `Tu_dien_Keyword` states no authority for its own 25
+technologies, so each carries a `provenance` band: 17 are named verbatim in
+Quyết định 810/QĐ-NHNN, 6 more are nodes of the FSB (2017) fintech tree, and 2 (T04
+STM/CDM, T14 IoT) rest on prior literature alone — both with zero source-B hits.
+Restricting the axis to the 17 QĐ 810 technologies **strengthens** the trend rather than
+weakening it (τ 0.491 → 0.564, p 0.041 → 0.017; on report-measured years τ 0.822 → 0.867,
+p 0.0004 → 0.0001), and widens the range measured (0.239 → 0.621 against 0.314 → 0.538).
+The normative subset is the more discriminating instrument. The 23-technology band is
+weaker than either because T02 (prevalence 0.78) and T03 (0.67) are near-saturated and add
+little discriminating information — a prevalence effect (R5), not a provenance one.
 
 **Centrality rank stability:** Spearman ρ between Network A and the sample-matched A|199
 averages **0.979** (range 0.943–0.998) across all ten years. Restricting to the
@@ -460,7 +494,7 @@ context-covered cells does not reshuffle which banks are central.
 **Critically:** the robustness suite confirms the *raw* trend is stable across nearly every
 reasonable specification. It does **not** rescue the convergence interpretation. The null
 model in §12.6 is the decisive test and takes precedence over any count of specifications,
-because all 34 specifications share the same confound that the null model alone removes.
+because all 38 specifications share the same confound that the null model alone removes.
 
 ---
 
@@ -474,9 +508,9 @@ from press coverage, breaks the series at 0.274; see F9.
 
 **F2. That rise is a disclosure-volume artefact.** Against a null preserving disclosure
 breadth and technology prevalence, observed similarity is statistically indistinguishable
-from chance in **10 of 11 years** (p ≥ 0.05; 9 of 11 inside the 95% band), and the excess
-trends *negatively* (τ = −0.673, p = 0.0031). The single year above the band is 2019; 2024
-and 2026 fall marginally *below* it. **No evidence of genuine strategic convergence.**
+from chance in **10 of 11 years** (p ≥ 0.05; 10 of 11 inside the 95% band), and the excess
+trends *negatively* (τ = −0.636, p = 0.0057). The single year above the band is 2019; 2022,
+2024, 2025 and 2026 sit *below* the null mean. **No evidence of genuine strategic convergence.**
 
 **F3. Disclosure breadth tripled.** Mean technologies disclosed per bank-year rose from 5.1
 to 16.6 of 25 — the actual sector-level change the data supports.
@@ -517,7 +551,7 @@ absolute counts as precise.
 
 ## 15. Limitations
 
-Full treatment in `docs/limitations.md`; the five that most constrain interpretation:
+Full treatment in `docs/PROJECT_REPORT.md`; the five that most constrain interpretation:
 
 **15.1 Disclosure, not adoption.** Every edge is built from report text. Disclosure is
 shaped by investor-relations capacity, reporting standards and house style as well as by
@@ -537,8 +571,12 @@ every result and cannot be detected from within this project.
 often, so measurement error systematically suppresses measured disclosure for smaller banks.
 R7 drops all OCR bank-years and the raw trend survives, but the bias cannot be fully removed.
 
-**15.5 No validated accuracy for the status classifier.** No ground truth exists, so no
-precision, recall or F1 is published. All Network B results carry this caveat.
+**15.5 The status classifier is measurably weak, and its reference labels are AI-produced.**
+Accuracy 0.347 (95% Wilson CI 0.295-0.402, n = 300), Cohen's kappa 0.172. The reference
+labels in `manual_status` were produced by an AI, not a human reader, so this is
+self-grading rather than independent validation. `MENTIONED` precision is 0.197 and
+`NEGATED` is wrong on all 22 predictions. Any claim broken down by implementation status
+carries this caveat; the network results do not, since the binary panel ignores status.
 
 Also material: Network C was not constructible; the implementation layer covers 199 of 270
 cells; 2026 is absent from report data; Louvain community ids are arbitrary across years;
@@ -552,9 +590,12 @@ only.
 1. **Re-acquire the source PDFs** via the preserved `Link_Nguon` URLs and re-run extraction
    with auditable code. This is the single highest-value next step: it would make the whole
    pipeline reproducible end to end and allow full-text, section-aware segmentation.
-2. **Label the validation sample.** 300 stratified records are ready; labelling them would
-   produce legitimate precision/recall for the status classifier and allow Network B to be
-   reported with known accuracy.
+2. **Have an independent human reader re-label the validation sample**, in whole or in
+   part. The 300 records are labelled, but by an AI, which makes the current accuracy of
+   0.347 a self-grade. Human labels would yield a defensible kappa and let Network B be
+   reported with known accuracy. Separately, the two localised rule failures -
+   `MENTIONED` as a catch-all default and the negation guard's scope - are directly
+   fixable in the extraction notebook.
 3. **Validate disclosure against operations.** Link disclosure measures to app-store release
    histories, IT-spend footnotes in the financial statements (already available for all 27
    banks), vendor registries or regulatory filings, to estimate the disclosure–adoption gap
@@ -569,7 +610,7 @@ only.
    passage similarity would capture the brief's Case B (same meaning, different wording)
    that dictionary synonyms handle only partially.
 7. **Construct the vendor co-use network properly** from procurement disclosures and vendor
-   client registries — the data required is named in `docs/limitations.md` §9.
+   client registries — the data required is named in `docs/PROJECT_REPORT.md` §6.4.
 
 ---
 
@@ -577,11 +618,11 @@ only.
 
 ```bash
 pip install -r requirements.txt
-python run_pipeline.py
+cd notebooks && python run_all_notebooks.py
 ```
 
 Seed 42 throughout. `Data/` is never written to. Every figure and table above regenerates
-from the scripts in `src/`, and every number traces to a document and page via
+from the notebooks in `notebooks/`, and every number traces to a document and page via
 `outputs/fintech/fintech_evidence.csv`. Phase 12 re-verifies the headline numbers quoted in
 this report against the regenerated results, so the prose cannot drift from the data.
 

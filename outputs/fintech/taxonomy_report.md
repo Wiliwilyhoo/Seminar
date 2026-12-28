@@ -8,33 +8,45 @@
 
 ## Technologies
 
-| technology_id   | technology_name                            | technology_category                    |   n_match_terms |   prevalence_270_cells | is_umbrella   |   evidence_hits_source_b |
-|:----------------|:-------------------------------------------|:---------------------------------------|----------------:|-----------------------:|:--------------|-------------------------:|
-| T01             | Ngân hàng số / Digital Banking             | Digital Banking                        |               5 |                 0.8963 | False         |                     3626 |
-| T02             | Internet Banking / Ngân hàng điện tử       | Digital Banking                        |               6 |                 0.7815 | False         |                     1321 |
-| T03             | Mobile Banking / Ứng dụng di động          | Digital Banking                        |               6 |                 0.6667 | False         |                      709 |
-| T04             | Ngân hàng tự động / Chi nhánh số (STM/CDM) | Digital Banking                        |               9 |                 0.2296 | False         |                        0 |
-| T05             | QR Code / VietQR                           | Payment Technology                     |               7 |                 0.4704 | False         |                     1122 |
-| T06             | Ví điện tử / Mobile Money                  | Payment Technology                     |               6 |                 0.3667 | False         |                      250 |
-| T07             | Thanh toán số / Không dùng tiền mặt        | Payment Technology                     |              15 |                 0.7259 | False         |                     1382 |
-| T08             | Trí tuệ nhân tạo (AI / GenAI)              | Artificial Intelligence                |               7 |                 0.5667 | False         |                     2923 |
-| T09             | Học máy / Machine Learning                 | Artificial Intelligence                |               6 |                 0.2519 | False         |                      232 |
-| T10             | Chatbot / Trợ lý ảo                        | Artificial Intelligence                |               6 |                 0.2815 | False         |                      352 |
-| T11             | Dữ liệu lớn / Phân tích dữ liệu            | Big Data and Analytics                 |               6 |                 0.5704 | False         |                     1201 |
-| T12             | Điện toán đám mây (Cloud)                  | Cloud Computing and Infrastructure     |               8 |                 0.337  | False         |                      689 |
-| T13             | Core Banking / Microservices / Agile       | Cloud Computing and Infrastructure     |               7 |                 0.7667 | False         |                      519 |
-| T14             | Internet vạn vật (IoT)                     | Cloud Computing and Infrastructure     |               3 |                 0.0296 | False         |                        0 |
-| T15             | Blockchain / Chuỗi khối                    | Blockchain and Distributed Ledger      |               6 |                 0.1296 | False         |                      152 |
-| T16             | An ninh mạng / An toàn thông tin           | Cybersecurity and Digital Identity     |               7 |                 0.6889 | False         |                     1337 |
-| T17             | Định danh điện tử (eKYC)                   | Cybersecurity and Digital Identity     |               5 |                 0.437  | False         |                      569 |
-| T18             | Sinh trắc học / Biometrics / VNeID         | Cybersecurity and Digital Identity     |               7 |                 0.3444 | False         |                      581 |
-| T19             | Chữ ký số / Hợp đồng điện tử / OCR         | Cybersecurity and Digital Identity     |               7 |                 0.2778 | False         |                       91 |
-| T20             | Tự động hóa quy trình (RPA)                | Automation                             |               5 |                 0.3815 | False         |                      400 |
-| T21             | Ngân hàng mở / Open API                    | Open Banking and Ecosystem             |               6 |                 0.4407 | False         |                      855 |
-| T22             | Hệ sinh thái số / Nền tảng số              | Open Banking and Ecosystem             |               4 |                 0.4778 | False         |                     3568 |
-| T23             | Fintech / Công nghệ tài chính              | Open Banking and Ecosystem             |               3 |                 0.4407 | True          |                     1666 |
-| T24             | Tín dụng số / Cho vay trực tuyến           | Advanced Financial Technology          |              11 |                 0.3963 | False         |                      897 |
-| T25             | Chuyển đổi số / Số hóa                     | Digital Transformation (cross-cutting) |               6 |                 0.8    | True          |                     5157 |
+| technology_id   | technology_name                            | technology_category                    |   n_match_terms |   prevalence_270_cells | is_umbrella   | provenance   |   evidence_hits_source_b |
+|:----------------|:-------------------------------------------|:---------------------------------------|----------------:|-----------------------:|:--------------|:-------------|-------------------------:|
+| T01             | Ngân hàng số / Digital Banking             | Digital Banking                        |               5 |                 0.8963 | False         | QD810        |                     3626 |
+| T02             | Internet Banking / Ngân hàng điện tử       | Digital Banking                        |               6 |                 0.7815 | False         | FSB          |                     1321 |
+| T03             | Mobile Banking / Ứng dụng di động          | Digital Banking                        |               6 |                 0.6667 | False         | FSB          |                      709 |
+| T04             | Ngân hàng tự động / Chi nhánh số (STM/CDM) | Digital Banking                        |               9 |                 0.2296 | False         | LIT          |                        0 |
+| T05             | QR Code / VietQR                           | Payment Technology                     |               7 |                 0.4704 | False         | FSB          |                     1122 |
+| T06             | Ví điện tử / Mobile Money                  | Payment Technology                     |               6 |                 0.3667 | False         | FSB          |                      250 |
+| T07             | Thanh toán số / Không dùng tiền mặt        | Payment Technology                     |              15 |                 0.7259 | False         | QD810        |                     1382 |
+| T08             | Trí tuệ nhân tạo (AI / GenAI)              | Artificial Intelligence                |               9 |                 0.5667 | False         | QD810        |                     2923 |
+| T09             | Học máy / Machine Learning                 | Artificial Intelligence                |               7 |                 0.2519 | False         | FSB          |                      232 |
+| T10             | Chatbot / Trợ lý ảo                        | Artificial Intelligence                |               6 |                 0.2815 | False         | FSB          |                      352 |
+| T11             | Dữ liệu lớn / Phân tích dữ liệu            | Big Data and Analytics                 |               6 |                 0.5704 | False         | QD810        |                     1201 |
+| T12             | Điện toán đám mây (Cloud)                  | Cloud Computing and Infrastructure     |               8 |                 0.337  | False         | QD810        |                      689 |
+| T13             | Core Banking / Microservices / Agile       | Cloud Computing and Infrastructure     |               7 |                 0.7667 | False         | QD810        |                      519 |
+| T14             | Internet vạn vật (IoT)                     | Cloud Computing and Infrastructure     |               3 |                 0.0296 | False         | LIT          |                        0 |
+| T15             | Blockchain / Chuỗi khối                    | Blockchain and Distributed Ledger      |               6 |                 0.1296 | False         | QD810        |                      152 |
+| T16             | An ninh mạng / An toàn thông tin           | Cybersecurity and Digital Identity     |               7 |                 0.6889 | False         | QD810        |                     1337 |
+| T17             | Định danh điện tử (eKYC)                   | Cybersecurity and Digital Identity     |               5 |                 0.437  | False         | QD810        |                      569 |
+| T18             | Sinh trắc học / Biometrics / VNeID         | Cybersecurity and Digital Identity     |               7 |                 0.3444 | False         | QD810        |                      581 |
+| T19             | Chữ ký số / Hợp đồng điện tử / OCR         | Cybersecurity and Digital Identity     |               7 |                 0.2778 | False         | QD810        |                       91 |
+| T20             | Tự động hóa quy trình (RPA)                | Automation                             |               5 |                 0.3815 | False         | QD810        |                      400 |
+| T21             | Ngân hàng mở / Open API                    | Open Banking and Ecosystem             |               6 |                 0.4407 | False         | QD810        |                      855 |
+| T22             | Hệ sinh thái số / Nền tảng số              | Open Banking and Ecosystem             |               4 |                 0.4778 | False         | QD810        |                     3568 |
+| T23             | Fintech / Công nghệ tài chính              | Open Banking and Ecosystem             |               3 |                 0.4407 | True          | QD810        |                     1666 |
+| T24             | Tín dụng số / Cho vay trực tuyến           | Advanced Financial Technology          |              11 |                 0.3963 | False         | QD810        |                      897 |
+| T25             | Chuyển đổi số / Số hóa                     | Digital Transformation (cross-cutting) |               6 |                 0.8    | True          | QD810        |                     5157 |
+
+## Provenance of the axis
+
+`Tu_dien_Keyword` states no authority for its own 25 technologies, so each is mapped after the fact onto the source that names it: `QD810` = named verbatim in Quyet dinh 810/QD-NHNN (SBV digital transformation plan to 2025); `FSB` = absent from QD 810 but a node of the FSB (2017) fintech tree; `LIT` = prior literature only. Robustness check R10 re-runs the network on each band.
+
+| provenance   |   count |
+|:-------------|--------:|
+| QD810        |      17 |
+| FSB          |       6 |
+| LIT          |       2 |
+
+LIT band: T04 Ngân hàng tự động / Chi nhánh số (STM/CDM) (prevalence 0.2296, 0 source-B hits), T14 Internet vạn vật (IoT) (prevalence 0.0296, 0 source-B hits)
 
 ## Category sizes
 

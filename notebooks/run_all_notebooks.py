@@ -6,11 +6,12 @@
     python run_all_notebooks.py --no-save        # run without writing outputs back
 
 Each notebook is executed with nbclient and saved WITH its outputs, so the committed
-notebooks double as an execution record. Phase 08 (the null model) dominates runtime
-at roughly 11 minutes; the default timeout is set well above it.
+notebooks double as an execution record. A full run takes about 3 minutes; phase 13
+(method comparison) is the long pole at ~70s and phase 08 (the null model) ~22s, since
+both curveball implementations are vectorised. The timeout is set far above both.
 
-This is the notebook-edition equivalent of ../run_pipeline.py and produces the same
-files in outputs/. Data/ is never written to.
+This is the pipeline's entry point: it produces every file in outputs/.
+Data/ is never written to.
 """
 from __future__ import annotations
 

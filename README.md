@@ -8,57 +8,66 @@ technologies their annual and sustainability reports **disclose**.
 > exists yet: the year rests on press coverage instead (0 annual reports, 1,073 news items).
 > It is included in the main network by researcher decision, flagged by a `source_regime`
 > column and a `NEWS_ONLY` coverage state throughout. Its numbers are **not continuous**
-> with 2016–2025 — see `docs/limitations.md` §11.
+> with 2016–2025 — see `docs/PROJECT_REPORT.md` §6.0 (quyết định Q4).
 
 > **What this study measures.** The corpus is report text. An edge therefore measures
 > *disclosure* similarity, not verified technology adoption. A bank with a strong
 > investor-relations function is indistinguishable here from one with strong engineering.
-> This framing is deliberate and researcher-approved (`docs/decisions.md`); every finding is
+> This framing is deliberate and researcher-approved (`docs/PROJECT_REPORT.md`); every finding is
 > worded accordingly.
 
 ## Quick start
 
-Two editions of the same pipeline, producing **byte-identical** outputs. Pick one.
-
-**Scripts** — for regenerating results:
-
-```bash
-pip install -r requirements.txt
-python run_pipeline.py                 # all 12 phases, ~14 min (the null model dominates)
-python run_pipeline.py --only 05       # a single phase
-python run_pipeline.py --from 07       # resume
-```
-
-**Notebooks** — for reading and inspecting the analysis step by step:
+The pipeline is **14 Jupyter notebooks**, run in numeric order.
 
 ```bash
 pip install -r requirements.txt && pip install nbformat nbclient
-cd notebooks && python run_all_notebooks.py     # headless, in order
-# or: jupyter lab   -> run 01 -> 12 in order
+cd notebooks && python run_all_notebooks.py     # headless, in order, a few minutes
+python run_all_notebooks.py --from 05           # resume
+python run_all_notebooks.py --only 09           # a single phase
+python build_dashboard.py                       # build the standalone dashboard page
+# or: jupyter lab   -> run 01 -> 14 in order
 ```
 
-Both write to the same `outputs/`. Verified identical across all 177 output files,
-including the null model. See `notebooks/README.md` for the three notebook-specific
-adaptations (root discovery, re-runnable logging, `PipelineError` instead of `sys.exit`).
+The null models (phases 06, 08 and 13) were the slow part at ~21 minutes combined. They now
+use the vectorised curveball move, which samples the same null distribution - checked on
+2020 against the previous cell-swap form: KS two-sample D = 0.058, p = 0.99, z +1.50 vs
++1.58 - at about 170x the speed.
 
-Phases read the previous phase's files from `outputs/`, so each script also runs standalone.
+**To change the technology axis or the dictionary, edit `configs/`, not a notebook:**
+
+```bash
+configs/taxonomy_axis.csv       add, drop or disable a technology; every row cites its source
+configs/keyword_overrides.csv   add or drop a term; source_citation is required
+configs/config.yaml             threshold: block - alphas for the null-derived edge cutoff
+```
+
+Re-run from phase 02 afterwards. Nothing hardcodes the technology count; the quality gates
+fail loudly on an inconsistency rather than emitting a wrong number quietly.
+
+Each notebook reads the previous one's files from `outputs/`, so a phase also runs on its
+own once its inputs exist. `nbtools.find_root()` walks upward for `configs/config.yaml`,
+so notebooks run from `notebooks/` or from the project root with no path editing.
 Seed 42 throughout. **`Data/` is never written to.**
 
 ## What the pipeline does
 
-| Phase | Script | Produces |
+| Phase | Notebook | Produces |
 |---|---|---|
-| 01 | `01_data_audit.py` | File inventory, bank master, 297-cell coverage matrix with 6 distinct states, quality report |
-| 02 | `02_fintech_taxonomy.py` | 25 technologies in 11 categories, harmonised from the **three** dictionaries already in the corpus, with a full crosswalk |
-| 03 | `03_fintech_extraction.py` | 29,563 evidence records classified IMPLEMENTED / PLANNED / MENTIONED / GENERIC / NEGATED, each traceable to document + page |
-| 04 | `04_panel_construction.py` | Bank × Year × Technology panel (7,425 rows) with **explicit 0 / 1 / missing** |
-| 05 | `05_similarity.py` | Jaccard (primary) + IDF-Jaccard, cosine, weighted Jaccard, per year |
-| 06 | `06_network_construction.py` | Weighted W_t for 2016–2026, three networks, 420-cell threshold grid |
-| 07 | `07_network_analysis.py` | Centralities, cohesion, Louvain communities |
-| 08 | `08_temporal_analysis.py` | Trends + **breadth-matched null model** (the inferential core) |
-| 09 | `09_robustness.py` | The brief's 8 checks plus R9 (source regime), 37 specifications |
-| 10 | `10_visualization.py` | 10 publication figures |
-| 11 | `11_validation_metrics.py` | Stratified sample for hand-labelling; scores it on request |
+| 01 | `01_data_audit.ipynb` | File inventory, bank master, 297-cell coverage matrix with 6 distinct states, quality report |
+| 02 | `02_fintech_taxonomy.ipynb` | 25 technologies in 11 categories, harmonised from the **three** dictionaries already in the corpus, with a full crosswalk |
+| 03 | `03_fintech_extraction.ipynb` | 29,563 evidence records classified IMPLEMENTED / PLANNED / MENTIONED / GENERIC / NEGATED, each traceable to document + page |
+| 04 | `04_panel_construction.ipynb` | Bank × Year × Technology panel (7,425 rows) with **explicit 0 / 1 / missing** |
+| 05 | `05_similarity.ipynb` | Jaccard (primary) + IDF-Jaccard, cosine, weighted Jaccard, per year |
+| 06 | `06_network_construction.ipynb` | Weighted W_t for 2016–2026, three networks, 420-cell threshold grid |
+| 07 | `07_network_analysis.ipynb` | Centralities, cohesion, Louvain communities |
+| 08 | `08_temporal_analysis.ipynb` | Trends + **breadth-matched null model** (the inferential core) |
+| 09 | `09_robustness.ipynb` | The brief's 8 checks plus R9 (source regime) and R10 (dictionary provenance), 44 specifications |
+| 10 | `10_visualization.ipynb` | 10 publication figures |
+| 11 | `11_validation_metrics.ipynb` | Stratified 300-record sample; **refuses to score until labelled**. Now labelled (by AI, not a human - see caveat below) and scored: accuracy 0.347, kappa 0.172 |
+| 12 | `12_research_report.ipynb` | Verifies the headline numbers in `docs/research_report_source.md` against the result files |
+| 13 | `13_method_comparison.ipynb` | Re-measures the same object with **two taxonomy-free models** (TF-IDF cosine, NMF topic mixture) against Jaccard, each with its own null; rarefies every document to a common token budget first |
+| 14 | `14_dashboard_data.ipynb` | Per-bank source register (every document + its URL) and the JSON bundle behind the dashboard |
 
 ## Key design decisions
 
@@ -84,42 +93,53 @@ mechanically. 200 curveball randomisations per year hold each bank's breadth **a
 technology's prevalence fixed, re-randomising only which technologies each bank mentions.
 Convergence is claimed only from *excess over this null*.
 
-**No accuracy metrics without ground truth.** None exists for Vietnamese FinTech
-implementation status, so none is published. `11_validation_metrics.py` ships a 300-record
-stratified sample and **refuses to score it while unlabelled**.
+**Accuracy metrics rest on AI labels, not human ground truth.** No human-coded ground truth
+exists for Vietnamese FinTech implementation status. The 300-record stratified sample was
+labelled blind by an AI at the author's request (`label_source` records this), so the
+resulting accuracy of 0.347 and kappa of 0.172 are **self-grading, not independent
+validation**. `MENTIONED` precision is 0.197 and `NEGATED` is wrong on all 22 predictions;
+both failures are localised in `docs/PROJECT_REPORT.md` Appendix B. The network results are
+unaffected - the binary panel ignores implementation status.
 
 **Network C (shared-vendor co-use) was not built.** Vendor evidence is 30 of 592 job-ad rows
 naming 5 vendors in 2025–26. The brief forbids inferring co-use from co-mention, so nothing
-was fabricated. See `docs/limitations.md` §9.
+was fabricated. See `docs/PROJECT_REPORT.md` §6.4.
 
 ## Repository layout
 
 ```
 Data/                             read-only inputs (29 xlsx, 6 csv)
-configs/config.yaml               paths, years, thresholds, seed
-src/01..12_*.py                   pipeline phases, each independently runnable
-run_pipeline.py                   orchestrator
-notebooks/                        notebook edition: 01..12 *.ipynb + nbtools.py
+configs/
+  config.yaml                     paths, years, seed, and the derived-threshold settings
+  taxonomy_axis.csv               the technology axis: provenance + citation per row,
+                                  `enabled` flag; edit to add, drop or re-band a technology
+  keyword_overrides.csv           terms added to / dropped from the dictionary; every row
+                                  must carry a source_citation or the build refuses
+notebooks/                        the pipeline: 01..14 *.ipynb
+  nbtools.py                      shared bootstrap (root discovery, logging, check())
   run_all_notebooks.py            executes every notebook in order
+  build_dashboard.py              inlines the phase-14 bundle into a standalone page
+  label_validation_sample.py      blind labelling helper; requires --labeller
 outputs/
   audit/        inventory, bank_master, report_coverage, data_quality_report
-  fintech/      taxonomy, crosswalk, fintech_evidence, validation_sample
+  fintech/      taxonomy, crosswalk, fintech_evidence, validation_sample + metrics
   panel/        bank_technology_panel.{csv,parquet}, wide matrices
   networks/     similarity_long, adjacency/, network_edges, threshold_grid
   metrics/      node_metrics, network_metrics, communities, temporal_*
-  robustness/   robustness_results, leave_one_tech_out
-  visualizations/  F01..F10 png
-  research_report.md
+  robustness/   robustness_results, leave_one_tech_out, source_regime
+  method_comparison/  three measurement models vs their own nulls (phase 13)
+  dashboard/    bank_source_register, bank_source_summary, dashboard_data.json,
+                bank_explorer_standalone.html (open in a browser)
+  visualizations/  F01..F10 png  (gitignored, regenerated by notebook 10)
 docs/
-  initial_data_assessment.md      what the data actually is; feasibility verdict
-  decisions.md                    the three researcher-approved framing choices
-  methodology.md                  every step: purpose, formula, code, checks
+  PROJECT_REPORT.md               ★ THE document: architecture, flow, findings,
+                                    limitations, keyword appendix, validation appendix
+  HUONG_DAN_VA_PHAN_TICH.md       ★ operator + analyst guide (VI): how to run the
+                                    pipeline and dashboard, pipeline walkthrough from
+                                    PDF to conclusion, business insight, next steps
+  research_report_source.md       input to notebook 12 (authored prose + number checks)
+  methodology.md                  per-step technical detail: formula, variables, assertions
   data_dictionary.md              every variable in every dataset
-  processing_log.md               record counts before/after each step
-  limitations.md                  ranked by threat to interpretation
-  fintech_extraction_validation.md  what can be evidenced without ground truth
-  open_questions.md               the questions as originally posed
-  progress.md                     phase status
 logs/                             one log per phase
 ```
 
@@ -129,7 +149,7 @@ logs/                             one log per phase
 (`Nguon_Bao_Cao.File_PDF` still points there) and this project inherits that output, so the
 brief's document-extraction/OCR stage is not executable or auditable here. Everything
 downstream is fully reproducible, and `Link_Nguon` holds public source URLs for
-re-acquisition. See `docs/limitations.md` §3.
+re-acquisition. See `docs/PROJECT_REPORT.md` §6.2.
 
 ## Reading the results correctly
 
