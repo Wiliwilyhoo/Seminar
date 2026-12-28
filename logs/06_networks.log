@@ -1,0 +1,117 @@
+2026-12-28 01:24:47,177 INFO A_mention built
+2026-12-28 01:24:48,271 WARNING B_implementation 2026: no pairs
+2026-12-28 01:24:48,272 INFO B_implementation built
+2026-12-28 01:24:49,413 WARNING A_matched199 2026: no pairs
+2026-12-28 01:24:49,414 INFO A_matched199 built
+2026-12-28 01:24:49,507 INFO edges=7663 grid=434 rows; adjacency matrices 2016-2026 written
+2026-12-28 01:24:49,508 INFO self-checks passed
+2026-12-28 02:21:59,399 INFO A_mention built
+2026-12-28 02:22:00,917 WARNING B_implementation 2026: no pairs
+2026-12-28 02:22:00,918 INFO B_implementation built
+2026-12-28 02:22:02,567 WARNING A_matched199 2026: no pairs
+2026-12-28 02:22:02,568 INFO A_matched199 built
+2026-12-28 02:22:02,713 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:22:02,714 INFO self-checks passed
+2026-12-28 02:22:40,190 INFO A_mention built
+2026-12-28 02:22:41,639 WARNING B_implementation 2026: no pairs
+2026-12-28 02:22:41,640 INFO B_implementation built
+2026-12-28 02:22:43,198 WARNING A_matched199 2026: no pairs
+2026-12-28 02:22:43,199 INFO A_matched199 built
+2026-12-28 02:22:43,318 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:22:43,319 INFO self-checks passed
+2026-12-28 02:23:05,316 WARNING 2026: no estimable null cutoff (0 banks with complete vectors) - no binary matrix written
+2026-12-28 02:23:08,263 INFO A_mention built
+2026-12-28 02:23:09,999 WARNING B_implementation 2026: no pairs
+2026-12-28 02:23:10,001 INFO B_implementation built
+2026-12-28 02:23:11,493 WARNING A_matched199 2026: no pairs
+2026-12-28 02:23:11,495 INFO A_matched199 built
+2026-12-28 02:23:11,642 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:23:11,643 INFO self-checks passed
+2026-12-28 02:23:36,521 WARNING 2026: no estimable null cutoff (0 banks with complete vectors) - no binary matrix written
+2026-12-28 02:23:39,633 INFO A_mention built
+2026-12-28 02:23:41,736 WARNING B_implementation 2026: no pairs
+2026-12-28 02:23:41,737 INFO B_implementation built
+2026-12-28 02:23:43,815 WARNING A_matched199 2026: no pairs
+2026-12-28 02:23:43,816 INFO A_matched199 built
+2026-12-28 02:23:43,965 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:23:43,965 INFO self-checks passed
+2026-12-28 02:25:38,482 WARNING 2026: no estimable null cutoff (0 banks with complete vectors) - no binary matrix written
+2026-12-28 02:25:41,206 INFO A_mention built
+2026-12-28 02:25:42,812 WARNING B_implementation 2026: no pairs
+2026-12-28 02:25:42,814 INFO B_implementation built
+2026-12-28 02:25:44,649 WARNING A_matched199 2026: no pairs
+2026-12-28 02:25:44,650 INFO A_matched199 built
+2026-12-28 02:25:44,802 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:25:44,804 INFO self-checks passed
+2026-12-28 02:28:13,281 WARNING 2026: no estimable null cutoff (0 banks with complete vectors) - no binary matrix written
+2026-12-28 02:28:17,270 INFO A_mention built
+2026-12-28 02:28:19,245 WARNING B_implementation 2026: no pairs
+2026-12-28 02:28:19,246 INFO B_implementation built
+2026-12-28 02:28:21,400 WARNING A_matched199 2026: no pairs
+2026-12-28 02:28:21,401 INFO A_matched199 built
+2026-12-28 02:28:21,558 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:28:21,559 INFO self-checks passed
+2026-12-28 02:29:17,543 WARNING 2026: no estimable null cutoff (0 banks with complete vectors) - no binary matrix written
+2026-12-28 02:29:22,034 INFO A_mention built
+2026-12-28 02:29:24,328 WARNING B_implementation 2026: no pairs
+2026-12-28 02:29:24,330 INFO B_implementation built
+2026-12-28 02:29:26,977 WARNING A_matched199 2026: no pairs
+2026-12-28 02:29:26,979 INFO A_matched199 built
+2026-12-28 02:29:27,166 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 02:29:27,167 INFO self-checks passed
+2026-12-28 04:36:52,381 INFO A_mention built
+2026-12-28 04:36:53,518 WARNING B_implementation 2026: no pairs
+2026-12-28 04:36:53,519 INFO B_implementation built
+2026-12-28 04:36:54,760 WARNING A_matched199 2026: no pairs
+2026-12-28 04:36:54,761 INFO A_matched199 built
+2026-12-28 04:36:54,895 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 04:36:54,896 INFO self-checks passed
+2026-12-28 04:48:23,611 INFO A_mention built
+2026-12-28 04:48:24,723 WARNING B_implementation 2026: no pairs
+2026-12-28 04:48:24,724 INFO B_implementation built
+2026-12-28 04:48:25,967 WARNING A_matched199 2026: no pairs
+2026-12-28 04:48:25,968 INFO A_matched199 built
+2026-12-28 04:48:26,075 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 04:48:26,075 INFO self-checks passed
+2026-12-28 04:49:11,529 INFO A_mention built
+2026-12-28 04:49:12,609 WARNING B_implementation 2026: no pairs
+2026-12-28 04:49:12,610 INFO B_implementation built
+2026-12-28 04:49:13,838 WARNING A_matched199 2026: no pairs
+2026-12-28 04:49:13,839 INFO A_matched199 built
+2026-12-28 04:49:13,937 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 04:49:13,937 INFO self-checks passed
+2026-12-28 04:55:23,332 INFO A_mention built
+2026-12-28 04:55:24,407 WARNING B_implementation 2026: no pairs
+2026-12-28 04:55:24,408 INFO B_implementation built
+2026-12-28 04:55:25,577 WARNING A_matched199 2026: no pairs
+2026-12-28 04:55:25,577 INFO A_matched199 built
+2026-12-28 04:55:25,674 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 04:55:25,675 INFO self-checks passed
+2026-12-28 15:31:10,183 INFO A_mention built
+2026-12-28 15:31:12,092 WARNING B_implementation 2026: no pairs
+2026-12-28 15:31:12,094 INFO B_implementation built
+2026-12-28 15:31:13,996 WARNING A_matched199 2026: no pairs
+2026-12-28 15:31:13,997 INFO A_matched199 built
+2026-12-28 15:31:14,169 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 15:31:14,170 INFO self-checks passed
+2026-12-28 16:08:28,372 INFO A_mention built
+2026-12-28 16:08:29,721 WARNING B_implementation 2026: no pairs
+2026-12-28 16:08:29,722 INFO B_implementation built
+2026-12-28 16:08:31,101 WARNING A_matched199 2026: no pairs
+2026-12-28 16:08:31,102 INFO A_matched199 built
+2026-12-28 16:08:31,210 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 16:08:31,210 INFO self-checks passed
+2026-12-28 16:23:12,171 INFO A_mention built
+2026-12-28 16:23:15,229 WARNING B_implementation 2026: no pairs
+2026-12-28 16:23:15,231 INFO B_implementation built
+2026-12-28 16:23:17,836 WARNING A_matched199 2026: no pairs
+2026-12-28 16:23:17,837 INFO A_matched199 built
+2026-12-28 16:23:18,078 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 16:23:18,080 INFO self-checks passed
+2026-12-28 16:32:03,235 INFO A_mention built
+2026-12-28 16:32:04,300 WARNING B_implementation 2026: no pairs
+2026-12-28 16:32:04,301 INFO B_implementation built
+2026-12-28 16:32:05,579 WARNING A_matched199 2026: no pairs
+2026-12-28 16:32:05,580 INFO A_matched199 built
+2026-12-28 16:32:05,716 INFO edges=7663 grid=527 rows; adjacency matrices 2016-2026 written
+2026-12-28 16:32:05,717 INFO self-checks passed

@@ -1,0 +1,36 @@
+2026-12-28 03:33:48,501 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 03:33:58,860 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 03:33:58,861 INFO self-checks passed
+2026-12-28 04:49:45,916 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 04:49:52,953 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 04:49:52,955 INFO self-checks passed
+2026-12-28 04:55:58,078 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 04:56:05,708 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 04:56:05,709 INFO self-checks passed
+2026-12-28 15:31:58,532 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 15:32:09,175 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 15:32:09,176 INFO self-checks passed
+2026-12-28 15:41:46,458 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 15:41:56,838 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 15:41:56,839 INFO self-checks passed
+2026-12-28 16:05:40,868 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:05:49,629 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:05:49,631 INFO self-checks passed
+2026-12-28 16:06:31,151 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:06:37,979 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:06:37,979 INFO self-checks passed
+2026-12-28 16:07:36,175 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:07:42,896 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:07:42,900 INFO self-checks passed
+2026-12-28 16:09:09,381 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:09:14,595 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:09:14,596 INFO self-checks passed
+2026-12-28 16:11:50,059 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:11:55,183 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:11:55,183 INFO self-checks passed
+2026-12-28 16:23:59,193 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:24:06,549 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:24:06,550 INFO self-checks passed
+2026-12-28 16:32:42,553 INFO inputs: nodes=(693, 13) global=(31, 19) panel=(7425, 27) taxonomy=(25, 23) similarity=(5736, 11) tech=(267, 7)
+2026-12-28 16:32:50,081 INFO wrote 10 figures: F01_network_by_year.png, F02_network_evolution.png, F03_centrality_ranking.png, F04_technology_adoption_heatmap.png, F05_bank_technology_heatmap.png, F06_density_trend.png, F07_community_evolution.png, F08_pairwise_similarity_heatmap.png, F09_mention_vs_implementation.png, F10_technology_discriminative.png
+2026-12-28 16:32:50,082 INFO self-checks passed

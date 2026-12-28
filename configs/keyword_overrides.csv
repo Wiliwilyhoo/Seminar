@@ -1,0 +1,5 @@
+﻿technology_id,term,case_sensitive,action,source_citation,note
+T08,generative AI,False,add,"Sustainability 17(22):10294 — 121-term FinTech dictionary, AI/ML branch","Thuật ngữ sau 2022, không có trong từ vựng QĐ 810 (2021)."
+T08,AI tạo sinh,False,add,"Sustainability 17(22):10294 — 121-term FinTech dictionary, AI/ML branch",Dạng tiếng Việt của generative AI.
+T09,mô hình ngôn ngữ lớn,False,add,FSB (2017) — enabling technology: AI/ML,"LLM, dạng tiếng Việt có dấu. Phải viết CÓ DẤU: bộ so khớp chuẩn hoá NFC chứ không bỏ dấu."
+T21,ngân hàng mở,False,add,"QĐ 810/QĐ-NHNN — ""API mở / ngân hàng mở""",Được nêu đích danh trong QĐ 810 và đã có sẵn trong T21 — khai lại ở đây làm test dedup (no-op có chủ ý).

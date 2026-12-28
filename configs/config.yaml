@@ -1,0 +1,41 @@
+# Project config - VN bank FinTech similarity network
+paths:
+  data_dir: Data
+  outputs: outputs
+  logs: logs
+sources:
+  # Pre-extracted keyword panel (27 banks x 10 years, complete grid) + document provenance
+  bctt_workbook: Data/bctt_vn_27banks_fintech_keywords_2016_2025.xlsx
+  # Sentence-level keyword hits with page + context (evidence layer)
+  keyword_hits: Data/keyword_hits_raw.csv
+  # Second independent extraction (BCTN + news), category-level
+  fintech_raw: Data/fintech_raw_dataset.xlsx
+  # Auxiliary / triangulation only
+  press_signals: Data/press_signals.csv
+  jobs: Data/jobs_cleaned.csv
+  news_raw: Data/fintech_banks_raw_2016_2026.csv
+  keyword_report: Data/fintech_keyword_report.csv
+  wayback: Data/wayback_probe.csv
+  financials_dir: Data/master_financial_statements_27_banks_standardized
+panel:
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  n_banks_expected: 27
+  # 2026 is included in the main network by explicit researcher decision (2026-12-07).
+  # It is measured from a DIFFERENT source: 0 annual reports exist for fiscal 2026
+  # (they publish in 2027), so 2026 rests on Google-News coverage. Every output carries
+  # `source_regime` so the break is visible, and robustness check R9 re-runs the
+  # headline result without 2026.
+  report_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  news_only_years: [2026]
+threshold:
+  # Network edges are cut at a threshold DERIVED from each year's own curveball null
+  # (phase 06), not at a hand-picked number. An edge survives only if the pair is more
+  # similar than `headline_alpha`% of equally-prolific pairs would be by chance.
+  # The alphas are swept so the choice of 95 is visible as a convention, not asserted.
+  null_alphas: [90, 95, 99]
+  headline_alpha: 95
+  null_reps: 200          # curveball draws per network-year
+quality:
+  min_words_valid_doc: 5000     # below this, treat extraction as degraded
+  ocr_flag_method: OCR
+seed: 42

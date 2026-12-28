@@ -1,0 +1,6 @@
+﻿status,n_manual,n_predicted,true_positives,false_positives,false_negatives,precision,precision_ci_low,precision_ci_high,recall,recall_ci_low,recall_ci_high,f1
+GENERIC,84,36,24,12,60,0.6667,0.5033,0.7979,0.2857,0.2001,0.39,0.4
+IMPLEMENTED,95,60,35,25,60,0.5833,0.4573,0.6994,0.3684,0.2783,0.4688,0.4516
+MENTIONED,50,127,25,102,25,0.1969,0.137,0.2745,0.5,0.3664,0.6336,0.2825
+NEGATED,1,22,0,22,1,0.0,0.0,0.1487,0.0,0.0,0.7935,
+PLANNED,70,55,20,35,50,0.3636,0.2493,0.4958,0.2857,0.1932,0.4005,0.32

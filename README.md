@@ -1,0 +1,158 @@
+# Vietnamese Bank FinTech Disclosure-Similarity Network, 2016–2026
+
+A reproducible empirical study constructing yearly networks of 27 Vietnamese commercial
+banks, 2016–2026, where an edge measures how similar two banks are in the FinTech
+technologies their annual and sustainability reports **disclose**.
+
+> **2026 is measured differently.** Annual reports for fiscal 2026 publish in 2027, so none
+> exists yet: the year rests on press coverage instead (0 annual reports, 1,073 news items).
+> It is included in the main network by researcher decision, flagged by a `source_regime`
+> column and a `NEWS_ONLY` coverage state throughout. Its numbers are **not continuous**
+> with 2016–2025 — see `docs/PROJECT_REPORT.md` §6.0 (quyết định Q4).
+
+> **What this study measures.** The corpus is report text. An edge therefore measures
+> *disclosure* similarity, not verified technology adoption. A bank with a strong
+> investor-relations function is indistinguishable here from one with strong engineering.
+> This framing is deliberate and researcher-approved (`docs/PROJECT_REPORT.md`); every finding is
+> worded accordingly.
+
+## Quick start
+
+The pipeline is **14 Jupyter notebooks**, run in numeric order.
+
+```bash
+pip install -r requirements.txt && pip install nbformat nbclient
+cd notebooks && python run_all_notebooks.py     # headless, in order, a few minutes
+python run_all_notebooks.py --from 05           # resume
+python run_all_notebooks.py --only 09           # a single phase
+python build_dashboard.py                       # build the standalone dashboard page
+# or: jupyter lab   -> run 01 -> 14 in order
+```
+
+The null models (phases 06, 08 and 13) were the slow part at ~21 minutes combined. They now
+use the vectorised curveball move, which samples the same null distribution - checked on
+2020 against the previous cell-swap form: KS two-sample D = 0.058, p = 0.99, z +1.50 vs
++1.58 - at about 170x the speed.
+
+**To change the technology axis or the dictionary, edit `configs/`, not a notebook:**
+
+```bash
+configs/taxonomy_axis.csv       add, drop or disable a technology; every row cites its source
+configs/keyword_overrides.csv   add or drop a term; source_citation is required
+configs/config.yaml             threshold: block - alphas for the null-derived edge cutoff
+```
+
+Re-run from phase 02 afterwards. Nothing hardcodes the technology count; the quality gates
+fail loudly on an inconsistency rather than emitting a wrong number quietly.
+
+Each notebook reads the previous one's files from `outputs/`, so a phase also runs on its
+own once its inputs exist. `nbtools.find_root()` walks upward for `configs/config.yaml`,
+so notebooks run from `notebooks/` or from the project root with no path editing.
+Seed 42 throughout. **`Data/` is never written to.**
+
+## What the pipeline does
+
+| Phase | Notebook | Produces |
+|---|---|---|
+| 01 | `01_data_audit.ipynb` | File inventory, bank master, 297-cell coverage matrix with 6 distinct states, quality report |
+| 02 | `02_fintech_taxonomy.ipynb` | 25 technologies in 11 categories, harmonised from the **three** dictionaries already in the corpus, with a full crosswalk |
+| 03 | `03_fintech_extraction.ipynb` | 29,563 evidence records classified IMPLEMENTED / PLANNED / MENTIONED / GENERIC / NEGATED, each traceable to document + page |
+| 04 | `04_panel_construction.ipynb` | Bank × Year × Technology panel (7,425 rows) with **explicit 0 / 1 / missing** |
+| 05 | `05_similarity.ipynb` | Jaccard (primary) + IDF-Jaccard, cosine, weighted Jaccard, per year |
+| 06 | `06_network_construction.ipynb` | Weighted W_t for 2016–2026, three networks, 420-cell threshold grid |
+| 07 | `07_network_analysis.ipynb` | Centralities, cohesion, Louvain communities |
+| 08 | `08_temporal_analysis.ipynb` | Trends + **breadth-matched null model** (the inferential core) |
+| 09 | `09_robustness.ipynb` | The brief's 8 checks plus R9 (source regime) and R10 (dictionary provenance), 44 specifications |
+| 10 | `10_visualization.ipynb` | 10 publication figures |
+| 11 | `11_validation_metrics.ipynb` | Stratified 300-record sample; **refuses to score until labelled**. Now labelled (by AI, not a human - see caveat below) and scored: accuracy 0.347, kappa 0.172 |
+| 12 | `12_research_report.ipynb` | Verifies the headline numbers in `docs/research_report_source.md` against the result files |
+| 13 | `13_method_comparison.ipynb` | Re-measures the same object with **two taxonomy-free models** (TF-IDF cosine, NMF topic mixture) against Jaccard, each with its own null; rarefies every document to a common token budget first |
+| 14 | `14_dashboard_data.ipynb` | Per-bank source register (every document + its URL) and the JSON bundle behind the dashboard |
+
+## Key design decisions
+
+**Three extractions exist in the corpus and disagree** (`corr = 0.498`). The one with
+complete 297-cell coverage defines the technology axis; the one with page-level context
+supplies evidence; the third serves as an external check. The disagreement is reported as a
+construct-validity finding, not averaged away.
+
+**Missing is never 0.** A panel cell is 0 only where the audit confirms the report was read
+in full. Bank-years with no collected report are `NaN` and drop out pairwise.
+
+**Jaccard is primary on substantive grounds**, not just because the brief says so: the
+panel primitive is presence/absence; Jaccard ignores joint absences (two banks both omitting
+IoT share no strategy); and it is invariant to document length — the corpus's largest
+artefact (raw counts correlate 0.71 with report length, 0.08 after normalisation).
+
+**No threshold is treated as the result.** The weighted network is primary and uses none;
+14 binarisation schemes are reported as a sensitivity band, each with its failure mode named.
+
+**A null model, not a trend line, carries the convergence claim.** Mean disclosure breadth
+grows from 5.1 to 16.6 of 25 technologies per bank-year, so similarity *must* rise
+mechanically. 200 curveball randomisations per year hold each bank's breadth **and** each
+technology's prevalence fixed, re-randomising only which technologies each bank mentions.
+Convergence is claimed only from *excess over this null*.
+
+**Accuracy metrics rest on AI labels, not human ground truth.** No human-coded ground truth
+exists for Vietnamese FinTech implementation status. The 300-record stratified sample was
+labelled blind by an AI at the author's request (`label_source` records this), so the
+resulting accuracy of 0.347 and kappa of 0.172 are **self-grading, not independent
+validation**. `MENTIONED` precision is 0.197 and `NEGATED` is wrong on all 22 predictions;
+both failures are localised in `docs/PROJECT_REPORT.md` Appendix B. The network results are
+unaffected - the binary panel ignores implementation status.
+
+**Network C (shared-vendor co-use) was not built.** Vendor evidence is 30 of 592 job-ad rows
+naming 5 vendors in 2025–26. The brief forbids inferring co-use from co-mention, so nothing
+was fabricated. See `docs/PROJECT_REPORT.md` §6.4.
+
+## Repository layout
+
+```
+Data/                             read-only inputs (29 xlsx, 6 csv)
+configs/
+  config.yaml                     paths, years, seed, and the derived-threshold settings
+  taxonomy_axis.csv               the technology axis: provenance + citation per row,
+                                  `enabled` flag; edit to add, drop or re-band a technology
+  keyword_overrides.csv           terms added to / dropped from the dictionary; every row
+                                  must carry a source_citation or the build refuses
+notebooks/                        the pipeline: 01..14 *.ipynb
+  nbtools.py                      shared bootstrap (root discovery, logging, check())
+  run_all_notebooks.py            executes every notebook in order
+  build_dashboard.py              inlines the phase-14 bundle into a standalone page
+  label_validation_sample.py      blind labelling helper; requires --labeller
+outputs/
+  audit/        inventory, bank_master, report_coverage, data_quality_report
+  fintech/      taxonomy, crosswalk, fintech_evidence, validation_sample + metrics
+  panel/        bank_technology_panel.{csv,parquet}, wide matrices
+  networks/     similarity_long, adjacency/, network_edges, threshold_grid
+  metrics/      node_metrics, network_metrics, communities, temporal_*
+  robustness/   robustness_results, leave_one_tech_out, source_regime
+  method_comparison/  three measurement models vs their own nulls (phase 13)
+  dashboard/    bank_source_register, bank_source_summary, dashboard_data.json,
+                bank_explorer_standalone.html (open in a browser)
+  visualizations/  F01..F10 png  (gitignored, regenerated by notebook 10)
+docs/
+  PROJECT_REPORT.md               ★ THE document: architecture, flow, findings,
+                                    limitations, keyword appendix, validation appendix
+  HUONG_DAN_VA_PHAN_TICH.md       ★ operator + analyst guide (VI): how to run the
+                                    pipeline and dashboard, pipeline walkthrough from
+                                    PDF to conclusion, business insight, next steps
+  research_report_source.md       input to notebook 12 (authored prose + number checks)
+  methodology.md                  per-step technical detail: formula, variables, assertions
+  data_dictionary.md              every variable in every dataset
+logs/                             one log per phase
+```
+
+## Important caveat on reproducibility
+
+`Data/` contains **no PDFs**. The reports were extracted on another machine
+(`Nguon_Bao_Cao.File_PDF` still points there) and this project inherits that output, so the
+brief's document-extraction/OCR stage is not executable or auditable here. Everything
+downstream is fully reproducible, and `Link_Nguon` holds public source URLs for
+re-acquisition. See `docs/PROJECT_REPORT.md` §6.2.
+
+## Reading the results correctly
+
+Centrality in these networks indicates a bank whose disclosed technology portfolio
+resembles many peers' — the **modal discloser**. A genuine pioneer disclosing a distinctive
+portfolio would appear **peripheral**. Centrality is not a technology-capability ranking.

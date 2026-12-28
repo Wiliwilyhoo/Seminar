@@ -1,0 +1,71 @@
+2026-12-28 02:02:14,517 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 02:02:14,518 WARNING added term 'GenAI' (T08): 0 context hits, 0 banks
+2026-12-28 02:02:14,519 WARNING added term 'mo hinh ngon ngu lon' (T09): 0 context hits, 0 banks
+2026-12-28 02:02:14,520 WARNING added term 'ngan hang mo' (T21): 0 context hits, 0 banks
+2026-12-28 02:02:14,590 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 02:02:14,591 INFO unmapped: B=0 C=0
+2026-12-28 02:02:14,592 INFO self-checks passed
+2026-12-28 02:02:37,001 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 02:02:37,003 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 02:02:37,004 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 02:02:37,005 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 02:02:37,066 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 02:02:37,067 INFO unmapped: B=0 C=0
+2026-12-28 02:02:37,067 INFO self-checks passed
+2026-12-28 02:02:49,807 WARNING 1 technology(ies) disabled in taxonomy_axis.csv: ['T14']
+2026-12-28 02:02:51,270 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 02:02:51,272 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 02:02:51,272 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 02:02:51,273 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 02:02:51,340 INFO taxonomy: 25 technologies, 11 categories, 98 crosswalk rows
+2026-12-28 02:02:51,341 INFO unmapped: B=0 C=0
+2026-12-28 02:02:51,342 INFO self-checks passed
+2026-12-28 02:28:37,434 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 02:28:37,435 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 02:28:37,435 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 02:28:37,436 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 02:28:37,514 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 02:28:37,515 INFO unmapped: B=0 C=0
+2026-12-28 02:28:37,516 INFO self-checks passed
+2026-12-28 04:01:18,668 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 04:01:18,670 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 04:01:18,671 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 04:01:18,671 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 04:01:18,732 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 04:01:18,732 INFO unmapped: B=0 C=0
+2026-12-28 04:01:18,733 INFO self-checks passed
+2026-12-28 04:54:59,079 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 04:54:59,080 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 04:54:59,081 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 04:54:59,082 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 04:54:59,147 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 04:54:59,147 INFO unmapped: B=0 C=0
+2026-12-28 04:54:59,148 INFO self-checks passed
+2026-12-28 15:30:32,979 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 15:30:32,981 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 15:30:32,989 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 15:30:32,991 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 15:30:33,148 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 15:30:33,149 INFO unmapped: B=0 C=0
+2026-12-28 15:30:33,151 INFO self-checks passed
+2026-12-28 16:08:00,835 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 16:08:00,837 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 16:08:00,837 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 16:08:00,838 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 16:08:00,904 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 16:08:00,905 INFO unmapped: B=0 C=0
+2026-12-28 16:08:00,906 INFO self-checks passed
+2026-12-28 16:22:28,265 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 16:22:28,266 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 16:22:28,267 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 16:22:28,267 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 16:22:28,330 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 16:22:28,332 INFO unmapped: B=0 C=0
+2026-12-28 16:22:28,332 INFO self-checks passed
+2026-12-28 16:31:36,497 INFO added term 'generative AI' (T08): 84 context hits, 3 banks
+2026-12-28 16:31:36,499 INFO added term 'AI tạo sinh' (T08): 52 context hits, 4 banks
+2026-12-28 16:31:36,500 INFO added term 'mô hình ngôn ngữ lớn' (T09): 36 context hits, 2 banks
+2026-12-28 16:31:36,502 INFO added term 'ngân hàng mở' (T21): 246 context hits, 20 banks
+2026-12-28 16:31:36,637 INFO taxonomy: 25 technologies, 11 categories, 99 crosswalk rows
+2026-12-28 16:31:36,639 INFO unmapped: B=0 C=0
+2026-12-28 16:31:36,640 INFO self-checks passed

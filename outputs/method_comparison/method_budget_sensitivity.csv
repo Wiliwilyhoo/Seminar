@@ -1,0 +1,5 @@
+﻿token_budget,docs_retained,min_banks_per_year,tfidf_tau,tfidf_p,tfidf_verdict,nmf_tau,nmf_p,nmf_verdict
+200,187,11,-0.42222,0.10831,flat,0.64444,0.00915,increasing
+300,178,9,-0.46667,0.07255,flat,0.68889,0.00469,increasing
+500,166,6,-0.33333,0.21637,flat,0.68889,0.00469,increasing
+1000,138,4,-0.42222,0.10831,flat,0.51111,0.04662,increasing

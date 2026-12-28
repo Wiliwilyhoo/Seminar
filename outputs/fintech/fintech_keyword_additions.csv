@@ -1,0 +1,12 @@
+﻿# Added keyword terms - BIASED LOWER BOUND
+#
+# Matched against the stored context windows in keyword_hits_raw.csv, which cover
+# ~8.4% of the corpus and sit AROUND the original 40 keywords. An added term is
+# found only where it co-occurs with an already-matched one, so context_hits is a
+# floor, not a frequency. context_hits = 0 means 'not found in that 8.4%', NOT
+# 'absent from the reports'. A full count needs the source PDFs (see §6.1 limit 2).
+technology_id,term,case_sensitive,source_citation,context_hits,n_banks,first_year,last_year
+T21,ngân hàng mở,False,"QĐ 810/QĐ-NHNN — ""API mở / ngân hàng mở""",246,20,2017,2025
+T08,generative AI,False,"Sustainability 17(22):10294 — 121-term FinTech dictionary, AI/ML branch",84,3,2023,2025
+T08,AI tạo sinh,False,"Sustainability 17(22):10294 — 121-term FinTech dictionary, AI/ML branch",52,4,2023,2025
+T09,mô hình ngôn ngữ lớn,False,FSB (2017) — enabling technology: AI/ML,36,2,2023,2025

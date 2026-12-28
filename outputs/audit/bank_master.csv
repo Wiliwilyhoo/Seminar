@@ -1,0 +1,28 @@
+﻿bank_id,bank_name,in_keyword_panel,in_financials,in_documents_log
+ABB,ABBANK,True,True,True
+ACB,ACB,True,True,True
+BAB,Bac A Bank,True,True,True
+BID,BIDV,True,True,True
+BVB,BVBank,True,True,True
+CTG,VietinBank,True,True,True
+EIB,Eximbank,True,True,True
+HDB,HDBank,True,True,True
+KLB,KienlongBank,True,True,True
+LPB,LPBank,True,True,True
+MBB,MBBank,True,True,True
+MSB,MSB,True,True,True
+NAB,Nam A Bank,True,True,True
+NVB,NCB,True,True,True
+OCB,OCB,True,True,True
+PGB,PGBank,True,True,True
+SGB,Saigonbank,True,True,True
+SHB,SHB,True,True,True
+SSB,SeABank,True,True,True
+STB,Sacombank,True,True,True
+TCB,Techcombank,True,True,True
+TPB,TPBank,True,True,True
+VAB,VietABank,True,True,True
+VBB,Vietbank,True,True,True
+VCB,Vietcombank,True,True,True
+VIB,VIB,True,True,True
+VPB,VPBank,True,True,True

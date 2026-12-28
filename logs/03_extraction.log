@@ -1,0 +1,36 @@
+2026-12-28 02:03:04,607 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 02:03:05,799 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 02:03:07,702 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 02:03:07,703 INFO self-checks passed -> 29563 evidence records
+2026-12-28 02:03:54,226 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 02:03:55,325 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 02:03:57,322 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 02:03:57,323 INFO self-checks passed -> 29563 evidence records
+2026-12-28 02:28:40,914 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 02:28:42,397 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 02:28:45,694 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 02:28:45,696 INFO self-checks passed -> 29563 evidence records
+2026-12-28 04:01:21,658 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 04:01:22,532 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 04:01:24,193 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 04:01:24,195 INFO self-checks passed -> 29563 evidence records
+2026-12-28 04:55:01,496 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 04:55:02,466 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 04:55:04,051 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 04:55:04,052 INFO self-checks passed -> 29563 evidence records
+2026-12-28 15:30:36,833 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 15:30:38,145 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 15:30:40,911 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 15:30:40,912 INFO self-checks passed -> 29563 evidence records
+2026-12-28 16:08:03,482 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 16:08:04,511 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 16:08:06,320 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 16:08:06,322 INFO self-checks passed -> 29563 evidence records
+2026-12-28 16:22:31,096 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 16:22:32,442 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 16:22:34,143 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 16:22:34,143 INFO self-checks passed -> 29563 evidence records
+2026-12-28 16:31:40,023 INFO hits=29599 unmapped_keyword_rows=0
+2026-12-28 16:31:41,207 INFO dedup: 29599 -> 29563 (removed 36 exact repeats)
+2026-12-28 16:31:43,405 INFO status: {'MENTIONED': 19486, 'PLANNED': 4081, 'IMPLEMENTED': 3721, 'GENERIC': 2119, 'NEGATED': 156}
+2026-12-28 16:31:43,406 INFO self-checks passed -> 29563 evidence records
