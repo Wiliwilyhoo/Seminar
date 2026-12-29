@@ -1,0 +1,4 @@
+﻿specification,first_value,last_value,kendall_tau,p_value
+"MAIN: reports only, 2016-2025",0.31419,0.55861,0.82222,0.00036
+with news-measured 2026 appended,0.31419,0.27362,0.49091,0.04053
+"with 2026, only the 17 news-reachable technologies",0.25161,0.27362,0.56364,0.01654

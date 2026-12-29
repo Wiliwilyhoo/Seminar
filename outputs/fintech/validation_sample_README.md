@@ -41,6 +41,6 @@ part of the sample and report kappa against the AI labels.
 3. **Do not look at the `implementation_status` column while labelling** - it is the prediction under test. Hide or delete it in your editor if helpful.
 4. Set `SCORE_MODE = True` in the parameter cell of `notebooks/11_validation_metrics.ipynb` and re-run it.
 
-A blind, resumable labelling helper is provided: run `python notebooks/label_validation_sample.py --labeller "<your name> (human)"`. It refuses to write labels without `--labeller`, stamps `label_source`, and preserves any previous pass in `manual_status_v1`. It hides the prediction, saves after every record, and can be stopped and resumed at any time.
+A blind, resumable labelling helper is built into the same notebook: set `SCORE_MODE = True` and `LABELLER = "<your name> (human)"`. It records the name in `label_source`, hides the prediction, saves after every record, and can be stopped and resumed at any time.
 
 Metrics are computed on the labelled sample only, with Wilson intervals and the sample size beside every figure, so they cannot be mistaken for corpus-wide performance.

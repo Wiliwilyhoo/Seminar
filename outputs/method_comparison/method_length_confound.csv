@@ -1,4 +1,4 @@
 ﻿method,rho_observed_vs_tokens,rho_excess_vs_tokens
-M1_jaccard,0.8424,-0.7477
-M2_tfidf_cosine,-0.4667,0.9879
-M3_nmf_topic,0.7091,0.7697
+M1_jaccard,0.8424,-0.7455
+M2_tfidf_cosine,-0.1394,0.9636
+M3_nmf_topic,0.6848,0.7576

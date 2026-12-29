@@ -18,9 +18,11 @@ import logging
 import sys
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
-__all__ = ["PipelineError", "find_root", "load_config", "get_logger", "setup", "check"]
+__all__ = ["PipelineError", "find_root", "load_config", "get_logger", "setup", "check",
+           "report_workbook", "keyword_hits"]
 
 
 class PipelineError(RuntimeError):
@@ -81,3 +83,40 @@ def check(condition: bool, message: str) -> None:
     """
     if not condition:
         raise PipelineError(f"CHECK FAILED: {message}")
+
+
+# --- Report inputs -----------------------------------------------------------------------
+# Ten bank-years of 2024-2025 were first collected as sustainability reports. The annual
+# reports were found later and counted in notebook 00 (researcher decision 2026-12-29).
+# The original files in Data/ stay as they were; these two loaders apply the replacement,
+# so that every notebook sees the same data. Do not read the two originals directly.
+
+def report_workbook(root: Path, cfg: dict) -> dict[str, pd.DataFrame]:
+    """All sheets of the keyword workbook, with the replaced bank-years swapped in."""
+    book = pd.read_excel(root / cfg["sources"]["bctt_workbook"], sheet_name=None)
+    folder = root / cfg["sources"]["replacements_dir"]
+    for sheet, name in (("Data_Raw", "counts.csv"), ("Nguon_Bao_Cao", "sources.csv")):
+        old, new = book[sheet], pd.read_csv(folder / name)
+        check(list(new.columns) == list(old.columns), f"{name}: columns differ from sheet {sheet}")
+        o, n = (pd.MultiIndex.from_frame(d[["Ma_CK", "Nam"]]) for d in (old, new))
+        check(n.is_unique and n.isin(o).all(), f"{name}: every row must replace one existing bank-year")
+        book[sheet] = pd.concat([old, new]).loc[lambda d: ~d.duplicated(["Ma_CK", "Nam"], keep="last")] \
+            .set_index(["Ma_CK", "Nam"]).loc[o].reset_index()[list(old.columns)]
+    return book
+
+
+def keyword_hits(root: Path, cfg: dict, keep_unused: bool = False) -> pd.DataFrame:
+    """Sentence-level hits. Where a bank-year has annual-report hits, only those are used.
+
+    `keep_unused=True` returns every hit with a boolean column `used` and `is_new`; notebook 03
+    needs it so that evidence ids (quoted by the 300 labelled records) never shift.
+    """
+    h = pd.concat([pd.read_csv(root / cfg["sources"]["keyword_hits"], low_memory=False),
+                   pd.read_csv(root / cfg["sources"]["replacements_dir"] / "keyword_hits.csv")],
+                  ignore_index=True)
+    annual = h.doc_type.eq("annual_report")
+    has_annual = annual.groupby([h.ticker, h.fiscal_year]).transform("any")
+    used = annual | ~has_annual
+    if keep_unused:
+        return h.assign(used=used, is_new=h.doc_id.astype(str).str.startswith("nb00_"))
+    return h[used].reset_index(drop=True)

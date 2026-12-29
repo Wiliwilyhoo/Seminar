@@ -1,18 +1,18 @@
 # FinTech Evidence Extraction Summary
 
-Input `keyword_hits_raw.csv`: 29,599 hits. After exact-duplicate removal: 29,563 evidence records.
+Input `keyword_hits_raw.csv`: 23,820 hits. After exact-duplicate removal: 23,792 evidence records.
 
-Coverage: 27 banks, 10 years, 199 of 270 bank-year cells, 310 documents, 23 of 25 technologies.
+Coverage: 27 banks, 10 years, 199 of 270 bank-year cells, 272 documents, 23 of 25 technologies.
 
 ## Implementation status
 
 | implementation_status   |   records |   share |
 |:------------------------|----------:|--------:|
-| MENTIONED               |     19486 |    65.9 |
-| PLANNED                 |      4081 |    13.8 |
-| IMPLEMENTED             |      3721 |    12.6 |
-| GENERIC                 |      2119 |     7.2 |
-| NEGATED                 |       156 |     0.5 |
+| MENTIONED               |     15314 |    64.4 |
+| PLANNED                 |      3513 |    14.8 |
+| IMPLEMENTED             |      3174 |    13.3 |
+| GENERIC                 |      1650 |     6.9 |
+| NEGATED                 |       141 |     0.6 |
 
 ## Status by year
 
@@ -21,21 +21,21 @@ Coverage: 27 banks, 10 years, 199 of 270 bank-year cells, 310 documents, 23 of 2
 |   2016 |        27 |            27 |         254 |         5 |        47 |
 |   2017 |        33 |           100 |         318 |         1 |        88 |
 |   2018 |        45 |            86 |         465 |         3 |        91 |
-|   2019 |        71 |           157 |         726 |         5 |       112 |
+|   2019 |        71 |           127 |         594 |         5 |       102 |
 |   2020 |       102 |           229 |         867 |        19 |       241 |
-|   2021 |       156 |           310 |        1367 |        20 |       354 |
-|   2022 |       202 |           334 |        1973 |         8 |       396 |
-|   2023 |       337 |           529 |        2773 |        22 |       623 |
-|   2024 |       678 |           724 |        4597 |        34 |       997 |
-|   2025 |       468 |          1225 |        6146 |        39 |      1132 |
+|   2021 |       145 |           294 |        1331 |        20 |       347 |
+|   2022 |       174 |           289 |        1784 |         8 |       358 |
+|   2023 |       253 |           428 |        2109 |        21 |       503 |
+|   2024 |       399 |           543 |        3154 |        23 |       753 |
+|   2025 |       401 |          1051 |        4438 |        36 |       983 |
 
 ## Confidence distribution
 
 |       |   confidence_score |
 |:------|-------------------:|
-| count |          29563     |
-| mean  |              0.599 |
-| std   |              0.148 |
+| count |          23792     |
+| mean  |              0.605 |
+| std   |              0.15  |
 | min   |              0.3   |
 | 25%   |              0.5   |
 | 50%   |              0.55  |
@@ -46,34 +46,34 @@ Coverage: 27 banks, 10 years, 199 of 270 bank-year cells, 310 documents, 23 of 2
 
 | rules_fired       |   count |
 |:------------------|--------:|
-| none              |   19486 |
-| PLAN              |    3837 |
-| IMPL              |    2911 |
-| GENERIC           |    2119 |
-| IMPL+PLAN         |     591 |
-| PLAN+GENERIC      |     244 |
-| IMPL+GENERIC      |     162 |
-| NEG               |     123 |
-| IMPL+PLAN+GENERIC |      28 |
-| NEG+IMPL          |      27 |
-| NEG+PLAN          |      23 |
-| NEG+GENERIC       |       9 |
+| none              |   15314 |
+| PLAN              |    3307 |
+| IMPL              |    2476 |
+| GENERIC           |    1650 |
+| IMPL+PLAN         |     503 |
+| PLAN+GENERIC      |     206 |
+| IMPL+GENERIC      |     143 |
+| NEG               |     116 |
+| NEG+IMPL          |      26 |
+| IMPL+PLAN+GENERIC |      24 |
+| NEG+PLAN          |      18 |
+| NEG+GENERIC       |       6 |
 
 ## Status by technology category
 
 | technology_category                    |   GENERIC |   IMPLEMENTED |   MENTIONED |   NEGATED |   PLANNED |
 |:---------------------------------------|----------:|--------------:|------------:|----------:|----------:|
-| Advanced Financial Technology          |        26 |            63 |         584 |         9 |       215 |
-| Artificial Intelligence                |       108 |           620 |        2341 |        20 |       417 |
-| Automation                             |         3 |           132 |         230 |         0 |        35 |
-| Big Data and Analytics                 |        29 |           149 |         874 |        12 |       133 |
-| Blockchain and Distributed Ledger      |        12 |            33 |          81 |         4 |        22 |
-| Cloud Computing and Infrastructure     |        19 |           282 |         751 |         7 |       149 |
-| Cybersecurity and Digital Identity     |       108 |           373 |        1897 |        16 |       184 |
-| Digital Banking                        |       524 |           717 |        3627 |        27 |       761 |
-| Digital Transformation (cross-cutting) |       754 |           558 |        2828 |        20 |       985 |
-| Open Banking and Ecosystem             |       327 |           562 |        4157 |        24 |      1014 |
-| Payment Technology                     |       209 |           232 |        2116 |        17 |       166 |
+| Advanced Financial Technology          |        17 |            44 |         328 |         4 |       155 |
+| Artificial Intelligence                |       101 |           546 |        1926 |        20 |       376 |
+| Automation                             |         1 |           115 |         204 |         0 |        30 |
+| Big Data and Analytics                 |        28 |           127 |         727 |        12 |       122 |
+| Blockchain and Distributed Ledger      |         9 |            28 |          63 |         4 |        18 |
+| Cloud Computing and Infrastructure     |        16 |           241 |         604 |         6 |       123 |
+| Cybersecurity and Digital Identity     |        86 |           296 |        1261 |        13 |       151 |
+| Digital Banking                        |       443 |           653 |        3154 |        27 |       708 |
+| Digital Transformation (cross-cutting) |       524 |           461 |        2148 |        17 |       810 |
+| Open Banking and Ecosystem             |       250 |           475 |        3185 |        21 |       864 |
+| Payment Technology                     |       175 |           188 |        1714 |        17 |       156 |
 
 ## What is NOT claimed
 

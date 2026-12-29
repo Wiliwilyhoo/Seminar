@@ -1,4 +1,4 @@
 ﻿method,observed_first,observed_last,observed_tau,observed_p,observed_verdict,excess_first,excess_last,excess_tau,excess_p,excess_verdict,excess_sign,years_differing_from_null,n_years
-M1_jaccard,0.35362,0.58181,0.68889,0.00469,increasing,0.00185,0.00013,-0.53936,0.03114,decreasing,above null,1,10
-M2_tfidf_cosine,0.16571,0.15147,-0.37778,0.15574,flat,-0.09585,-0.04827,0.95556,1e-05,increasing,below null,10,10
-M3_nmf_topic,0.24324,0.50034,0.64444,0.00915,increasing,-0.59591,-0.32447,0.64444,0.00915,increasing,below null,10,10
+M1_jaccard,0.35362,0.61662,0.68889,0.00469,increasing,0.00185,5e-05,-0.51111,0.04662,decreasing,above null,1,10
+M2_tfidf_cosine,0.1713,0.16498,-0.2,0.48431,flat,-0.09376,-0.04601,0.91111,3e-05,increasing,below null,10,10
+M3_nmf_topic,0.25826,0.51188,0.55556,0.02861,increasing,-0.56111,-0.30302,0.6,0.01667,increasing,below null,10,10

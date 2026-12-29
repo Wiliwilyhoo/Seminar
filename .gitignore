@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .run*.log
 outputs/visualizations/
+logs/
+.ipynb_checkpoints/

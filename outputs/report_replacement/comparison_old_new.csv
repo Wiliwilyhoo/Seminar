@@ -1,0 +1,11 @@
+report,pages,words,vietnamese_check,words_sustainability,hits_sustainability,hits_annual,tech_sustainability,tech_annual,gained,lost
+VCB_2024,107,74277,0.083,44524,125,66,16,13,Tin_dung_so,"Open_Banking_API, Chatbot_Tro_ly_ao, QR_Code, Vi_dien_tu"
+BID_2024,91,79594,0.081,51312,164,180,15,20,"Fintech, Machine_Learning, Chu_ky_so_OCR, QR_Code, Thanh_toan_so",
+CTG_2024,186,152906,0.089,43806,155,520,17,21,"Machine_Learning, RPA_Tu_dong_hoa, Cloud_Dam_may, Sinh_trac_hoc, Tin_dung_so",Fintech
+VCB_2025,113,86732,0.086,52078,211,151,22,16,,"Fintech, Open_Banking_API, Cloud_Dam_may, Blockchain, IoT, Vi_dien_tu"
+BID_2025,97,80921,0.081,59404,235,114,21,14,Fintech,"Open_Banking_API, RPA_Tu_dong_hoa, Cloud_Dam_may, Mobile_Banking, Internet_Banking, Vi_dien_tu, Tin_dung_so, Ngan_hang_tu_dong"
+CTG_2025,180,147891,0.078,41026,78,259,17,21,"RPA_Tu_dong_hoa, Blockchain, Sinh_trac_hoc, QR_Code, Tin_dung_so",Chu_ky_so_OCR
+TCB_2025,197,172137,0.09,43027,47,580,12,24,"Fintech, Open_Banking_API, Machine_Learning, Chatbot_Tro_ly_ao, Blockchain, Core_Banking_Hien_dai, eKYC, Sinh_trac_hoc, Chu_ky_so_OCR, Internet_Banking, QR_Code, Ngan_hang_tu_dong",
+VPB_2025,169,93837,0.087,65568,95,330,16,23,"Fintech, RPA_Tu_dong_hoa, Blockchain, Sinh_trac_hoc, Chu_ky_so_OCR, Internet_Banking, Tin_dung_so",
+ACB_2025,114,61818,0.086,58156,227,162,18,17,"Big_Data, Mobile_Banking, Internet_Banking, Tin_dung_so","Open_Banking_API, Machine_Learning, eKYC, Sinh_trac_hoc, Ngan_hang_tu_dong"
+MSB_2025,239,68640,0.092,42588,98,346,14,21,"Fintech, He_sinh_thai_so, RPA_Tu_dong_hoa, Chatbot_Tro_ly_ao, eKYC, Chu_ky_so_OCR, Vi_dien_tu, Ngan_hang_tu_dong",Cloud_Dam_may

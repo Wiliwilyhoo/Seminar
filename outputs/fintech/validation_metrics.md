@@ -1,6 +1,6 @@
 # Validation Metrics
 
-**Computed on 300 hand-labelled records only**, out of 300 sampled and 29,563 in the corpus. These are sample estimates with wide intervals, not corpus-wide performance.
+**Computed on 300 hand-labelled records only**, out of 300 sampled from 29,563 excerpts (before 10 reports were replaced). These are sample estimates with wide intervals, not corpus-wide performance.
 
 - Overall accuracy: **0.347** (95% Wilson CI 0.295-0.402, n=300)
 - Cohen's kappa vs chance: **0.172**

@@ -10,31 +10,31 @@
 
 | technology_id   | technology_name                            | technology_category                    |   n_match_terms |   prevalence_270_cells | is_umbrella   | provenance   |   evidence_hits_source_b |
 |:----------------|:-------------------------------------------|:---------------------------------------|----------------:|-----------------------:|:--------------|:-------------|-------------------------:|
-| T01             | Ngân hàng số / Digital Banking             | Digital Banking                        |               5 |                 0.8963 | False         | QD810        |                     3626 |
-| T02             | Internet Banking / Ngân hàng điện tử       | Digital Banking                        |               6 |                 0.7815 | False         | FSB          |                     1321 |
-| T03             | Mobile Banking / Ứng dụng di động          | Digital Banking                        |               6 |                 0.6667 | False         | FSB          |                      709 |
+| T01             | Ngân hàng số / Digital Banking             | Digital Banking                        |               5 |                 0.8963 | False         | QD810        |                     3160 |
+| T02             | Internet Banking / Ngân hàng điện tử       | Digital Banking                        |               6 |                 0.7889 | False         | FSB          |                     1187 |
+| T03             | Mobile Banking / Ứng dụng di động          | Digital Banking                        |               6 |                 0.6667 | False         | FSB          |                      639 |
 | T04             | Ngân hàng tự động / Chi nhánh số (STM/CDM) | Digital Banking                        |               9 |                 0.2296 | False         | LIT          |                        0 |
-| T05             | QR Code / VietQR                           | Payment Technology                     |               7 |                 0.4704 | False         | FSB          |                     1122 |
-| T06             | Ví điện tử / Mobile Money                  | Payment Technology                     |               6 |                 0.3667 | False         | FSB          |                      250 |
-| T07             | Thanh toán số / Không dùng tiền mặt        | Payment Technology                     |              15 |                 0.7259 | False         | QD810        |                     1382 |
-| T08             | Trí tuệ nhân tạo (AI / GenAI)              | Artificial Intelligence                |               9 |                 0.5667 | False         | QD810        |                     2923 |
-| T09             | Học máy / Machine Learning                 | Artificial Intelligence                |               7 |                 0.2519 | False         | FSB          |                      232 |
-| T10             | Chatbot / Trợ lý ảo                        | Artificial Intelligence                |               6 |                 0.2815 | False         | FSB          |                      352 |
-| T11             | Dữ liệu lớn / Phân tích dữ liệu            | Big Data and Analytics                 |               6 |                 0.5704 | False         | QD810        |                     1201 |
-| T12             | Điện toán đám mây (Cloud)                  | Cloud Computing and Infrastructure     |               8 |                 0.337  | False         | QD810        |                      689 |
-| T13             | Core Banking / Microservices / Agile       | Cloud Computing and Infrastructure     |               7 |                 0.7667 | False         | QD810        |                      519 |
-| T14             | Internet vạn vật (IoT)                     | Cloud Computing and Infrastructure     |               3 |                 0.0296 | False         | LIT          |                        0 |
-| T15             | Blockchain / Chuỗi khối                    | Blockchain and Distributed Ledger      |               6 |                 0.1296 | False         | QD810        |                      152 |
-| T16             | An ninh mạng / An toàn thông tin           | Cybersecurity and Digital Identity     |               7 |                 0.6889 | False         | QD810        |                     1337 |
-| T17             | Định danh điện tử (eKYC)                   | Cybersecurity and Digital Identity     |               5 |                 0.437  | False         | QD810        |                      569 |
-| T18             | Sinh trắc học / Biometrics / VNeID         | Cybersecurity and Digital Identity     |               7 |                 0.3444 | False         | QD810        |                      581 |
-| T19             | Chữ ký số / Hợp đồng điện tử / OCR         | Cybersecurity and Digital Identity     |               7 |                 0.2778 | False         | QD810        |                       91 |
-| T20             | Tự động hóa quy trình (RPA)                | Automation                             |               5 |                 0.3815 | False         | QD810        |                      400 |
-| T21             | Ngân hàng mở / Open API                    | Open Banking and Ecosystem             |               6 |                 0.4407 | False         | QD810        |                      855 |
-| T22             | Hệ sinh thái số / Nền tảng số              | Open Banking and Ecosystem             |               4 |                 0.4778 | False         | QD810        |                     3568 |
-| T23             | Fintech / Công nghệ tài chính              | Open Banking and Ecosystem             |               3 |                 0.4407 | True          | QD810        |                     1666 |
-| T24             | Tín dụng số / Cho vay trực tuyến           | Advanced Financial Technology          |              11 |                 0.3963 | False         | QD810        |                      897 |
-| T25             | Chuyển đổi số / Số hóa                     | Digital Transformation (cross-cutting) |               6 |                 0.8    | True          | QD810        |                     5157 |
+| T05             | QR Code / VietQR                           | Payment Technology                     |               7 |                 0.4778 | False         | FSB          |                      908 |
+| T06             | Ví điện tử / Mobile Money                  | Payment Technology                     |               6 |                 0.3593 | False         | FSB          |                      189 |
+| T07             | Thanh toán số / Không dùng tiền mặt        | Payment Technology                     |              15 |                 0.7296 | False         | QD810        |                     1165 |
+| T08             | Trí tuệ nhân tạo (AI / GenAI)              | Artificial Intelligence                |               9 |                 0.5667 | False         | QD810        |                     2480 |
+| T09             | Học máy / Machine Learning                 | Artificial Intelligence                |               7 |                 0.2593 | False         | FSB          |                      205 |
+| T10             | Chatbot / Trợ lý ảo                        | Artificial Intelligence                |               6 |                 0.2852 | False         | FSB          |                      285 |
+| T11             | Dữ liệu lớn / Phân tích dữ liệu            | Big Data and Analytics                 |               6 |                 0.5741 | False         | QD810        |                     1018 |
+| T12             | Điện toán đám mây (Cloud)                  | Cloud Computing and Infrastructure     |               8 |                 0.3296 | False         | QD810        |                      537 |
+| T13             | Core Banking / Microservices / Agile       | Cloud Computing and Infrastructure     |               7 |                 0.7704 | False         | QD810        |                      453 |
+| T14             | Internet vạn vật (IoT)                     | Cloud Computing and Infrastructure     |               3 |                 0.0259 | False         | LIT          |                        0 |
+| T15             | Blockchain / Chuỗi khối                    | Blockchain and Distributed Ledger      |               6 |                 0.137  | False         | QD810        |                      122 |
+| T16             | An ninh mạng / An toàn thông tin           | Cybersecurity and Digital Identity     |               7 |                 0.6889 | False         | QD810        |                      799 |
+| T17             | Định danh điện tử (eKYC)                   | Cybersecurity and Digital Identity     |               5 |                 0.4407 | False         | QD810        |                      475 |
+| T18             | Sinh trắc học / Biometrics / VNeID         | Cybersecurity and Digital Identity     |               7 |                 0.3556 | False         | QD810        |                      450 |
+| T19             | Chữ ký số / Hợp đồng điện tử / OCR         | Cybersecurity and Digital Identity     |               7 |                 0.2889 | False         | QD810        |                       83 |
+| T20             | Tự động hóa quy trình (RPA)                | Automation                             |               5 |                 0.3926 | False         | QD810        |                      350 |
+| T21             | Ngân hàng mở / Open API                    | Open Banking and Ecosystem             |               6 |                 0.4296 | False         | QD810        |                      598 |
+| T22             | Hệ sinh thái số / Nền tảng số              | Open Banking and Ecosystem             |               4 |                 0.4815 | False         | QD810        |                     2960 |
+| T23             | Fintech / Công nghệ tài chính              | Open Banking and Ecosystem             |               3 |                 0.4519 | True          | QD810        |                     1241 |
+| T24             | Tín dụng số / Cho vay trực tuyến           | Advanced Financial Technology          |              11 |                 0.4111 | False         | QD810        |                      548 |
+| T25             | Chuyển đổi số / Số hóa                     | Digital Transformation (cross-cutting) |               6 |                 0.8    | True          | QD810        |                     3968 |
 
 ## Provenance of the axis
 
@@ -46,7 +46,7 @@
 | FSB          |       6 |
 | LIT          |       2 |
 
-LIT band: T04 Ngân hàng tự động / Chi nhánh số (STM/CDM) (prevalence 0.2296, 0 source-B hits), T14 Internet vạn vật (IoT) (prevalence 0.0296, 0 source-B hits)
+LIT band: T04 Ngân hàng tự động / Chi nhánh số (STM/CDM) (prevalence 0.2296, 0 source-B hits), T14 Internet vạn vật (IoT) (prevalence 0.0259, 0 source-B hits)
 
 ## Category sizes
 

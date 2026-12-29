@@ -14,8 +14,8 @@ parallel growth in how much banks *write about* technology is an empirical quest
 has not been tested against a proper null.
 
 This study builds yearly networks of 27 Vietnamese commercial banks in which an edge
-measures how similar two banks are in the FinTech technologies their annual and
-sustainability reports disclose. It then asks whether the observed rise in similarity
+measures how similar two banks are in the FinTech technologies their annual
+reports disclose. It then asks whether the observed rise in similarity
 exceeds what disclosure growth alone would mechanically produce.
 
 **A statement of what is measured.** The corpus is report text. An edge measures
@@ -86,26 +86,18 @@ reading would support.
 KLB, LPB, MBB, MSB, NAB, NVB, OCB, PGB, SGB, SHB, SSB, STB, TCB, TPB, VAB, VBB, VCB, VIB,
 VPB. These are treated as the **population**, not a sample.
 
-**Period.** 2016–2026 (11 years), giving 297 bank-year cells.
+**Period.** 2016–2025 (10 years), giving 270 bank-year cells, all measured from bank reports.
 
-**2026 is measured differently, and this is the single most important caveat in the
-study.** Annual reports for fiscal 2026 publish in 2027, so none exists today:
-`documents_log` holds **0 annual reports and 1,073 news items** for 2026. The year is
-included in the main network by explicit researcher decision (`docs/PROJECT_REPORT.md` Q4),
-measured from press coverage, and flagged throughout by a `source_regime` column and a
-dedicated `NEWS_ONLY` coverage state.
+**2026 is a separate supplement.** No fiscal-2026 annual report has been published yet, so
+2026 can only be observed through news coverage, which is a different instrument. It enters
+no table, network, trend test or finding in the main text. Appendix A reports it on its own.
 
-At 2025, where both instruments observe the same 19 banks, news-derived breadth averages
-**3.68** technologies against **18.21** from annual reports, and the two rank banks
-**differently** (Spearman **−0.106**). Press coverage is therefore not a sparser view of
-disclosure — it measures media attention, a different construct. Consequently **2026's
-numbers are not continuous with 2016–2025**: its weighted density of 0.273 (against 2025's
-0.538) reflects the instrument changing, not banks diverging. All trend tests and the null
-model in §12 are computed on the report-measured years; §13 R9 reports the headline trend
-with 2026 in, out, and with the technology set held fixed. See `docs/PROJECT_REPORT.md` §6.0.
-
-**Documents.** Annual reports (`BCTN`) and sustainability reports (`PTBV`); 310 distinct
-documents in the evidence layer.
+**Documents.** 268 annual reports. Ten bank-years of 2024–2025 (VCB, BID, CTG 2024; VCB, BID, CTG, TCB,
+VPB, ACB, MSB 2025) were first collected as sustainability reports and later replaced by the annual
+reports, counted with a rebuilt keyword counter. On 30 held-out reports that counter agrees with the
+inherited data on presence in 99.7% of cells and on the exact count in 98.3%. The evidence layer holds
+272 documents; it uses annual-report excerpts wherever they exist and falls back on a sustainability
+report in five bank-years (BID 2023, MBB 2024, SHB 2024, TPB 2024, STB 2025).
 
 **Coverage — 97.8% of the panel is observed:**
 
@@ -116,11 +108,6 @@ documents in the evidence layer.
 | `DEGRADED` | 2 | Extracted but <5,000 words — OCR failure (SGB 2016, SGB 2017) |
 | `NO_REPORT` | 2 | Not collected — **missing, not zero** (VBB 2016, PGB 2017) |
 | `UNREADABLE` | 0 | — |
-| `NEWS_ONLY` | 27 | No annual report exists for that fiscal year; measured from press coverage (all of 2026) |
-
-Only **17 of 25** technologies are expressible from 2026 press coverage; the other 8 are
-coded `NaN`, never 0. 2026 carries no implementation evidence at all, since the context
-classifier operates on report text.
 
 **A material caveat on the corpus.** `Data/` contains **no source PDFs**. The reports were
 extracted on another machine and this project inherits that output; the extraction code
@@ -139,7 +126,7 @@ mentions (1,072 rows) and job advertisements (592 rows) for weak triangulation.
 Full detail in `docs/methodology.md`; record-level accounting in `docs/PROJECT_REPORT.md`.
 
 **Three independent extractions exist in the corpus** and they disagree substantially
-(`corr = 0.498`, Spearman 0.563; totals 20,885 vs 29,599), using different dictionaries
+(`corr = 0.749`, Spearman 0.587; totals 22,158 vs 23,820), using different dictionaries
 (25 / 40 / 33 terms) over partly different document sets. Rather than averaging this away:
 
 - the extraction with **complete 270-cell coverage** defines the technology axis (it alone
@@ -147,11 +134,11 @@ Full detail in `docs/methodology.md`; record-level accounting in `docs/PROJECT_R
 - the extraction with **page-level context** supplies the evidence layer;
 - the third serves as an external agreement check.
 
-The disagreement is reported as a construct-validity finding (§15.5).
+The disagreement is reported as a construct-validity finding (F8, §14).
 
 **Processing steps.** Unicode NFC normalisation of Vietnamese diacritics; OCR-artefact
 repair (bullet glyphs, table pipes); removal of 36 exact-duplicate evidence records
-(29,599 → 29,563). **No stopword removal and no stemming** — the status-classification rules
+(23,820 → 23,792). **No stopword removal and no stemming** — the status-classification rules
 depend on precisely the function words a stopword list would delete (`đã`, `sẽ`, `chưa`,
 `không`).
 
@@ -183,16 +170,16 @@ judgement), and the robustness suite re-runs every specification without them.
 
 ## 8. NLP Extraction Methodology
 
-29,563 evidence records, each classified into one implementation status and traceable to a
+23,792 evidence records, each classified into one implementation status and traceable to a
 bank, year, document and page.
 
 | Status | Records | Share |
 |---|---:|---:|
-| MENTIONED | 19,486 | 65.9% |
-| PLANNED | 4,081 | 13.8% |
-| IMPLEMENTED | 3,721 | 12.6% |
-| GENERIC | 2,119 | 7.2% |
-| NEGATED | 156 | 0.5% |
+| MENTIONED | 15,311 | 64.4% |
+| PLANNED | 3,513 | 14.8% |
+| IMPLEMENTED | 3,174 | 13.3% |
+| GENERIC | 1,650 | 6.9% |
+| NEGATED | 141 | 0.6% |
 
 **Precedence:** NEGATED > IMPLEMENTED > PLANNED > GENERIC > MENTIONED. Implementation
 outranks planning because reports routinely pair a completed item with a next step ("đã
@@ -241,21 +228,21 @@ language asserting completion"*, not *"the technology is in production"*. See
 
 ## 9. Bank-Technology Panel Construction
 
-27 banks × 11 years × 25 technologies = **7,425 rows**, with 0, 1 and missing kept distinct:
+27 banks × 10 years × 25 technologies = **6,750 rows**, with 0, 1 and missing kept distinct:
 
 | Layer | 1 | 0 | Missing | Missing because |
 |---|---:|---:|---:|---|
-| `mentioned` | 3,174 | 3,526 | **50** | 2 uncollected bank-years × 25 |
-| `implemented` | 1,007 | 3,968 | **1,775** | 71 bank-years without retrievable context × 25 |
+| `mentioned` | 3,196 | 3,504 | **50** | 2 uncollected bank-years × 25 |
+| `implemented` | 934 | 4,041 | **1,775** | 71 bank-years without retrievable context × 25 |
 
 **Nothing is imputed.** A cell is 0 only where the audit confirms the report was read in
 full; unobserved cells remain `NaN` and drop out pairwise in similarity computation.
 
-**Length-bias correction.** Raw mention counts correlate **0.710** with document word count;
-per-1,000-word normalisation reduces this to **0.078**. This is a substantive reason to
+**Length-bias correction.** Raw mention counts correlate **0.745** with document word count;
+per-1,000-word normalisation reduces this to **0.135**. This is a substantive reason to
 prefer binary presence as the primary primitive, not merely a convention.
 
-**Cross-source disagreement, recorded.** 78 rows are `implemented=1` while `mentioned=0` —
+**Cross-source disagreement, recorded.** 44 rows are `implemented=1` while `mentioned=0` —
 the context-bearing extraction found implementation evidence where the narrower 25-term
 dictionary found nothing. This is why Networks A and B are reported separately rather than
 merged.
@@ -276,7 +263,7 @@ Jaccard (ubiquitous features), cosine on normalised intensity (binarisation disc
 emphasis), and weighted Jaccard/Ruzicka (continuous analogue).
 
 **Measure agreement (Spearman, mention layer):** Jaccard–IDF **0.988**; Jaccard–cosine
-**0.517**; Jaccard–weighted **0.698**. The low cosine agreement is itself a finding: binary
+**0.512**; Jaccard–weighted **0.702**. The low cosine agreement is itself a finding: binary
 breadth and mention intensity capture different constructs.
 
 **Networks built.**
@@ -292,8 +279,8 @@ breadth and mention intensity capture different constructs.
 *construct* with the *sample*. Network C was not built: vendor evidence is 30 of 592 job-ad
 rows naming 5 vendors in 2025–26, and the brief forbids inferring co-use from co-mention.
 
-**Thresholds.** The weighted network is primary and uses **no threshold**. 14 binarisation
-schemes (percentile, top-k, absolute) across 420 network-year-scheme combinations are
+**Thresholds.** The weighted network is primary and uses **no threshold**. 17 binarisation
+schemes (percentile, top-k, absolute, null-derived) across 510 network-year-scheme combinations are
 reported as a sensitivity band, each with its failure mode named.
 
 ---
@@ -305,9 +292,9 @@ reported as a sensitivity band, each with its failure mode named.
 | Year | Nodes | Density | **Weighted density** | Clustering | Modularity | Communities |
 |---:|---:|---:|---:|---:|---:|---:|
 | 2016 | 26 | 0.868 | **0.314** | 0.386 | 0.049 | 4 |
-| 2019 | 27 | 0.977 | 0.410 | 0.447 | 0.030 | 3 |
-| 2022 | 27 | 0.929 | 0.410 | 0.462 | 0.032 | 3 |
-| 2025 | 27 | 1.000 | **0.538** | 0.553 | 0.015 | 2 |
+| 2019 | 27 | 0.977 | 0.410 | 0.441 | 0.041 | 3 |
+| 2022 | 27 | 0.926 | 0.410 | 0.452 | 0.021 | 3 |
+| 2025 | 27 | 1.000 | **0.559** | 0.569 | 0.022 | 2 |
 
 **Binary density saturates** (0.868 → 1.000): by 2025 every pair of banks shares at least
 one disclosed technology, which makes unweighted density, average degree and degree
@@ -333,10 +320,10 @@ Most central banks in 2025: MBB (0.644), BID (0.634), VIB (0.607), SHB (0.604), 
 
 | Metric | 2016 | 2025 | Kendall τ | p | Verdict |
 |---|---:|---:|---:|---:|---|
-| Weighted density | 0.314 | 0.538 | 0.822 | 0.0004 | increasing |
-| Mean strength | 7.855 | 13.980 | 0.867 | 0.0001 | increasing |
-| Avg clustering | 0.386 | 0.553 | 0.911 | <0.0001 | increasing |
-| Modularity | 0.049 | 0.015 | −0.689 | 0.0047 | **decreasing** |
+| Weighted density | 0.314 | 0.559 | 0.822 | 0.0004 | increasing |
+| Mean strength | 7.855 | 14.524 | 0.867 | 0.0001 | increasing |
+| Avg clustering | 0.386 | 0.569 | 0.911 | <0.0001 | increasing |
+| Modularity | 0.049 | 0.022 | −0.644 | 0.0091 | **decreasing** |
 | Communities | 4 | 2 | −0.692 | 0.0123 | **decreasing** |
 | Degree centralisation | 0.100 | 0.000 | −0.740 | 0.0041 | decreasing |
 
@@ -345,39 +332,32 @@ with four distinguishable groups in 2016 collapses into two weakly separated one
 
 ### 12.2 RQ2 — Does similarity rise?
 
-Across the report-measured years, mean Jaccard rises monotonically **0.314 (2016) → 0.538
-(2025)** (τ = 0.822, p = 0.0004). Taken alone this looks like strong convergence.
+Mean Jaccard rises from **0.314 (2016) to 0.559 (2025)**
+(τ = 0.822, p = 0.0004), with dips in 2018, 2022 and 2025. Taken alone this looks like strong convergence.
 
-2026, measured from press coverage, sits at **0.274** — below even 2016. Including it in the
-trend test cuts τ from 0.822 to **0.491** and raises p from 0.0004 to **0.041**. That is the
-instrument changing, not the sector reversing: mean breadth falls from 15.30 to 4.11
-technologies per bank-year because news articles mention far fewer technologies than annual
-reports do. The trend tests below are therefore computed on the report-measured years, with
-R9 reporting the all-years version alongside.
-
-But mean disclosure breadth rises in parallel, from **5.1 to 16.6** of 25 technologies per
-bank-year (τ = 0.867, p = 0.0001). Two banks each mentioning 20 of 25 technologies *cannot*
+But mean disclosure breadth rises in parallel, from **5.3** of 25 technologies per
+bank in 2016 to a peak of **16.8** in 2024 and 15.9 in 2025 (τ = 0.911, p < 0.0001). Two banks each mentioning 20 of 25 technologies *cannot*
 have a low Jaccard. The raw trend is therefore uninterpretable on its own.
 
 ### 12.3 RQ3 — Which banks become central?
 
-**20 of 27 banks show a statistically significant monotonic rise** in centrality; **none
-shows a significant decline.** Largest risers: ACB (+0.414), PGB (+0.406), LPB (+0.375),
-MBB (+0.343), SHB (+0.338). That the rise is near-universal is itself evidence that it
+**21 of 27 banks show a statistically significant monotonic rise** in centrality; **none
+shows a significant decline.** Largest risers: ACB (+0.468), PGB (+0.406), LPB (+0.379),
+SHB (+0.350), MBB (+0.346). That the rise is near-universal is itself evidence that it
 reflects a sector-wide shift in reporting rather than competitive repositioning.
 
 ### 12.4 RQ4 — Cluster formation
 
-Mean year-to-year community-membership Jaccard is **0.549** (range 0.062–1.000) — moderate
+Mean year-to-year community-membership Jaccard is **0.554** (range 0.062–1.000) — moderate
 persistence with substantial reshuffling. The structure simplifies markedly:
 
 - **2016:** four communities — {BVB, LPB, OCB, SHB}, {SGB} (isolate), an 11-bank group, a
   10-bank group.
-- **2025:** two communities — a 17-bank group (ACB, BID, BVB, CTG, EIB, HDB, KLB, LPB, MBB,
-  MSB, NVB, SHB, SSB, STB, VBB, VCB, VIB) and a 10-bank group (ABB, BAB, NAB, OCB, PGB, SGB,
-  TCB, TPB, VAB, VPB).
+- **2025:** two communities — a 16-bank group (ACB, BVB, CTG, EIB, HDB, KLB, LPB, MBB, MSB,
+  NVB, SHB, SSB, STB, TCB, VIB, VPB) and an 11-bank group (ABB, BAB, BID, NAB, OCB, PGB, SGB,
+  TPB, VAB, VBB, VCB).
 
-With modularity at 0.015 in 2025, this partition is barely distinguishable from no community
+With modularity at 0.022 in 2025, this partition is barely distinguishable from no community
 structure at all. **The clusters are weak and should not be interpreted as technology
 strategy groups.**
 
@@ -397,7 +377,7 @@ By 2025 *every* bank mentions digital transformation, so it contributes maximall
 measured similarity and zero information about differences between banks.
 
 The technologies that actually **separate** banks are mid-prevalence and specific:
-T09 Machine Learning and T19 Digital signature/OCR (0.519 each), T02 Internet Banking and
+T09 Machine Learning and T19 Digital signature/OCR (0.518 each), T02 Internet Banking and
 T10 Chatbot (0.513), T05 QR Code, T06 E-wallet and T17 eKYC (0.501).
 
 ### 12.6 RQ6 — Is there genuine convergence? *(the central result)*
@@ -416,26 +396,22 @@ mentions.
 | 2021 | 14.1 | 0.4659 | 0.4653 | +0.0005 | 0.58 | 0.515 |
 | 2022 | 13.3 | 0.4101 | 0.4106 | -0.0005 | -0.53 | 0.630 |
 | 2023 | 14.7 | 0.4832 | 0.4825 | +0.0007 | 0.64 | 0.515 |
-| 2024 | 16.6 | 0.5635 | 0.5645 | -0.0010 | -1.59 | 0.100 |
-| 2025 | 15.3 | 0.5377 | 0.5381 | -0.0005 | -0.60 | 0.535 |
-| 2026 *(news)* | 4.1 | 0.2736 | 0.2777 | -0.0041 | -0.78 | 0.405 |
+| 2024 | 16.8 | 0.5722 | 0.5729 | -0.0007 | -1.07 | 0.270 |
+| 2025 | 15.9 | 0.5586 | 0.5594 | -0.0008 | -1.30 | 0.215 |
 
-**In 10 of 11 years, observed similarity is not significantly different from the null**
-(empirical p ≥ 0.05); 10 of 11 fall inside the null's 95% band. **2026 is no exception**: even
-measured by a completely different instrument, press-based similarity (0.2736) sits just
-below its own breadth-matched null (0.2777, z = −0.78, p = 0.405). The result holds across
-the source break, which is a stronger test than the report years alone provide. The single
-exception is 2019 (+0.0057, p < 0.001); the nearest other reading, 2024, sits *below* the
-null mean (−0.0010, p = 0.100), so what deviation there is does not point one way. The
-excess is never larger than 0.006 — under 1.5% of the similarity level — and its trend over
-time is significantly **negative** (τ = **−0.636**, p = 0.0057).
+**In 9 of 10 years, observed similarity is not significantly different from the null**
+(empirical p ≥ 0.05); 9 of 10 fall inside the null's 95% band. The single exception is 2019
+(+0.0057, p < 0.001); the next closest is 2020 (+0.0024, p = 0.090), while
+2022, 2024 and 2025 sit *below* the null mean, so what deviation there is does not point one way. The excess is never larger
+than 0.006 — under 1.5% of the similarity level — and its trend over time is significantly
+**negative** (τ = **−0.644**, p = 0.0091).
 
-One year above the band in eleven is what a 5% test produces by construction, so 2019 should
+One year above the band in ten is close to what a 5% test produces by chance, so 2019 should
 be read as noise unless a mechanism is proposed for it, not as a finding.
 
 > ### Principal finding
 >
-> **The 71% rise in measured FinTech similarity (0.314 → 0.538) is almost entirely
+> **The 78% rise in measured FinTech similarity (0.314 → 0.559) is almost entirely
 > explained by growth in disclosure breadth.** Once each bank's disclosure volume and each
 > technology's overall popularity are held fixed, banks are no more similar to one another
 > than chance would predict — and if anything slightly *less* so over time.
@@ -448,47 +424,42 @@ be read as noise unless a mechanism is proposed for it, not as a finding.
 
 ## 13. Robustness Checks
 
-38 specifications across 10 check families (excluding the three R9 regime
-specifications, reported separately in F9); **19 of 38 reproduce the baseline increasing
-trend** in raw similarity over the full 2016–2026 window.
+38 specifications across 9 check families, plus the baseline; **30 of 38 reproduce the
+baseline increasing trend** in raw similarity over 2016–2025.
 
 | Check | Threat | Specs | Result |
 |---|---|---:|---|
 | R1 measure | Jaccard vs cosine vs IDF vs weighted | 4 | all increasing |
 | R2 construct | mention vs implementation vs matched | 3 | all increasing |
-| R3 threshold | 14 binarisation schemes | 14 | 9 increasing, **5 flat** |
+| R3 threshold | 17 binarisation schemes | 17 | 9 increasing, **8 flat** |
 | R4 missing reports | drop affected banks / years | 2 | all increasing |
 | R5 prevalence | drop umbrella, ubiquitous, IDF-weight | 4 | all increasing |
 | R6 taxonomy | 11-category axis; 25 leave-one-out | 2 | all increasing |
 | R7 OCR | drop all 70 OCR bank-years | 2 | all increasing |
 | R8 volume | long vs short document subsamples | 2 | all increasing |
-| R10 provenance | QD 810 / FSB technology bands | 4 | 3 increasing, 1 flat |
+| R10 provenance | QD 810 / FSB technology bands | 2 | all increasing |
 
-**The five flat results are all percentile thresholds** (p50, p70, p75, p80, p90). This is
-mechanical, not a counter-finding: a percentile cutoff fixes the share of retained edges by
-construction, so binary density cannot trend. Reported for completeness.
+**All eight flat results are threshold specifications.** Five are percentile cutoffs (p50,
+p70, p75, p80, p90), which fix the share of retained edges by construction, so binary density
+cannot trend. The other three are the null-derived cutoffs (90, 95, 99). Those are free to
+move, and they do not: the share of pairs more similar than chance does not grow. That agrees
+with §12.6.
 
-**Leave-one-technology-out:** dropping any single technology leaves τ in a narrow band
-(0.418–0.564), so no single technology reverses or flattens the direction of the trend.
-Significance is more fragile: **13 of the 25 runs fall above p = 0.05**, with the baseline
-itself at p = 0.041. That fragility is driven by the news-measured 2026 point, not by the
-technology axis — on the report-measured years the baseline stands at p = 0.0004 (see R9
-and R10 below). **No single technology drives the raw trend; the 2026 instrument change
-drives the p-value.**
+**Leave-one-technology-out:** dropping any single technology leaves τ between 0.733 and
+0.911, and all 25 runs are significant at 5%. **No single technology drives the raw trend.**
 
 **R10 dictionary provenance.** `Tu_dien_Keyword` states no authority for its own 25
 technologies, so each carries a `provenance` band: 17 are named verbatim in
 Quyết định 810/QĐ-NHNN, 6 more are nodes of the FSB (2017) fintech tree, and 2 (T04
 STM/CDM, T14 IoT) rest on prior literature alone — both with zero source-B hits.
 Restricting the axis to the 17 QĐ 810 technologies **strengthens** the trend rather than
-weakening it (τ 0.491 → 0.564, p 0.041 → 0.017; on report-measured years τ 0.822 → 0.867,
-p 0.0004 → 0.0001), and widens the range measured (0.239 → 0.621 against 0.314 → 0.538).
+weakening it (τ 0.822 → 0.867, p 0.0004 → 0.0001), and widens the range measured (0.239 → 0.636 against 0.314 → 0.559).
 The normative subset is the more discriminating instrument. The 23-technology band is
-weaker than either because T02 (prevalence 0.78) and T03 (0.67) are near-saturated and add
+weaker than either (τ = 0.733, p = 0.0022) because T02 (prevalence 0.79) and T03 (0.67) are near-saturated and add
 little discriminating information — a prevalence effect (R5), not a provenance one.
 
 **Centrality rank stability:** Spearman ρ between Network A and the sample-matched A|199
-averages **0.979** (range 0.943–0.998) across all ten years. Restricting to the
+averages **0.978** (range 0.943–0.998) across all ten years. Restricting to the
 context-covered cells does not reshuffle which banks are central.
 
 **Critically:** the robustness suite confirms the *raw* trend is stable across nearly every
@@ -500,50 +471,39 @@ because all 38 specifications share the same confound that the null model alone 
 
 ## 14. Findings
 
-**F1. The raw rise in FinTech disclosure similarity is large and robust — within the
-report-measured years.** Mean Jaccard rose 0.314 (2016) → 0.538 (2025), +71%, with weighted
+**F1. The raw rise in FinTech disclosure similarity is large and robust.** Mean Jaccard rose 0.314 (2016) → 0.559 (2025), +78%, with weighted
 density and mean strength rising in step, all significant at p < 0.001. The trend survives
-the great majority of robustness specifications that are sensitive to it. 2026, measured
-from press coverage, breaks the series at 0.274; see F9.
+every robustness family except the threshold schemes discussed in §13.
 
 **F2. That rise is a disclosure-volume artefact.** Against a null preserving disclosure
 breadth and technology prevalence, observed similarity is statistically indistinguishable
-from chance in **10 of 11 years** (p ≥ 0.05; 10 of 11 inside the 95% band), and the excess
-trends *negatively* (τ = −0.636, p = 0.0057). The single year above the band is 2019; 2022,
-2024, 2025 and 2026 sit *below* the null mean. **No evidence of genuine strategic convergence.**
+from chance in **9 of 10 years** (p ≥ 0.05; 9 of 10 inside the 95% band), and the excess
+trends *negatively* (τ = −0.644, p = 0.0091). The single year above the band is 2019; 2022,
+2024 and 2025 sit *below* the null mean. **No evidence of genuine strategic convergence.**
 
-**F3. Disclosure breadth tripled.** Mean technologies disclosed per bank-year rose from 5.1
-to 16.6 of 25 — the actual sector-level change the data supports.
+**F3. Disclosure breadth tripled.** Mean technologies disclosed per bank rose from 5.3 of 25
+in 2016 to 16.8 in 2024, then 15.9 in 2025 — the actual sector-level change the data supports.
 
-**F4. The network loses structure.** Modularity 0.049 → 0.015, communities 4 → 2,
+**F4. The network loses structure.** Modularity 0.049 → 0.022, communities 4 → 2,
 centralisation 0.100 → 0.000, binary density saturating at 1.000. By 2025 the network is
 near-complete and barely partitionable: structural differentiation between banks has
 *eroded* in disclosure terms.
 
-**F5. Centrality rose almost universally.** 20 of 27 banks rose significantly; none fell
+**F5. Centrality rose almost universally.** 21 of 27 banks rose significantly; none fell
 significantly. Consistent with a sector-wide reporting shift rather than competitive
 repositioning.
 
 **F6. The most-disclosed technologies are the least informative.** `Chuyển đổi số` is
 mentioned by 100% of banks in 2025 (discriminative rate 0.000). Banks are actually separated
-by mid-prevalence specifics: machine learning, digital signature/OCR, chatbots, QR payment,
-e-wallets, eKYC.
+by mid-prevalence specifics: QR payment, machine learning, cloud, digital signature/OCR and
+chatbots.
 
 **F7. Implementation evidence is far sparser than mention evidence.** Network B's weighted
-density (0.052 → 0.429) is below Network A's at every point, and it covers 199 of 270
+density (0.052 → 0.394) is below Network A's at every point, and it covers 199 of 270
 bank-years. Banks mention far more than they evidence as implemented.
 
-**F9. The null result survives a complete change of instrument.** 2026 is measured from
-press coverage rather than bank disclosure — a different construct, with breadth of 4.11
-against 2025's 15.30 and a near-zero rank correlation to report-based breadth (−0.106 at
-2025). Even so, 2026's observed similarity (0.2736) sits just below its own breadth-matched
-null (0.2776, z = −0.86). The same conclusion emerges from two unrelated measurement
-instruments, which is stronger evidence than either alone. Conversely, the raw *trend* is
-not robust to the break: including 2026 cuts τ from 0.822 to 0.491 (p 0.0004 → 0.041),
-confirming that raw similarity levels track the measuring instrument, exactly as F2 argues.
-
-**F8. Two independent extractions of the same corpus agree only moderately** (ρ = 0.563;
-78 panel rows implemented-but-unmentioned). Keyword-based disclosure measurement is
+**F8. Two independent extractions of the same corpus agree only moderately** (ρ = 0.587;
+44 panel rows implemented-but-unmentioned). Keyword-based disclosure measurement is
 sensitive to dictionary choice, which cautions against treating any single extraction's
 absolute counts as precise.
 
@@ -551,7 +511,7 @@ absolute counts as precise.
 
 ## 15. Limitations
 
-Full treatment in `docs/PROJECT_REPORT.md`; the five that most constrain interpretation:
+Full treatment in `docs/PROJECT_REPORT.md`; the six that most constrain interpretation:
 
 **15.1 Disclosure, not adoption.** Every edge is built from report text. Disclosure is
 shaped by investor-relations capacity, reporting standards and house style as well as by
@@ -564,10 +524,12 @@ would be invisible to it.
 
 **15.3 No access to source documents.** `Data/` contains no PDFs; the extraction is
 inherited and cannot be inspected or re-run. Any systematic error in it propagates into
-every result and cannot be detected from within this project.
+every result. Notebook 00 rebuilds the counter from the stored dictionary and reproduces the counts of
+30 held-out text-layer reports closely, which makes a gross error there unlikely; the 70 OCR documents
+remain unchecked.
 
 **15.4 OCR bias is correlated with bank size.** 70 of 270 documents were OCR'd, averaging
-27,297 words against 57,956 for text-layer documents. Smaller banks file image PDFs more
+27,297 words against 60,568 for text-layer documents. Smaller banks file image PDFs more
 often, so measurement error systematically suppresses measured disclosure for smaller banks.
 R7 drops all OCR bank-years and the raw trend survives, but the bias cannot be fully removed.
 
@@ -578,8 +540,17 @@ self-grading rather than independent validation. `MENTIONED` precision is 0.197 
 `NEGATED` is wrong on all 22 predictions. Any claim broken down by implementation status
 carries this caveat; the network results do not, since the binary panel ignores status.
 
+**15.6 Ten bank-years were counted with a rebuilt tool.** The ten annual reports that replaced
+sustainability reports were counted in notebook 00, the rest by the inherited tool. The two agree on
+presence in 99.7% of cells. The replacement left the raw trend (τ = 0.822), the null-model result (9 of 10
+years) and the direction of every robustness specification unchanged, but moved single banks a lot: in 2025
+TCB rose from 19th to 5th in weighted degree and BID fell from 4th to 18th. Bank-level rankings are
+sensitive to the source document. The dictionary also counts the slogan "Ngân hàng số 1" as digital
+banking (85 of 105 hits in VCB 2022), which affects intensity-based measures but hardly the binary one. The
+2024 to 2025 dip in mean breadth (16.8 to 15.9) is not significant (Wilcoxon p = 0.13).
+
 Also material: Network C was not constructible; the implementation layer covers 199 of 270
-cells; 2026 is absent from report data; Louvain community ids are arbitrary across years;
+cells; Louvain community ids are arbitrary across years;
 and 27 banks are the population, so p-values describe within-population temporal pattern
 only.
 
@@ -614,12 +585,31 @@ only.
 
 ---
 
+## Appendix A. News supplement, 2026
+
+*Side analysis (`notebooks/09b_news_2026_supplement.ipynb`, `outputs/news_2026/`). It measures
+what the press wrote, not what banks disclosed, and supports no main finding.*
+
+- **Coverage.** Google-News items for 27 banks; 17 of the 25 technologies can be seen through
+  the news keywords, the other 8 are missing, not zero. Mean breadth is 4.11 technologies.
+- **News is not a stand-in for reports.** In 2025, on the 19 banks seen by both, reports yield
+  18.21 dictionary keywords and news 3.68, and the two rank banks differently (Spearman
+  −0.106).
+- **Against its own null,** 2026 similarity (0.2736) is not distinguishable from chance (null
+  mean 0.2772, z = −0.77, p = 0.440).
+- **Why it is kept apart (R9).** Appending 2026 to the main series would cut τ from 0.822 to
+  0.491 (p 0.0004 → 0.041). That is the instrument changing, not banks diverging.
+
+---
+
 ## Reproducibility
 
 ```bash
 pip install -r requirements.txt
-cd notebooks && python run_all_notebooks.py
+jupyter lab
 ```
+
+Run the notebooks in `notebooks/` in order: 01 to 09, 09b, then 10 to 14.
 
 Seed 42 throughout. `Data/` is never written to. Every figure and table above regenerates
 from the notebooks in `notebooks/`, and every number traces to a document and page via
@@ -628,4 +618,5 @@ this report against the regenerated results, so the prose cannot drift from the 
 
 **Artefacts:** `outputs/audit/` · `outputs/fintech/` · `outputs/panel/` ·
 `outputs/networks/` · `outputs/metrics/` · `outputs/robustness/` ·
-`outputs/visualizations/` (10 figures).
+`outputs/method_comparison/` ·
+`outputs/news_2026/` (supplement) · `outputs/dashboard/` · `outputs/visualizations/` (10 figures).

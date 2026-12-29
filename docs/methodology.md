@@ -7,8 +7,8 @@ outputs, quality checks, and the data-handling decisions taken. Read it alongsid
 results mean).
 
 **Unit of analysis:** bank × year. **Population:** 27 Vietnamese commercial banks,
-2016–2026 (2026 is news-measured; see Step 8). **Object measured:** similarity between banks in the FinTech technologies
-their annual and sustainability reports *disclose*.
+2016–2025. **Object measured:** similarity between banks in the FinTech technologies
+their annual reports *disclose*.
 
 ---
 
@@ -17,7 +17,7 @@ their annual and sustainability reports *disclose*.
 **Purpose.** Establish the corpus before designing anything.
 
 **Finding that reshaped the pipeline.** The brief specified a PDF/DOCX extraction and OCR
-pipeline. `Data/` contains **no PDF, DOCX or TXT** — 29 `.xlsx` and 6 `.csv` files only.
+pipeline. `Data/` contains **no PDF, DOCX or TXT** — 29 `.xlsx` and 9 `.csv` files only.
 The reports were processed on another machine; the provenance columns still point there
 (`Nguon_Bao_Cao.File_PDF` → `D:\vn-bank-fintech-pdfs\…`; `documents_log.file_path` →
 `C:\Users\Lenovo\.gemini\…`) and `Link_Nguon` holds public vietstock.vn URLs.
@@ -36,9 +36,17 @@ executable — Unicode normalisation, OCR-artefact repair and de-duplication of 
 | B `keyword_hits_raw.csv` | keyword hit + page + context | 40 keywords, core/broad tier | 199/270 cells |
 | C `fintech_raw_dataset.xlsx` | bank × year × keyword | 33 canonical keywords | BCTN + news |
 
-They disagree substantially: `corr(A.Tong, B hit count) = 0.498` (Spearman 0.563), totals
-20,885 vs 29,599. This is treated as a construct-validity signal to report, not a defect
+They disagree substantially: `corr(A.Tong, B hit count) = 0.749` (Spearman 0.587), totals
+22,158 vs 23,820 after the replacement below (0.498, 0.563 and 20,885 vs 29,599 before it). This is treated as a construct-validity signal to report, not a defect
 to average away.
+
+**Ten replaced bank-years — `notebooks/00_keyword_extraction.ipynb`.** Ten cells of 2024–2025 were first
+collected as sustainability reports. Their annual reports were counted with a rebuilt counter: PyMuPDF
+text, NFC, whole-word matching, longest term first, abbreviations case-sensitive. The rule was chosen on 13
+reports and tested on 30 others: presence agrees in 99.7% of cells, the exact count in 98.3%. The new values
+sit in `Data/annual_report_replacements/`. `nbtools.report_workbook` swaps them in, and
+`nbtools.keyword_hits` keeps only annual-report excerpts wherever a bank-year has any. Five bank-years have
+only sustainability excerpts and keep them. Evidence ids do not shift when rows are filtered.
 
 ---
 
@@ -63,19 +71,19 @@ distinct. They are operationalised as:
 | `UNREADABLE` | referenced, 0 words extracted | **missing** |
 | `NO_REPORT` | not collected | **missing** |
 
-The 5,000-word threshold is set from the data: text-layer reports average 57,956 words and
+The 5,000-word threshold is set from the data: text-layer reports average 60,568 words and
 OCR reports 27,297, while the two flagged cases (SGB 2016: 3,499 words / 9 pages; SGB 2017:
 4,766 / 10) are an order of magnitude below any plausible annual report.
 
 **Outputs.** `data_inventory.csv` (35 files, all readable, no duplicates),
 `bank_master.csv` (27 banks, present in all three sources), `report_coverage.csv` +
-`report_coverage_matrix.csv` (270 cells), `data_quality_report.md`.
+`report_coverage_matrix.csv` (270 report cells plus 27 news-only cells for 2026), `data_quality_report.md`.
 
 **Result.** 264 `FINTECH_FOUND`, 2 `NO_FINTECH` (PGB 2018, EIB 2022), 2 `DEGRADED`
 (SGB 2016–17), 2 `NO_REPORT` (VBB 2016, PGB 2017), 0 `UNREADABLE`. **97.8% observed.**
 
-**Quality checks (assertions in code).** Coverage grid is complete (27×10); every state is
-one of the five; file paths unique.
+**Quality checks (assertions in code).** Coverage grid is complete; every state is a known one;
+file paths unique.
 
 ---
 
@@ -114,7 +122,7 @@ R5 (prevalence) and R6 (taxonomy) rather than being discovered afterwards.
 
 ## Step 3. Evidence extraction and status classification — `notebooks/03_fintech_extraction.ipynb`
 
-**Purpose.** Turn 29,599 keyword hits into auditable evidence records, each classified by
+**Purpose.** Turn 23,820 keyword hits into auditable evidence records, each classified by
 implementation status, each traceable to a document and page.
 
 **Text processing (what is still possible without the PDFs).** Unicode **NFC**
@@ -125,8 +133,8 @@ the brief rightly forbids it, and the status rules depend on exactly the functio
 stopword list would delete (`đã`, `sẽ`, `chưa`, `không`).
 
 **De-duplication.** Records identical on (bank, year, doc, page, keyword, context) are one
-observation reported twice by the extractor, not independent evidence: 29,599 → 29,563
-(36 removed).
+observation reported twice by the extractor, not independent evidence: 23,820 → 23,792
+(28 removed).
 
 **The brief's six cases map as follows.**
 
@@ -151,11 +159,11 @@ outranks planning because reports routinely pair a completed item with a next st
 year, and that co-occurrence is recorded in `rules_fired` and discounted in confidence.
 
 **False-positive control — the substantive NLP decision.** A naive negation regex flags
-**8.7%** of contexts. Inspection of real contexts showed most are *positive*: Vietnamese
+**8.8%** of contexts. Inspection of real contexts showed most are *positive*: Vietnamese
 `không` is lexicalised inside `thanh toán không dùng tiền mặt` (cashless), `thẻ không tiếp
 xúc` (contactless), `không giấy` (paperless), and inside the discourse markers `không chỉ`
 (not only) and `không ngừng` (ceaselessly). Nine guard phrases are masked before negation
-matching, which takes `NEGATED` from 8.7% to **0.5%** (156 of 29,563). Four assertions in
+matching, which takes `NEGATED` from 8.8% to **0.6%** (141 of 23,792). Four assertions in
 the code lock this behaviour in, including that
 "ngân hàng đã triển khai thanh toán không dùng tiền mặt" is **not** negated.
 
@@ -166,16 +174,16 @@ keyword is `core` tier (a specific technology term, not a broad proxy); **−0.1
 context is under 120 characters (truncated, less interpretable); **−0.05** if ≥35% of the
 context is non-alphabetic (OCR table/number soup). Clipped to [0.05, 0.99].
 
-**Result.** 29,563 records: MENTIONED 19,486 · PLANNED 4,081 · IMPLEMENTED 3,721 ·
-GENERIC 2,119 · NEGATED 156.
+**Result.** 23,792 records: MENTIONED 15,314 · PLANNED 3,513 · IMPLEMENTED 3,174 ·
+GENERIC 1,650 · NEGATED 141.
 
 **Quality checks.** `evidence_id` unique; every record carries a `technology_id`;
 traceability fields (`bank_id`, `year`, `report_id`, `page_number`) never null; four
 classifier behaviour assertions.
 
-**What is not claimed.** These labels are **reproducible, not validated**. No ground truth
-exists, so — as the brief requires — **no precision, recall or F1 is reported.** See
-`docs/PROJECT_REPORT.md` for what is reported instead.
+**What is not claimed.** These labels are **reproducible, not validated**. No human ground
+truth exists. The precision, recall and F1 from Step 11 compare the rules with AI-produced labels,
+so they are self-grading and must be quoted with that provenance.
 
 ---
 
@@ -203,18 +211,19 @@ planned(i,t,k)     = 1[n_plan ≥ 1 ∧ n_impl = 0]       if evidence_observed, 
 intensity(i,t,k)   = count(i,t,k) / words(i,t) × 1000
 ```
 
-**Why the intensity variable exists.** Raw counts correlate **0.710** with document
-length; per-1,000-word normalisation reduces this to **0.078**. Binary presence (the
-Jaccard primitive) is largely immune to length, which is a substantive reason to prefer it
-as the primary measure rather than a convenience.
+**Why the intensity variable exists.** Total mentions per bank-year correlate **0.745** with
+document length; per-1,000-word normalisation reduces this to **0.135**. Binary presence (the
+Jaccard primitive) does **not** remove the problem: the number of technologies mentioned still
+correlates **0.66** with length. That is why inference rests on the null model, which holds each
+bank's number of technologies fixed, and never on the raw Jaccard trend.
 
-**Result.** 7,425 rows (27 banks × 11 years × 25 technologies). `mentioned`: 3,285 ones /
-3,874 zeros / **266 NaN**. `implemented`: 1,007 / 3,968 / **2,450 NaN** (cells with no
+**Result.** 6,750 rows (27 banks × 10 years × 25 technologies). `mentioned`: 3,196 ones /
+3,504 zeros / **50 NaN**. `implemented`: 934 / 4,041 / **1,775 NaN** (cells with no
 retrievable context).
 
-**Cross-source disagreement recorded, not hidden.** 78 rows are `implemented=1` while
+**Cross-source disagreement recorded, not hidden.** 44 rows are `implemented=1` while
 `mentioned=0` — source B found implementation evidence where source A's narrower
-25-term dictionary found nothing. This is logged as a direct measure of the 0.498
+25-term dictionary found nothing. This is logged as a direct measure of the 0.749
 inter-source correlation, and is one reason Network B is reported separately rather than
 merged into A.
 
@@ -252,12 +261,12 @@ corpus's largest measurement artefact.
 
 **Pairwise-complete handling.** A technology is dropped from a pair's computation when
 either bank's cell is NaN. A pair with fewer than **10 of 25** usable technologies receives
-NaN rather than a number computed on a handful of features (47 such pairs, all in the
+NaN rather than a number computed on a handful of features (54 such pairs, all in the
 implementation layer).
 
 **Results.** 5,385 pair-year observations (3,458 mention / 1,927 implementation). Mean
-Jaccard rises **0.314 (2016) → 0.538 (2025)**. Measure agreement (Spearman): Jaccard–IDF
-**0.988**, Jaccard–cosine **0.517**, Jaccard–weighted **0.698**. The low cosine agreement is
+Jaccard rises **0.314 (2016) → 0.559 (2025)**. Measure agreement (Spearman): Jaccard–IDF
+**0.988**, Jaccard–cosine **0.512**, Jaccard–weighted **0.702**. The low cosine agreement is
 itself a reportable finding: binary breadth and mention intensity capture different things.
 
 **Quality checks.** All values in [0,1]; matrices symmetric with zero diagonal; identical
@@ -272,7 +281,7 @@ sensitivity analysis.
 
 **Adjacency matrix.** W_t = [w_ij,t] with w_ij,t = J(X_i,t, X_j,t), **symmetric**, **zero
 diagonal**, entries in [0,1]. Written as `adjacency/adjacency_<network>_weighted_<year>.csv`
-for 2016–2026.
+for 2016–2025.
 
 **Networks.**
 
@@ -295,9 +304,10 @@ shortcut of inferring co-use from co-mention, so nothing is fabricated. Research
 (`docs/PROJECT_REPORT.md` Q3); recorded in `docs/PROJECT_REPORT.md`.
 
 **Thresholding — not chosen by fiat.** The **weighted network is primary and uses no
-threshold at all**. Three binarisation families are emitted purely for sensitivity:
+threshold at all**. Four binarisation families are emitted purely for sensitivity:
 `percentile` {50,60,70,75,80,90}, `topk` {3,4,5,6} (union-symmetrised), `absolute`
-{0.3,0.4,0.5,0.6} — 420 network-year-scheme combinations in `threshold_grid.csv`. Each
+{0.3,0.4,0.5,0.6}, `null_model` {90,95,99} (cutoff derived per year from the curveball null) —
+510 network-year-scheme combinations in `threshold_grid.csv`. Each
 family's failure mode is reported: percentile and absolute cutoffs **isolate** the
 least-similar banks (discarding information about them); `topk` never isolates but **forces**
 edges where similarity is weak.
@@ -334,7 +344,7 @@ disclosure portfolio resembling many peers' — it is the **modal discloser**. A
 pioneer disclosing a unique portfolio would appear **peripheral**. Centrality here is
 therefore not a technology-capability ranking, and the summary files say so.
 
-**Result.** Network A density 0.868 → 1.000 (saturated), **weighted density 0.314 → 0.538**.
+**Result.** Network A density 0.868 → 1.000 (saturated), **weighted density 0.314 → 0.559**.
 666 node-year records, 30 network-years, 108 communities.
 
 **Quality checks.** Bounded centralities in [0,1] (closeness exempted, with the reason
@@ -352,8 +362,8 @@ distributional assumption, appropriate for n=10.
 
 **The inferential core — the breadth-matched null model.** Observed similarity **must** rise
 mechanically as disclosure breadth grows: two banks each mentioning 20 of 25 technologies
-cannot have a low Jaccard. Mean breadth rises from 5.1 to 16.6 technologies per bank-year,
-so the raw trend is uninterpretable on its own.
+cannot have a low Jaccard. Mean breadth rises from 5.3 technologies per bank in 2016
+to 16.8 in 2024 (15.9 in 2025), so the raw trend is uninterpretable on its own.
 
 The null uses **curveball (checkerboard) swaps** on the binary bank × technology matrix,
 preserving **both**:
@@ -375,10 +385,8 @@ community); per-technology `co_mention_rate` (what drives measured similarity) r
 *alongside* `discriminative_rate` (what actually separates banks) — a ubiquitous
 technology scores high on the first and near zero on the second.
 
-**2026.** Kept in the panel and in every network, flagged by `source_regime`. It appears
-only in news and job-ad sources, never in report data, so its levels are never compared
-with the report-measured years — see `PROJECT_REPORT.md` §F5 and robustness family R9,
-which reports every trend with 2026, without 2026, and on a fixed technology set.
+**2026.** Not part of this step. No fiscal-2026 report exists yet; the news-measured
+supplement is Step 9b.
 
 ---
 
@@ -394,17 +402,31 @@ them would be a category error.
 |---|---|---|
 | R1 | measure choice | Jaccard, IDF-Jaccard, cosine, weighted Jaccard |
 | R2 | construct choice | A vs B vs **A\|199** (sample-matched) |
-| R3 | threshold choice | 14 binarisation schemes |
+| R3 | threshold choice | 17 binarisation schemes |
 | R4 | incomplete reports | drop affected banks; drop 2016–17 |
 | R5 | **over-prevalent technologies** | drop umbrella; drop prevalence>0.75; informative band only; IDF weights |
 | R6 | taxonomy | 11-category axis; **25 leave-one-technology-out runs** |
 | R7 | **OCR error** | drop all 70 OCR bank-years; drop DEGRADED banks |
 | R8 | **document volume** | long-document subsample; short-document subsample |
+| R10 | dictionary provenance | 17 QĐ 810 technologies; QĐ 810 + FSB (23) |
 
 R5, R7 and R8 are the checks that matter most: they target the three mechanisms that could
 manufacture a trend without convergence — boilerplate ubiquity, degraded extraction, and
 growing report length. Centrality-rank stability between A and A|199 is reported as a
 Spearman correlation per year.
+
+---
+
+## Step 9b. News supplement, 2026 — `notebooks/09b_news_2026_supplement.ipynb`
+
+**Purpose.** Report what news coverage shows for 2026 without mixing it into the main series.
+
+**Input.** `outputs/news_2026/news_panel_2026.csv`, written by phase 04 as a separate file.
+17 of the 25 technologies are reachable through the news keywords; the other 8 are NaN.
+
+**Method.** Same Jaccard, Louvain and curveball null as the main analysis, on 2026 alone; a
+2025 comparison of news and report keywords on the 19 banks with both; and **R9**, which
+re-estimates the main trend with the 2026 point appended to show why it is kept apart.
 
 ---
 
@@ -421,6 +443,42 @@ states that Louvain ids are arbitrary labels and **not comparable across years**
 
 ---
 
+## Step 11. Classifier check — `notebooks/11_validation_metrics.ipynb`
+
+**Purpose.** Score the status rules of Step 3 on a stratified 300-record sample.
+
+**Method.** The sample is stratified by predicted status, period, bank tier and technology category.
+Labelling hides the prediction and records who labelled in `label_source`. Scoring refuses to run
+while labels are missing.
+
+**Result.** Accuracy **0.347**, kappa **0.172**, against AI labels, not human ones.
+
+## Step 12. Report check — `notebooks/12_research_report.ipynb`
+
+Compares the headline numbers quoted in `research_report_source.md` with the result files and stops
+on a mismatch. It does not check every table in that document.
+
+## Step 13. Method comparison — `notebooks/13_method_comparison.ipynb`
+
+**Purpose.** Test whether the finding depends on the 25-technology dictionary.
+
+**Method.** On the 199 bank-years with passages, similarity is measured three ways: Jaccard, TF-IDF
+cosine and a 12-topic NMF model. Text models first cut every document to **200 random tokens**
+(187 of 199 documents are long enough), averaged over 25 draws, because longer texts look alike by
+construction. Each model has its own null: curveball for Jaccard, pooled-term multinomial for the
+other two.
+
+**Result.** Jaccard differs from chance in 1 of 10 years; TF-IDF and NMF sit below chance in all 10.
+No model shows a sustained excess over chance.
+
+## Step 14. Source register and dashboard — `notebooks/14_dashboard_data.ipynb`
+
+Lists every document per bank with its type, size and URL, then builds the dashboard from saved
+results. It asserts that breadth per bank-year matches the panel, that yearly means match the pair
+similarities, and that every passage belongs to a mentioned technology. Nothing is re-estimated.
+
+---
+
 ## Research assumptions used
 
 1. **Disclosure ≠ adoption.** Edges measure disclosure similarity. Researcher-approved
@@ -434,12 +492,13 @@ states that Louvain ids are arbitrary labels and **not comparable across years**
 6. **Report language reflects the reporting year.** Annual reports are retrospective, so a
    completion claim is attributed to the report's fiscal year.
 7. **The 27 banks are the population**, not a sample; no sampling inference is drawn.
-8. **Rule-based status labels are reproducible, not validated.** No accuracy metric is
-   published without ground truth.
+8. **Rule-based status labels are reproducible, not validated.** Accuracy figures rest on AI
+   labels and always carry that provenance.
 
 ## Methodological limitations
 
-See `docs/PROJECT_REPORT.md`. The four that most constrain interpretation: no access to source
+See `docs/PROJECT_REPORT.md`. The five that most constrain interpretation: no access to source
 documents (inherited extraction, unauditable); OCR bias correlated with bank size (70/270
-documents, 2.1× fewer words); coverage asymmetry between the mention and implementation
-layers (270 vs 199 cells); and no ground truth for the status classifier.
+documents, 2.2× fewer words); coverage asymmetry between the mention and implementation
+layers (270 vs 199 cells); no human ground truth for the status classifier; and ten
+bank-years of 2024–2025 counted with the rebuilt tool of notebook 00.

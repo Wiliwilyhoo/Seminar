@@ -1,0 +1,17 @@
+group,report,technology,old,new
+tuning,TCB_2023,AI_Tri_tue_nhan_tao,58,65
+tuning,TCB_2023,Big_Data,19,20
+tuning,LPB_2022,Open_Banking_API,5,7
+test,VPB_2020,Fintech,1,0
+test,VPB_2020,Open_Banking_API,4,5
+test,TCB_2017,Ngan_hang_so,14,13
+test,TCB_2017,RPA_Tu_dong_hoa,0,1
+test,TCB_2017,Internet_Banking,4,6
+test,VCB_2022,Ngan_hang_so,203,104
+test,VPB_2022,Ngan_hang_tu_dong,10,1
+test,EIB_2025,Open_Banking_API,4,5
+test,EIB_2025,Cloud_Dam_may,2,3
+test,OCB_2023,Open_Banking_API,4,6
+test,TPB_2020,Open_Banking_API,3,4
+test,EIB_2024,AI_Tri_tue_nhan_tao,13,16
+test,EIB_2024,Cloud_Dam_may,7,8

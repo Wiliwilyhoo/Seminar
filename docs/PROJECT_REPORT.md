@@ -1,8 +1,8 @@
-# Mạng tương đồng công bố FinTech của 27 NHTM Việt Nam, 2016–2026
+# Mạng tương đồng công bố FinTech của 27 NHTM Việt Nam, 2016–2025
 ### Kiến trúc, luồng xử lý, kết quả và diễn giải
 
 > **Tài liệu hợp nhất.** Mọi con số trong đây được đọc trực tiếp từ `outputs/`.
-> Pipeline: 14 notebook trong `notebooks/`, seed 42, `Data/` không bao giờ bị ghi.
+> Pipeline: 14 notebook chính và 1 notebook phụ (09b, tin tức 2026) trong `notebooks/`, seed 42, `Data/` không bao giờ bị ghi.
 >
 > **Cần hướng dẫn chạy, hoặc diễn giải nghiệp vụ?** Xem
 > [`HUONG_DAN_VA_PHAN_TICH.md`](HUONG_DAN_VA_PHAN_TICH.md) — cách chạy pipeline và dashboard,
@@ -15,7 +15,7 @@
 
 ### 1.1 Câu hỏi nghiên cứu
 
-Dựng mạng theo từng năm cho 27 ngân hàng thương mại Việt Nam, 2016–2026, trong đó **một
+Dựng mạng theo từng năm cho 27 ngân hàng thương mại Việt Nam, 2016–2025, trong đó **một
 cạnh đo mức độ giống nhau giữa hai ngân hàng về những công nghệ FinTech mà báo cáo thường
 niên của họ *công bố*.** Từ đó trả lời: các ngân hàng Việt Nam có đang **hội tụ** về cùng
 một danh mục công nghệ không?
@@ -36,7 +36,7 @@ dữ liệu chỉ cho phép nói "công bố về công nghệ".
 |---|---|---|
 | 1 | Đo **công bố**, không đo ứng dụng | Ngữ liệu chỉ có văn bản báo cáo |
 | 2 | Phân biệt **0 thật** với **thiếu dữ liệu** | Một ngân hàng không nhắc blockchain khác hẳn một ngân hàng không có báo cáo |
-| 3 | **Giữ 2026** trong mạng chính, gắn cờ `source_regime` | 2026 đo bằng tin tức, không phải báo cáo — không giấu, nhưng cũng không trộn lẫn |
+| 3 | **Tách tin tức khỏi báo cáo**: kết quả chính chỉ gồm 2016–2025, tin tức 2026 là phụ lục riêng | Báo cáo 2026 chưa phát hành; tin tức là công cụ đo khác, không nối được vào chuỗi báo cáo |
 
 ---
 
@@ -61,15 +61,16 @@ phase 03.
 |---|---|---|---|---|---|
 | **A** | `Tu_dien_Keyword` | 25 công nghệ → **164 cụm từ** | bank × year × công nghệ | **270/270** | **Trục phân tích** |
 | **B** | `keyword_hits_raw.csv` | **40 keyword**, tier core/broad | hit + trang + **context** | 199/270 | **Tầng bằng chứng** |
-| **C** | `fintech_raw_dataset.xlsx` | **33 keyword canonical** | bank × year × keyword | BCTN + NEWS | Validation + **nguồn duy nhất cho 2026** |
+| **C** | `fintech_raw_dataset.xlsx` | **33 keyword canonical** | bank × year × keyword | BCTN + NEWS | Đối chiếu; nhánh NEWS dùng cho phụ lục tin tức 2026 |
 
-**Ba bộ bất đồng đáng kể:** `corr(A.Tong, B hit count) = 0.498` (Spearman 0,563), tổng
-20.885 so với 29.599. Đây được xử lý như **tín hiệu hiệu lực cấu trúc cần báo cáo**, không
+**Ba bộ bất đồng đáng kể:** `corr(A.Tong, B hit count) = 0.749` (Spearman 0,587), tổng
+22.158 so với 23.820 (trước khi thay 10 báo cáo: 0,498; 0,563; 20.885 so với 29.599). Đây được xử lý như **tín hiệu hiệu lực cấu trúc cần báo cáo**, không
 phải khiếm khuyết cần lấy trung bình cho mất đi.
 
 Hai bộ khác (`jobs_cleaned.csv` + `press_signals.csv` + `fintech_keyword_report.csv`:
 198 keyword; `fintech_banks_raw_2016_2026.csv`: 22 keyword) được khai báo *Auxiliary /
-triangulation only* trong `configs/config.yaml` và **không notebook nào đọc**.
+triangulation only* trong `configs/config.yaml`. Chỉ notebook 14 đọc tin tức, báo chí và tin tuyển
+dụng, để lập sổ nguồn cho dashboard; **không file nào tham gia dựng mạng**.
 
 ### 2.3 Xuất xứ của bộ từ khoá
 
@@ -89,30 +90,61 @@ công nghệ có **0 hit ở bộ B**. Band này mỏng cả về quy phạm l�
 Kiểm chứng đã chạy: **cả 164 cụm từ được đối chiếu ngược lại `Tu_dien_Keyword` — không một
 cụm nào bị thêm, sửa hay bỏ.** Nguyên tắc *No invented keywords* đúng theo nghĩa đen.
 
+### 2.4 Thay 10 báo cáo phát triển bền vững bằng báo cáo thường niên
+
+Bộ dữ liệu gốc dùng báo cáo phát triển bền vững cho 10 ô: VCB, BID, CTG năm 2024 và VCB, BID, CTG, TCB,
+VPB, ACB, MSB năm 2025. Loại báo cáo này ngắn hơn và tập trung vào môi trường, xã hội, quản trị. Ngày
+2026-12-29, cả 10 ô được thay bằng báo cáo thường niên cùng năm.
+
+**Cách đếm.** Notebook 00 viết lại bộ đếm theo đúng `Tu_dien_Keyword`. Trên 30 báo cáo không dùng để
+chỉnh cách đếm, kết quả trùng số liệu gốc ở 99,7% ô về có/không và 98,3% ô về đúng số lần. Bài thử chỉ
+gồm PDF có lớp văn bản, không gồm bản OCR.
+
+**File gốc không bị sửa.** Giá trị mới nằm ở `Data/annual_report_replacements/`; mọi notebook đọc qua
+`nbtools.report_workbook` và `nbtools.keyword_hits`.
+
+| Ô | Số công nghệ: bền vững → thường niên |
+|---|---|
+| TCB 2025 · MSB 2025 · VPB 2025 | 12 → 24 · 14 → 21 · 16 → 23 |
+| CTG 2024 · CTG 2025 | 17 → 21 · 17 → 21 |
+| BID 2024 · BID 2025 | 15 → 20 · 21 → 14 |
+| VCB 2024 · VCB 2025 | 16 → 13 · 22 → 16 |
+| ACB 2025 | 18 → 17 |
+
+**Tầng bằng chứng (bộ B)** từng trộn hai loại báo cáo ở 26 ô. Giờ ô nào có đoạn trích từ báo cáo thường
+niên thì chỉ dùng các đoạn đó. VCB 2025 và ACB 2025 được trích mới. Năm ô chỉ có đoạn trích từ báo cáo
+bền vững nên vẫn giữ: BID 2023, MBB 2024, SHB 2024, TPB 2024, STB 2025.
+
+**Tác động.** Không kết luận chính nào đổi: xu hướng thô vẫn tau = 0,822, vẫn 9/10 năm không khác ngẫu
+nhiên, và cả 39 đặc tả bền vững giữ nguyên chiều. Thứ hạng từng ngân hàng năm 2024–2025 thì đổi nhiều,
+ví dụ năm 2025 TCB từ hạng 19 lên 5, còn BID từ hạng 4 xuống 18.
+
 ---
 
-## Phần III — Kiến trúc: 14 notebook
+## Phần III — Kiến trúc: 14 notebook chính và phụ lục 09b
 
 ```
 Data/ (chỉ đọc)
   │
-  ├─01 data_audit ─────────► outputs/audit/        35 file, 297 ô, 6 trạng thái phủ sóng
+  ├─01 data_audit ─────────► outputs/audit/        38 file, 297 ô, 6 trạng thái phủ sóng
   │
   ├─02 fintech_taxonomy ───► outputs/fintech/      25 công nghệ, 11 nhóm, crosswalk 99 dòng
   │                                                 + cột provenance (17/6/2)
-  ├─03 fintech_extraction ─► outputs/fintech/      29.563 bản ghi bằng chứng, 5 trạng thái
+  ├─03 fintech_extraction ─► outputs/fintech/      23.792 bản ghi bằng chứng, 5 trạng thái
   │
-  ├─04 panel_construction ─► outputs/panel/        7.425 dòng, 0/1/NaN tường minh
+  ├─04 panel_construction ─► outputs/panel/        6.750 dòng, 0/1/NaN tường minh (+ outputs/news_2026/ riêng)
   │
   ├─05 similarity ─────────► outputs/networks/     Jaccard + IDF-Jaccard + cosine + weighted
   │
-  ├─06 network_construction► outputs/networks/     W_t 2016–2026, 3 mạng, lưới ngưỡng + ngưỡng suy từ null
+  ├─06 network_construction► outputs/networks/     W_t 2016–2025, 3 mạng, lưới ngưỡng + ngưỡng suy từ null
   │
   ├─07 network_analysis ───► outputs/metrics/      centrality, cohesion, Louvain
   │
   ├─08 temporal_analysis ──► outputs/metrics/      xu hướng + ★ NULL MODEL ★ (lõi suy luận)
   │
-  ├─09 robustness ─────────► outputs/robustness/   44 đặc tả, 11 họ kiểm định
+  ├─09 robustness ─────────► outputs/robustness/   39 đặc tả, 10 họ kiểm định
+  │
+  ├─09b news_2026 (PHỤ) ───► outputs/news_2026/    tin tức 2026, tách khỏi kết quả chính
   │
   ├─10 visualization ──────► outputs/visualizations/  10 hình F01–F10 (gitignore, sinh lại khi chạy)
   │
@@ -137,8 +169,8 @@ Mỗi notebook đọc file của notebook trước từ `outputs/`, nên một p
 đầu vào đã có. `nbtools.find_root()` dò ngược lên tìm `configs/config.yaml`, nên notebook
 chạy được từ `notebooks/` hay từ gốc dự án mà không phải sửa đường dẫn.
 
-**Thời gian chạy ~22 phút.** Phase 08 chiếm ~12 phút (200 hoán vị ngẫu nhiên × 11 năm),
-phase 13 thêm ~9 phút (3 mô hình × 200 null × 25 lần rarefaction).
+**Thời gian chạy khoảng 2 phút** cho cả 15 notebook trên máy hiện tại; lâu nhất là phase 13
+(gần 1 phút).
 
 ---
 
@@ -156,13 +188,13 @@ cáo tài chính) chứ không phải chỉ phân tích tên file.
 | `coverage_state` | Quy tắc | Nghĩa ở hạ nguồn | Số ô |
 |---|---|---|---:|
 | `FINTECH_FOUND` | báo cáo OK, ≥5.000 từ, ≥1 keyword | quan sát được, giá trị 1 | **264** |
-| `NEWS_ONLY` | 2026: không có báo cáo, có tin tức | quan sát qua công cụ khác | **27** |
+| `NEWS_ONLY` | 2026: không có báo cáo, có tin tức | **không vào panel chính**, chỉ dùng ở phụ lục 09b | **27** |
 | `NO_FINTECH` | báo cáo OK, ≥5.000 từ, **không** keyword nào | quan sát được, là **0 thật** | 2 |
 | `DEGRADED` | báo cáo OK nhưng <5.000 từ | quan sát được nhưng không tin cậy | 2 |
 | `NO_REPORT` | không thu thập được | **thiếu dữ liệu** | 2 |
 | `UNREADABLE` | được tham chiếu, trích ra 0 từ | **thiếu dữ liệu** | 0 |
 
-Ngưỡng 5.000 từ **đặt từ chính dữ liệu**: báo cáo có text-layer trung bình 57.956 từ, báo
+Ngưỡng 5.000 từ **đặt từ chính dữ liệu**: báo cáo có text-layer trung bình 60.568 từ, báo
 cáo OCR 27.297 từ, trong khi hai trường hợp bị gắn cờ (SGB 2016: 3.499 từ / 9 trang; SGB
 2017: 4.766 / 10) thấp hơn một bậc độ lớn so với bất kỳ báo cáo thường niên hợp lý nào.
 
@@ -207,11 +239,11 @@ là lỗ hổng xuất xứ mà file này sinh ra để vá. Notebook từ chố
 
 **Giới hạn nghiêm trọng của việc thêm từ khoá.** PDF gốc không còn (§6.1 mục 2), nên từ
 khoá mới chỉ được so khớp với các **cửa sổ ngữ cảnh** đã lưu trong `keyword_hits_raw.csv`:
-6,7 triệu ký tự, khoảng **8,4%** của 13,4 triệu từ trong tài liệu gốc — và **không phải
-8,4% ngẫu nhiên**: các cửa sổ nằm *quanh 40 keyword gốc*. Một từ mới chỉ tìm thấy ở nơi nó
+5,4 triệu ký tự, khoảng **6,5%** của 13,9 triệu từ trong tài liệu gốc — và **không phải
+6,5% ngẫu nhiên**: các cửa sổ nằm *quanh 40 keyword gốc*. Một từ mới chỉ tìm thấy ở nơi nó
 đồng xuất hiện với từ đã có. Vì vậy `outputs/fintech/fintech_keyword_additions.csv` ghi số
 đếm là **chặn dưới có thiên lệch**, và nói đúng điều đó ngay trong header của file. `0` ở
-đó nghĩa là *không thấy trong 8,4%*, **không** phải *không có trong báo cáo*.
+đó nghĩa là *không thấy trong 6,5%*, **không** phải *không có trong báo cáo*.
 
 Bốn mục trong `keyword_overrides.csv` đã được kiểm chứng trên ngữ liệu thật. Cột cuối phân
 biệt **thực sự thêm từ mới** với **trùng từ đã có** — cơ chế override dedup theo từ điển gốc:
@@ -219,56 +251,53 @@ biệt **thực sự thêm từ mới** với **trùng từ đã có** — cơ c
 | Từ khoá | Công nghệ | Nguồn | Hit | Ngân hàng | Năm | Mới? |
 |---|---|---|---:|---:|---|---|
 | ngân hàng mở | T21 | QĐ 810 — "API mở / ngân hàng mở" | 246 | 20 | 2017–2025 | **Không** — đã có sẵn trong từ điển kế thừa |
-| generative AI | T08 | Sustainability 17(22):10294 | 84 | 3 | 2023–2025 | Có |
-| AI tạo sinh | T08 | Sustainability 17(22):10294 | 52 | 4 | 2023–2025 | Có |
-| mô hình ngôn ngữ lớn | T09 | FSB (2017), nhánh AI/ML | 36 | 2 | 2023–2025 | Có |
+| generative AI | T08 | Sustainability 17(22):10294 | 82 | 4 | 2023–2025 | Có |
+| AI tạo sinh | T08 | Sustainability 17(22):10294 | 38 | 4 | 2023–2025 | Có |
+| mô hình ngôn ngữ lớn | T09 | FSB (2017), nhánh AI/ML | 35 | 2 | 2023–2025 | Có |
 
 Nên `n_added_terms` tổng cộng là **3**, không phải 4. `ngân hàng mở` được giữ trong file
 override như một **test dedup**: nó được QĐ 810 nêu đích danh, đã nằm sẵn trong T21, và việc
-khai lại không làm từ điển đổi gì — đúng yêu cầu "thêm bớt xoá sửa không ảnh hưởng gì". 246
-hit ở 20 ngân hàng là xác nhận rằng từ đó *thật sự xuất hiện* trong ngữ liệu, không phải
+khai lại không làm từ điển đổi gì — đúng yêu cầu "thêm bớt xoá sửa không ảnh hưởng gì". 213
+hit ở 18 ngân hàng là xác nhận rằng từ đó *thật sự xuất hiện* trong ngữ liệu, không phải
 bằng chứng về lỗ hổng từ điển.
 
 **Chẩn đoán sức phân biệt.** Jaccard bị dẫn dắt bởi những đặc trưng *biến thiên*, nên
 prevalence từng công nghệ trên 270 ô được tính và chia dải:
 
 - **Bão hoà (>0,75):** T01 Ngân hàng số (0,896), T25 Chuyển đổi số (0,800), T02 Internet
-  Banking (0,781), T13 Core Banking (0,767)
-- **Hiếm (<0,15):** T14 IoT (0,030), T15 Blockchain (0,130)
+  Banking (0,789), T13 Core Banking (0,770)
+- **Hiếm (<0,15):** T14 IoT (0,026), T15 Blockchain (0,137)
 
 Cả hai dải đều mang ít thông tin. **Chẩn đoán này là thứ thúc đẩy kiểm định R5 và R6 ngay
 từ đầu**, không phải phát hiện sau khi có kết quả.
 
 ### Phase 03 — Trích xuất bằng chứng và phân loại trạng thái
 
-29.599 hit → **29.563 bản ghi** sau khử trùng lặp (loại 36 bản lặp y hệt), mỗi bản truy
+23.820 hit được dùng (§2.4) → **23.792 bản ghi** sau khử trùng lặp (loại 28 bản lặp y hệt), mỗi bản truy
 vết được tới tài liệu và số trang:
 
 | Trạng thái | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| MENTIONED | 19.486 | 65,9% |
-| PLANNED | 4.081 | 13,8% |
-| IMPLEMENTED | 3.721 | 12,6% |
-| GENERIC | 2.119 | 7,2% |
-| **NEGATED** | **156** | 0,5% |
+| MENTIONED | 15.311 | 64,4% |
+| PLANNED | 3.513 | 14,8% |
+| IMPLEMENTED | 3.174 | 13,3% |
+| GENERIC | 1.650 | 6,9% |
+| **NEGATED** | **141** | 0,6% |
 
 Lớp `NEGATED` là thứ phần lớn literature **không có**: nó bắt những câu kiểu "chưa triển
 khai blockchain" mà một bộ đếm tần suất thuần tuý sẽ tính thành bằng chứng có blockchain.
 
 ### Phase 04 — Dựng panel
 
-**7.425 dòng** (27 ngân hàng × 11 năm × 25 công nghệ), với 0/1/NaN **tường minh**:
+**6.750 dòng** (27 ngân hàng × 10 năm × 25 công nghệ), với 0/1/NaN **tường minh**:
 
-- `mentioned == 1`: **3.285** ô
-- `mentioned == 0`: **3.874** ô — đây là **0 thật**, không phải thiếu dữ liệu
-- `NaN`: **266** ô — thiếu dữ liệu thật
+- `mentioned == 1`: **3.196** ô
+- `mentioned == 0`: **3.504** ô — đây là **0 thật**, không phải thiếu dữ liệu
+- `NaN`: **50** ô — thiếu dữ liệu thật (VBB 2016, PGB 2017)
 
-Theo chế độ nguồn: `report` 6.750 dòng, `news` 675 dòng.
-
-**Xử lý 2026.** Không có báo cáo thường niên cho năm tài chính 2026 (sẽ phát hành 2027),
-nên 2026 lấy từ nguồn C nhánh NEWS: 21/33 keyword xuất hiện, chạm **17/25 công nghệ**. Tám
-công nghệ còn lại **không quan sát được** từ tin tức và được ghi `NaN`, **không phải 0**.
-Một assertion trong code chặn việc năm tin tức giả dạng bằng chứng từ báo cáo.
+**2026 không nằm trong panel này.** Năm 2026 chưa có báo cáo thường niên. Số liệu tin tức của
+năm đó được ghi ra file riêng `outputs/news_2026/news_panel_2026.csv` và chỉ notebook 09b đọc.
+Các gate của phase 04 chặn việc hai nguồn nằm chung một file.
 
 ### Phase 05–07 — Tương đồng, mạng, phân tích
 
@@ -282,9 +311,8 @@ Ba thước đo thay thế chạy song song:
 |---|---:|---:|---:|---:|
 | 2016 | 0,3142 | 0,2489 | 0,5420 | 0,2008 |
 | 2020 | 0,4126 | 0,3548 | 0,6095 | 0,2654 |
-| 2024 | 0,5635 | 0,5130 | 0,7515 | 0,3432 |
-| 2025 | 0,5377 | 0,4794 | 0,8155 | 0,3767 |
-| 2026 | 0,2736 | 0,2141 | — | — |
+| 2024 | 0,5722 | 0,5221 | 0,7569 | 0,3446 |
+| 2025 | 0,5586 | 0,5046 | 0,7879 | 0,3800 |
 
 Ba mạng được dựng: **A_mention** (chính), **B_implementation**, **A_matched199** (khớp mẫu
 với tầng context để so sánh công bằng).
@@ -307,34 +335,25 @@ ngẫu nhiên.
 | 2018 | 0,625 | 21 | 0,060 | 11 |
 | 2020 | 0,667 | 21 | 0,060 | 11 |
 | 2022 | 0,739 | 15 | 0,043 | 16 |
-| 2024 | **0,842** | 16 | 0,046 | 19 |
-| 2025 | 0,789 | 20 | 0,057 | 15 |
-| 2026 | 0,625 | 17 | 0,048 | 12 |
+| 2024 | **0,870** | 19 | 0,054 | 17 |
+| 2025 | 0,833 | 17 | 0,048 | 16 |
 
-**Ngưỡng tăng từ 0,636 lên 0,842** — đúng điều một ngưỡng cố định bỏ sót. Bề rộng công bố
+**Ngưỡng tăng từ 0,636 lên 0,870** — đúng điều một ngưỡng cố định bỏ sót. Bề rộng công bố
 trung bình tăng khoảng ba lần trong kỳ, nên mức Jaccard 0,64 vốn là "giống bất thường" năm
 2016 chỉ còn là mức trung bình năm 2024. Một ngưỡng đóng băng là **hai phép kiểm định khác
 nhau** ở hai đầu chuỗi thời gian.
 
-Ba điểm phải nêu kèm:
+Hai điểm phải nêu kèm:
 
 1. **Chỉ kiểm soát hai biên.** Mọi cấu trúc khác — quy mô ngân hàng, sở hữu nhà nước, dùng
    chung nhà cung cấp — vẫn lọt qua và nằm trong các cạnh sống sót.
 2. **Phân vị 95 vẫn là một quy ước** (tỷ lệ cạnh giả 5% mỗi cặp). Vì vậy `null_alphas` quét
    {90, 95, 99} trong lưới, trong `configs/config.yaml`, thay vì được khẳng định.
-3. **2026 có ngưỡng, nhưng ngưỡng đó nói về một ma trận khác.** Null chỉ rút từ các ô
-   `observed`; 2026 đo bằng tin tức nên cả 27 ngân hàng đều có vector đầy đủ trên **17/25**
-   công nghệ mà nhánh NEWS chạm tới (bề rộng trung bình 4,11). Ngưỡng 0,625 vì vậy là phân
-   vị 95 của null **trên trục 17 công nghệ**, không phải trên trục 25 — nó *thấp hơn* 2025
-   (0,789) không phải vì các ngân hàng bớt giống nhau mà vì trục ngắn hơn làm Jaccard ngẫu
-   nhiên thô hơn. Mật độ 0,048 của 2026 **không so sánh được** với bất kỳ năm nào khác, đúng
-   như mọi con số 2026 khác (xem F5). Notebook chỉ ghi `NaN` và xoá file nhị phân cho năm có
-   **dưới 3** ngân hàng ước lượng được — 2026 không rơi vào trường hợp đó.
 
-Điều này cũng trả lời cho 14 kết quả "flat" của R3 ở dưới: `percentile` và `topk` **cố định
-tỷ lệ cạnh giữ lại theo định nghĩa**, nên mật độ của chúng *không thể* có xu hướng; đọc
-"flat" ở đó là số học, không phải bằng chứng. `null_model` là họ ngưỡng duy nhất để tỷ lệ
-đó tự do biến thiên.
+Điều này cũng giúp đọc 8 kết quả "flat" của R3 ở dưới. Năm kết quả là ngưỡng `percentile`,
+vốn **cố định tỷ lệ cạnh giữ lại theo định nghĩa**, nên "flat" ở đó là số học. Ba kết quả còn
+lại là `null_model`, họ duy nhất để tỷ lệ đó tự do biến thiên: ở đây "flat" là **bằng chứng**
+rằng tỷ lệ cặp giống nhau hơn mức ngẫu nhiên không tăng.
 
 Một ghi chú kỹ thuật đã suýt thành lỗi âm thầm: scheme được đặt tên `null_model` chứ không
 phải `null`, vì `pandas.read_csv` đọc chuỗi `null` thành giá trị thiếu và **làm rỗng cột
@@ -376,50 +395,61 @@ thay đổi kết luận: 2019 vẫn là năm duy nhất vượt ngưỡng.
 | 2021 | 14,15 | 0,4659 | 0,4653 | [0,4636; 0,4674] | +0,0005 | +0,58 | 0,515 |
 | 2022 | 13,26 | 0,4101 | 0,4106 | [0,4091; 0,4124] | -0,0005 | -0,53 | 0,630 |
 | 2023 | 14,74 | 0,4832 | 0,4825 | [0,4807; 0,4852] | +0,0007 | +0,64 | 0,515 |
-| 2024 | 16,56 | 0,5635 | 0,5645 | [0,5634; 0,5657] | -0,0010 | -1,59 | 0,100 |
-| 2025 | 15,30 | 0,5377 | 0,5381 | [0,5367; 0,5399] | -0,0005 | -0,60 | 0,535 |
-| 2026 | 4,11 | 0,2736 | 0,2777 | [0,2695; 0,2908] | -0,0041 | -0,78 | 0,405 |
+| 2024 | 16,78 | 0,5722 | 0,5729 | [0,5718; 0,5743] | -0,0007 | -1,07 | 0,270 |
+| 2025 | 15,89 | 0,5586 | 0,5594 | [0,5584; 0,5607] | -0,0008 | -1,30 | 0,215 |
 
-**10/11 năm không có ý nghĩa thống kê. 10/11 năm nằm trong khoảng 95% của null.** Chỉ 2019 vượt ngưỡng — và một năm nổi lên trong mười một năm là điều cần
-đọc như nhiễu cho tới khi có lý do cơ chế, không phải như phát hiện.
+**9/10 năm không có ý nghĩa thống kê, và 9/10 năm nằm trong khoảng 95% của null.** Chỉ 2019
+vượt ngưỡng. Một năm nổi lên trong mười năm nên đọc như nhiễu cho tới khi có lý do cơ chế,
+không phải như phát hiện. Phần vượt trội so với null có xu hướng **giảm** (tau = −0,644,
+p = 0,0091).
 
-### Phase 09 — Bền vững: 44 đặc tả, 11 họ kiểm định
+### Phase 09 — Bền vững: 39 đặc tả, 10 họ kiểm định (gồm R0 baseline)
 
 | Họ | Mối đe doạ | Đặc tả | Số tăng |
 |---|---|---:|---:|
 | R1 measure | thước đo quyết định kết luận? | 4 | 4 |
 | R2 construct | cấu trúc (mention vs implementation)? | 3 | 3 |
-| R3 threshold | nhị phân hoá? | 17 | 2 |
-| R4 missing | các ô thiếu dữ liệu? | 2 | 1 |
-| R5 prevalence | đặc trưng bão hoà/bao trùm? | 4 | 3 |
-| R6 taxonomy | trục 25 công nghệ? | 2 | 1 |
-| R7 OCR | chất lượng trích xuất suy giảm? | 2 | 0 |
-| R8 volume | độ dài tài liệu? | 2 | 1 |
-| R9 source regime | năm 2026 đo bằng tin tức? | 3 | 3 |
-| **R10 provenance** | **công nghệ không có cơ sở quy phạm?** | **4** | **3** |
+| R3 threshold | nhị phân hoá? | 17 | 9 |
+| R4 missing | các ô thiếu dữ liệu? | 2 | 2 |
+| R5 prevalence | đặc trưng bão hoà/bao trùm? | 4 | 4 |
+| R6 taxonomy | trục 25 công nghệ? | 2 | 2 |
+| R7 OCR | chất lượng trích xuất suy giảm? | 2 | 2 |
+| R8 volume | độ dài tài liệu? | 2 | 2 |
+| **R10 provenance** | **công nghệ không có cơ sở quy phạm?** | **2** | **2** |
 
-**Về các kết quả "flat" của R3:** phần lớn là **ngưỡng phân vị** (p50–p90) và **top-k**.
-Đây là cơ học, không phải phản chứng: một ngưỡng phân vị cố định tỷ lệ cạnh giữ lại **theo
-định nghĩa**, nên mật độ nhị phân không thể có xu hướng. Báo cáo cho đầy đủ. Họ `null_model`
-(xem Phase 06) là họ duy nhất trong R3 mà tỷ lệ cạnh giữ lại được tự do biến thiên, nên nó
-là đặc tả ngưỡng duy nhất có khả năng phản chứng thật sự.
+Không tính R0, **30/38 đặc tả giữ xu hướng tăng**. Cả 8 kết quả "flat" đều thuộc R3, và cách đọc
+chúng đã nêu ở Phase 06. R9 (thêm năm tin tức 2026) thuộc phụ lục, xem Phase 09b.
 
-**R7 OCR cho 0/2 tăng** — đây là kết quả cần chú ý, không phải để lướt qua: loại 70 ô
-OCR làm xu hướng mất ý nghĩa. Vì OCR tập trung ở các năm đầu, kiểm định này phần lớn trùng
-với việc cắt bớt đầu chuỗi thời gian.
+**R7 OCR cho 2/2 tăng**: loại 70 ô OCR, xu hướng vẫn có ý nghĩa (tau = +0,689, p = 0,005).
+**Bỏ từng công nghệ một** (25 lần chạy): tau từ 0,733 đến 0,911, cả 25 lần đều có p < 0,05.
+
+> Bản trước của tài liệu ghi R7 0/2 và nhiều đặc tả mất ý nghĩa. Nguyên nhân là điểm tin tức
+> 2026 bị nối vào cuối chuỗi, không phải do OCR hay do trục công nghệ.
 
 **R10 — xuất xứ từ điển (mới):**
 
 | Đặc tả | n | tau | p | |
 |---|---:|---:|---:|---|
-| R0 — cả 25 công nghệ | 25 | +0,491 | 0,041 | tăng |
-| **R10a — chỉ 17 công nghệ QĐ 810** | 17 | **+0,564** | **0,017** | **tăng** |
-| R10a — chỉ năm đo bằng báo cáo | 17 | **+0,867** | **0,0001** | **tăng** |
-| R10b — QĐ 810 + FSB | 23 | +0,418 | 0,087 | flat |
+| R0 — cả 25 công nghệ | 25 | +0,822 | 0,0004 | tăng |
+| **R10a — chỉ 17 công nghệ QĐ 810** | 17 | **+0,867** | **0,0001** | **tăng** |
+| R10b — QĐ 810 + FSB | 23 | +0,733 | 0,0022 | tăng |
 
-Giới hạn vào 17 công nghệ có cơ sở quy phạm **làm tăng** độ mạnh xu hướng và giảm p-value
-một bậc. R10b yếu hơn vì T02 (prevalence 0,78) và T03 (0,67) gần bão hoà — đây là hiệu ứng
-prevalence (phạm vi R5), không phải xuất xứ.
+Giới hạn vào 17 công nghệ có cơ sở quy phạm **làm tăng** độ mạnh xu hướng. R10b yếu hơn vì T02
+(prevalence 0,79) và T03 (0,67) gần bão hoà — đây là hiệu ứng prevalence (phạm vi R5), không
+phải xuất xứ.
+
+### Phase 09b — Phụ lục: tin tức 2026
+
+**Tách hẳn khỏi kết quả chính.** Đây là nơi duy nhất trong dự án dùng số liệu 2026 để tính toán.
+
+| Nội dung | Kết quả |
+|---|---|
+| Độ phủ | 27 ngân hàng; 17/25 công nghệ nhìn thấy được qua tin tức; trung bình 4,11 công nghệ/ngân hàng |
+| So với null riêng của 2026 | 0,2736 so với 0,2772 (z = −0,77; p = 0,440): không khác ngẫu nhiên |
+| Tin tức so với báo cáo, năm 2025, 19 ngân hàng có cả hai | 3,68 so với 18,21 **từ khoá**; Spearman −0,106 |
+| R9: nếu nối 2026 vào chuỗi báo cáo | tau giảm từ 0,822 xuống 0,491; p tăng từ 0,0004 lên 0,041 |
+
+Dòng cuối là lý do phải tách: một điểm đo bằng công cụ khác đủ làm sai lệch cả xu hướng.
 
 ### Phase 13 — Ba mô hình đo, so sánh chéo
 
@@ -435,8 +465,8 @@ các ngân hàng, hay của công cụ đo?
 M2 và M3 **không dùng từ điển**, nên không thể thừa hưởng sai sót của trục 25 công nghệ.
 Đó chính là lý do đưa chúng vào.
 
-**Vấn đề phải xử lý trước: độ dài văn bản.** Độ dài context mỗi ô tăng đơn điệu (trung vị
-749 token năm 2016 → 26.558 năm 2025, Kendall tau = **+1,000**) và chênh **30 → 67.055**
+**Vấn đề phải xử lý trước: độ dài văn bản.** Độ dài context mỗi ô tăng đơn điệu qua các năm
+(Kendall tau của trung vị = **+1,000**) và chênh **30 → 66.086**
 token giữa các văn bản. Văn bản dài hơn dùng chung nhiều từ hơn **theo cấu trúc**, nên một
 đường cong tương đồng văn bản thô tăng là kết quả **được kỳ vọng ngay cả khi không có hội
 tụ nào**.
@@ -451,62 +481,66 @@ cho nỗ lực lấy mẫu không đều. Giữ **187/199** văn bản; 12 văn 
 
 | budget | văn bản giữ | min NH/năm | TF-IDF | NMF |
 |---:|---:|---:|---|---|
-| 200 | 187 | 11 | tau −0,422 flat | tau +0,644 tăng |
-| 300 | 178 | 9 | tau −0,467 flat | tau +0,689 tăng |
-| 500 | 166 | 6 | tau −0,333 flat | tau +0,689 tăng |
-| 1000 | 138 | 4 | tau −0,422 flat | tau +0,511 tăng |
+| 200 | 187 | 11 | tau −0,244 flat | tau +0,511 tăng |
+| 300 | 180 | 10 | tau −0,244 flat | tau +0,600 tăng |
+| 500 | 167 | 6 | tau −0,289 flat | tau +0,511 tăng |
+| 1000 | 142 | 4 | tau −0,289 flat | tau +0,422 **flat** (p = 0,108) |
 
-**Kết luận đồng nhất qua cả 4 ngưỡng.**
+**TF-IDF cho cùng kết luận ở cả 4 ngưỡng; NMF ở 3/4.** Ở 1.000 token, NMF không còn tăng có ý nghĩa,
+nhưng năm ít nhất chỉ còn 4 ngân hàng. Mức tăng của NMF vì vậy nên coi là yếu.
 
 **Kết quả so sánh:**
 
 | Mô hình | Mức thô | tau | Excess vs null | tau excess | Số năm khác null |
 |---|---|---:|---|---:|---:|
-| M1 Jaccard | 0,354→0,582 **tăng** | +0,689 | **trên** null | **−0,511 giảm** | 1/10 |
-| M2 TF-IDF | 0,166→0,151 flat | −0,378 | **dưới** null | +0,867 tăng | 10/10 |
-| M3 NMF | 0,243→0,500 **tăng** | +0,644 | **dưới** null | +0,689 tăng | 10/10 |
+| M1 Jaccard | 0,354→0,617 **tăng** | +0,689 | **trên** null | **−0,511 giảm** | 1/10 |
+| M2 TF-IDF | 0,171→0,165 flat | −0,200 | **dưới** null | +0,911 tăng | 10/10 |
+| M3 NMF | 0,258→0,512 **tăng** | +0,556 | **dưới** null | +0,600 tăng | 10/10 |
 
 ---
 
 ### Phase 14 — Sổ nguồn theo ngân hàng và dashboard
 
 Phase 01 kiểm kê độ phủ ở mức tổng; phase 14 làm cho **cơ sở bằng chứng của từng ngân hàng
-trở nên tra cứu được**. Hai đầu ra:
+trở nên tra cứu được**. Các đầu ra:
 
 | File | Nội dung |
 |---|---|
 | `outputs/dashboard/bank_source_register.csv` | 1 dòng / tài liệu hoặc tín hiệu: năm, loại, phương pháp đọc (TEXT/OCR), số trang, số từ, số hit, tiêu đề, **URL gốc** |
 | `outputs/dashboard/bank_source_summary.csv` | 1 dòng / ngân hàng: số báo cáo đọc được, số thiếu, số tài liệu OCR, tổng trang/từ, và số tín hiệu phụ theo loại |
+| `outputs/dashboard/dashboard_data.json` | Gói dữ liệu của dashboard: báo cáo, đoạn trích, kết quả của 7 phương pháp |
+| `outputs/dashboard/bank_explorer_standalone.html` | Dashboard, mở trực tiếp bằng trình duyệt |
 
 Sổ nguồn **giữ lại** 2 ô `MISSING` (VBB 2016, PGB 2017) thay vì bỏ đi: một ô không có tài
 liệu là một sự thật về độ phủ, và bỏ nó đi sẽ làm sổ nguồn trông như đã đầy đủ.
 
 Bốn nguồn được gộp, **có nhãn phân biệt rõ**: báo cáo thường niên (268 tài liệu, nguồn duy
-nhất dựng panel), cùng tin tức (2.189), tín hiệu báo chí (1.072) và tin tuyển dụng (592) —
+nhất dựng panel), cùng tin tức (2.189), tín hiệu báo chí (932, sau khi bỏ 140 dòng Agribank vì không thuộc 27 ngân hàng) và tin tuyển dụng (592) —
 ba nguồn sau **không** tham gia dựng mạng, chỉ để đối chiếu.
 
 **Dashboard** là một trang HTML tự chứa (`outputs/dashboard/bank_explorer_standalone.html`,
-dựng bằng `python notebooks/build_dashboard.py`). Chọn một ngân hàng để xem: sổ tài liệu
-kèm link nguồn, bề rộng công bố theo năm, vị trí trong mạng (eigenvector centrality), và
-danh sách công nghệ được công bố ở từng năm. Mọi con số trong trang đều **sao chép** từ
+dựng bởi cell cuối của notebook 14). Trang **Banks**: chọn một ngân hàng, bấm
+từng năm để mở báo cáo năm đó (loại, số trang, link nguồn, công nghệ được nhắc kèm đoạn
+trích), cùng lưới công nghệ × năm và vị trí trong mạng. Trang **Methods**: chọn một trong
+7 phương pháp, một ngân hàng và một năm; phần trên là kết quả của năm đang chọn, phần dưới
+tổng kết cả 10 năm. Trang chỉ hiển thị kết quả đã lưu, không chạy lại mô hình. Mọi con số trong trang đều **sao chép** từ
 `outputs/`, không tính lại — notebook 14 khẳng định điều đó bằng cách so bề rộng từng
 bank-year ngược lại panel.
 
-Trang nhúng dữ liệu vào chính nó vì sandbox artifact chặn `fetch` file `.json` bên cạnh.
+Trang nhúng dữ liệu vào chính nó để mở được bằng cách nháy đúp, không cần server.
 
 ## Phần V — Phát hiện
 
 ### F1. Mức tăng thô của tương đồng công bố là lớn và bền vững
 
-Jaccard trung bình tăng **0,314 (2016) → 0,538 (2025), +71%**, cùng với mật độ có trọng số
-và cường độ trung bình, tất cả có ý nghĩa ở p < 0,001 trên các năm đo bằng báo cáo. 2026,
-đo bằng tin tức, làm chuỗi đứt gãy xuống 0,274 (xem F5).
+Jaccard trung bình tăng **0,314 (2016) → 0,559 (2025), +78%**, cùng với mật độ có trọng số
+và cường độ trung bình, tất cả có ý nghĩa ở p < 0,001.
 
 ### F2. Nhưng mức tăng đó là **artefact của khối lượng công bố** — đây là phát hiện trung tâm
 
-Đối chiếu với null giữ nguyên bề rộng công bố, **10/11 năm không có ý nghĩa thống kê** và
-**9/11 năm nằm trong khoảng 95% của null**. Hai năm gần nhất có excess **âm** (2024:
-−0,0011; 2025: −0,0006).
+Đối chiếu với null giữ nguyên bề rộng công bố, **9/10 năm không có ý nghĩa thống kê** và
+**9/10 năm nằm trong khoảng 95% của null**. Hai năm gần nhất có excess **âm** (2024:
+−0,0007; 2025: −0,0008), và excess giảm dần theo thời gian (tau = −0,644, p = 0,0091).
 
 Diễn giải: các ngân hàng Việt Nam **công bố ngày càng nhiều công nghệ hơn**, và điều đó tự
 động làm hồ sơ công bố của họ giống nhau hơn. **Không có bằng chứng cho hội tụ chiến lược
@@ -519,79 +553,75 @@ M1 là mô hình duy nhất vừa có mức thô tăng vừa nằm **trên** nul
 **giảm dần** (tau −0,511, p = 0,047). Càng về sau, tương đồng quan sát càng **tiến sát mức
 ngẫu nhiên**. Đây chính là F2, xác nhận bằng một đường đo khác.
 
-M2 sau khi chuẩn hoá độ dài **không còn tăng** (tau từ +0,956 xuống −0,378). Xu hướng tăng
-của TF-IDF thô **đúng là artefact độ dài**.
+M2, đo trên các văn bản đã cắt về cùng độ dài, **không có xu hướng tăng** (tau −0,200; p = 0,48).
 
 ### F4. Ba mô hình xếp hạng các cặp ngân hàng rất khác nhau
 
-Spearman rho giữa các vector tương đồng theo cặp: **M1–M2 từ −0,16 đến 0,46**, **M1–M3 từ
-0,03 đến 0,38**, M2–M3 từ 0,35 đến 0,71.
+Spearman rho giữa các vector tương đồng theo cặp: **M1–M2 từ −0,22 đến 0,43**, **M1–M3 từ
+−0,01 đến 0,21**, M2–M3 từ 0,43 đến 0,72.
 
 Ba mô hình **đồng thuận về xu hướng tổng thể** nhưng **bất đồng về ngân hàng nào giống
 ngân hàng nào**. Đây là phát hiện đáng báo cáo, không phải lỗi: nó nói rằng "ai giống ai"
 phụ thuộc mạnh vào cách đo, nên mọi kết luận ở cấp từng cặp ngân hàng phải được phát biểu
 rất thận trọng.
 
-### F5. Đứt gãy 2026 là thật và lớn
+### F5. Tin tức không thay thế được báo cáo *(từ phụ lục 09b)*
 
-Bề rộng đo bằng tin tức thấp hơn ~3,7 lần bề rộng đo bằng báo cáo (**4,11 so với 15,30**
-công nghệ mỗi ngân hàng). Mức độ của 2026 **không so sánh được** với 2016–2025.
-
-Thứ *có* chuyển giao được là **so sánh với null**: 2026 cũng nằm dưới null
-breadth-matched của nó (excess −0,0040). **Phát hiện trung tâm sống sót qua một thay đổi
-hoàn toàn về công cụ đo** — đây là bằng chứng mạnh cho F2.
+Năm 2025, trên 19 ngân hàng có cả hai nguồn, tin tức cho 3,68 từ khoá so với 18,21 từ báo cáo,
+và hai nguồn xếp hạng ngân hàng khác nhau (Spearman −0,106). Vì vậy số liệu tin tức 2026 không
+được nối vào chuỗi 2016–2025 và không dùng để củng cố F1 hay F2.
 
 ### F6. Mạng không phân mảnh thành các cụm chiến lược
 
-Modularity thấp và **không có xu hướng** (0,049 → 0,075, p = 0,121); số cộng đồng dao động
-4–5 không có hướng (p = 0,204); degree centralisation không có xu hướng (p = 0,093).
+Modularity vốn đã thấp và còn **giảm** (0,049 → 0,022; p = 0,009); số cộng đồng giảm từ 4 xuống
+2 (p = 0,012); degree centralisation giảm về 0 (p = 0,004). Khác biệt cấu trúc giữa các ngân
+hàng đang **mờ dần**.
 
 Mạng là **một khối gần như đầy đủ** — 2025 mọi ngân hàng đều có degree 26/26. Khác biệt nằm
-ở **cường độ** cạnh, không ở cấu trúc. Từ EIB (strength 16,90) tới SGB (6,89) là khoảng
-cách 2,5 lần, nhưng không ai bị ngắt kết nối.
+ở **cường độ** cạnh, không ở cấu trúc. Từ EIB (strength 17,29) tới SGB (7,10) là khoảng
+cách 2,4 lần, nhưng không ai bị ngắt kết nối.
 
-### F7. Những ngân hàng tăng nhanh nhất là những ngân hàng xuất phát thấp nhất
+### F7. Vị trí trung tâm tăng ở gần như toàn ngành
 
-Eigenvector centrality, biến động 2016→2025: PGB +0,185 (p = 0,002), ACB +0,245
-(p = 0,017), ABB +0,190 (p = 0,017), LPB +0,189 (p = 0,041), OCB +0,171 (p = 0,041).
+Theo weighted degree (mức giống trung bình với mọi ngân hàng khác), **21/27 ngân hàng tăng có ý
+nghĩa, không ngân hàng nào giảm có ý nghĩa**. Tăng nhiều nhất 2016→2025: ACB +0,468, PGB +0,406,
+LPB +0,379, SHB +0,350, MBB +0,346 (đều p < 0,003).
 
-PGB xuất phát từ 0,078 — thấp nhất nhóm. Đây là mô thức **bắt kịp**: các ngân hàng nhỏ mở
-rộng ngôn ngữ công bố nhanh hơn, tiến về phía chuẩn chung của ngành. Nhất quán với F2: đây
-là hội tụ về *cách nói*, không phải về *chiến lược*.
+**Chưa đủ căn cứ để gọi đây là "bắt kịp".** Trên cả 27 ngân hàng, liên hệ giữa bề rộng công bố ban
+đầu và mức tăng không có ý nghĩa, dù tính từ 2016 (Spearman −0,11; p = 0,59) hay từ 2017 (−0,34;
+p = 0,09).
+Khoảng cách giữa các ngân hàng còn rộng ra: độ lệch chuẩn tăng từ 2,8 lên 5,1 công nghệ. Nhất quán
+với F2: đây là thay đổi về *cách nói*, chưa phải bằng chứng về *chiến lược*.
 
 ---
 
 ## Phần VI — Giới hạn
 
-### 6.0 Ba quyết định khung, nguyên văn
+### 6.0 Bốn quyết định khung
 
-Ghi lại ở đây vì mọi diễn giải đều phụ thuộc vào chúng (quyết định ngày 2026-12-07).
+Ghi lại ở đây vì mọi diễn giải đều phụ thuộc vào chúng (Q1–Q3 ngày 2026-12-07, Q4 cập nhật ngày 2026-12-29).
 
 | # | Câu hỏi | Quyết định | Hệ quả |
 |---|---|---|---|
 | **Q1** | Khung phân tích | **Tương đồng công bố.** Cạnh đo tương đồng giữa các danh mục FinTech *được công bố*. Ứng dụng công nghệ là biến tiềm ẩn chưa kiểm chứng | Tiêu đề/tóm tắt **phải** ghi "được đề cập trong báo cáo". Dùng được cả 270 ô. **Không** tuyên bố nào về ứng dụng |
 | **Q2** | Mạng B | **Bộ phân loại theo luật ngữ cảnh trên 199 ô** | Kèm mạng A khớp mẫu trên đúng 199 ô đó, để khác biệt A-vs-B không lẫn với khác biệt mẫu |
 | **Q3** | Mạng C (dùng chung nhà cung cấp) | **Không dựng** | §6.4 nêu số liệu chính xác và dữ liệu cần có cho nghiên cứu sau |
-| **Q4** | **Đưa 2026 vào** (2026-12-07, thay quyết định loại trừ trước đó) | **Có**, đo bằng tin tức báo chí | Panel trải 2016–2026 (297 ô), trạng thái thứ sáu `NEWS_ONLY`, cột `source_regime` trên mọi đầu ra. R9 báo cáo xu hướng có 2026, không có 2026, và khi cố định tập công nghệ |
+| **Q4** | Năm 2026 (2026-12-29, thay quyết định đưa 2026 vào mạng chính ngày 2026-12-07) | **Tách riêng.** Kết quả chính chỉ dùng báo cáo 2016–2025; tin tức 2026 là phụ lục | Panel 270 ô bank-year. Số liệu 2026 nằm ở `outputs/news_2026/`, chỉ notebook 09b dùng |
 
-**Điều cần biết khi đọc bất kỳ số nào của 2026.** Tại năm 2025, nơi **cả hai công cụ cùng
-quan sát 19 ngân hàng**, bề rộng từ tin tức trung bình **3,68** công nghệ so với **18,21**
-từ báo cáo thường niên (tỷ lệ 0,20), và hai công cụ **xếp hạng ngân hàng khác nhau**
-(Spearman **−0,106**). Tin tức **không phải** một proxy yếu hơn của công bố — nó đo cái mà
-nhà báo viết. Mọi biến động 2026-vs-2025 vì vậy **lẫn công cụ đo với hiện tượng** và không
-được đọc như hành vi ngân hàng thay đổi.
+Lý do của Q4: báo cáo năm 2026 chưa phát hành, và tin tức đo cái mà nhà báo viết chứ không đo cái
+mà ngân hàng công bố (số liệu ở Phase 09b).
 
 ### 6.1 Giới hạn phải nêu đầu tiên
 
 | # | Giới hạn | Mức nghiêm trọng |
 |---|---|---|
 | 1 | Đo **công bố**, không đo ứng dụng. Không phân biệt được IR mạnh với kỹ thuật mạnh | **Nền tảng** |
-| 2 | Không có PDF gốc → không tái lập được bước trích xuất | **Cao** |
+| 2 | Không có PDF và code gốc → chỉ tái lập được một phần bước trích xuất (notebook 00) | **Cao** |
 | 3 | Bộ phân loại 5 trạng thái **accuracy 0,347 / kappa 0,172** trên 300 bản ghi. Nhãn do **AI sinh, không phải con người** — xem §6.1 và Phụ lục B | **Cao** |
-| 4 | 2026 đo bằng công cụ khác, mức độ không so sánh được | Cao, đã gắn cờ |
-| 5 | Ba từ điển bất đồng (corr 0,498) | Trung bình, đã báo cáo |
-| 6 | n = 27 ngân hàng, 10–11 năm → lực thống kê thấp | Trung bình |
-| 7 | Từ khoá thêm mới chỉ quét được **8,4%** ngữ liệu (cửa sổ ngữ cảnh quanh 40 keyword gốc) → số đếm là **chặn dưới có thiên lệch** | Trung bình, đã gắn nhãn trong file |
+| 4 | Chưa có báo cáo 2026; phụ lục tin tức không thay thế được | Trung bình, đã tách riêng |
+| 5 | Ba từ điển bất đồng (corr 0,749) | Trung bình, đã báo cáo |
+| 6 | n = 27 ngân hàng, 10 năm → lực thống kê thấp | Trung bình |
+| 7 | Từ khoá thêm mới chỉ quét được **6,5%** ngữ liệu (cửa sổ ngữ cảnh quanh 40 keyword gốc) → số đếm là **chặn dưới có thiên lệch** | Trung bình, đã gắn nhãn trong file |
 
 **Về mục 3 — bộ phân loại hoạt động kém, và nhãn đối chứng không phải của con người.**
 
@@ -613,7 +643,7 @@ Hai lỗi hệ thống nhìn thấy rõ trong ma trận nhầm lẫn:
 | `NEGATED` sai gần như toàn bộ | precision 0,000 (0 đúng / 22 dự đoán) | Guard `NEG_GUARD` chỉ loại các cụm `không` cố định đã biết. Nó không xử lý `không còn giới hạn ở…`, `không chỉ… mà còn`, `không sử dụng nhiều vật liệu nguy hại` — tức `không` phủ định một **mệnh đề khác**, không phủ định công nghệ |
 
 Hệ quả cho việc diễn giải: **mọi con số tách theo `implementation_status` trong Phần IV
-chỉ nên đọc như phân bố của luật, không phải phân bố thật.** Riêng `NEGATED` (0,5% ngữ
+chỉ nên đọc như phân bố của luật, không phải phân bố thật.** Riêng `NEGATED` (0,6% ngữ
 liệu) nên coi như **không đo được**. Kết quả mạng lưới ở Phần V **không phụ thuộc** vào
 trạng thái này — panel nhị phân chỉ hỏi công nghệ có xuất hiện hay không, nên F1–F7 không
 bị ảnh hưởng.
@@ -640,18 +670,19 @@ kèm mỗi khi trích con số trên:
 Để biến con số này thành kiểm định thật, cần **một người đọc độc lập** gán lại ít nhất một
 phần mẫu rồi báo cáo kappa giữa người và AI. Công cụ đã sẵn sàng:
 
-```bash
-python notebooks/label_validation_sample.py --labeller "Ten Nguoi Doc (human)"
-python notebooks/label_validation_sample.py --status
-python notebooks/label_validation_sample.py --review --labeller "Ten Nguoi Doc (human)"
+```python
+# cell tham số của notebooks/11_validation_metrics.ipynb
+SCORE_MODE = True
+LABELLER = "Ten Nguoi Doc (human)"   # để trống: chỉ xem tiến độ
+REVIEW = True                        # gán lại các bản ghi đã có nhãn
 ```
 
 Bốn thiết kế bảo vệ kết quả, và đã được áp dụng cho lượt gán nhãn AI: **ẩn dự đoán**
 (`implementation_status` không bao giờ hiện ra — nhìn thấy nó trước sẽ biến bài toán thành
 "đồng ý với máy" và thổi phồng mọi chỉ số); **lưu sau mỗi bản ghi**; **xáo thứ tự** theo
-seed dự án; và quy tắc **khi phân vân chọn khẳng định yếu hơn**. Script nay còn **bắt buộc `--labeller`** và ghi vào cột `label_source`, nên không thể trích accuracy mà không biết ai gán nhãn.
+seed dự án; và quy tắc **khi phân vân chọn khẳng định yếu hơn**. Notebook còn **bắt buộc điền `LABELLER`** và ghi vào cột `label_source`, nên không thể trích accuracy mà không biết ai gán nhãn.
 
-### 6.2 Bảy giới hạn, xếp theo mức ràng buộc diễn giải
+### 6.2 Tám giới hạn, xếp theo mức ràng buộc diễn giải
 
 **(1) Đo công bố, không đo ứng dụng — ràng buộc nền tảng.** Một ngân hàng viết nhiều về AI
 và một ngân hàng vận hành hệ thống AI là **không phân biệt được** trong ngữ liệu này. Công
@@ -661,7 +692,7 @@ hành, mua sắm, hệ thống hay hợp đồng ở quy mô. **Bất kỳ câu 
 đồng về *ứng dụng* đều không có căn cứ.**
 
 **(2) Tương đồng tăng lẫn với khối lượng công bố tăng.** Bề rộng công bố trung bình tăng
-**5,1 → 16,6** trên 25 công nghệ. Hai ngân hàng cùng nhắc 20/25 công nghệ **không thể** có
+từ **5,3** (2016) lên cao nhất **16,8** (2024), rồi 15,9 (2025), trên 25 công nghệ. Hai ngân hàng cùng nhắc 20/25 công nghệ **không thể** có
 Jaccard thấp. Xử lý bằng null model (Phase 08); kết luận hội tụ đặt trên **excess so với
 null**, không bao giờ trên xu hướng thô.
 
@@ -669,6 +700,10 @@ null**, không bao giờ trên xu hướng thô.
 > sốc bên ngoài dùng chung** — một chỉ thị của NHNN hay một chuẩn báo cáo mới có thể khiến
 > mọi ngân hàng công bố cùng những công nghệ trong cùng một năm. Đồng chuyển động kiểu đó
 > **không phân biệt được** ở đây với hội tụ tự nguyện.
+>
+> **Null cũng có thể che một dạng hội tụ.** Nếu mọi ngân hàng cùng đổ về vài công nghệ, độ phổ biến của
+> các công nghệ đó tăng, mà null lại giữ nguyên độ phổ biến. Vì vậy kết luận đúng là "không có tương đồng
+> *vượt quá* bề rộng và độ phổ biến", không phải "đã chứng minh các ngân hàng không hội tụ".
 
 **(3) Không có tài liệu gốc.** `Data/` không chứa PDF nào. Mã trích xuất, cách áp dụng từ
 điển và ánh xạ trang **không thể kiểm tra, chạy lại hay sửa**. Xử lý: mọi thứ hạ nguồn tái
@@ -676,19 +711,20 @@ lập được hoàn toàn với seed cố định; cột xuất xứ (`File_PDF
 `page`) được giữ trên mọi bản ghi.
 
 > **Rủi ro còn lại:** mọi sai số hệ thống trong bản trích xuất kế thừa sẽ lan vào **mọi**
-> kết quả và **không phát hiện được từ bên trong dự án này**. Tương quan 0,498 giữa hai bản
-> trích xuất độc lập cho thấy sai số đó **không nhỏ**.
+> kết quả và **không phát hiện được từ bên trong dự án này**. Tương quan thứ hạng 0,587 giữa hai
+> bản trích xuất cho thấy sai số đó **không nhỏ**. Notebook 00 đếm lại được 30 báo cáo thử gần như trùng
+> số liệu gốc, nhưng chưa kiểm tra được 70 tài liệu OCR.
 
-**(4) Hai bản trích xuất bất đồng đáng kể.** `corr = 0,498` (Spearman 0,563); tổng 20.885
-so với 29.599. Trong panel, **78 dòng** có `implemented=1` nhưng `mentioned=0` — nguồn B
+**(4) Hai bản trích xuất bất đồng đáng kể.** `corr = 0,749` (Spearman 0,587); tổng 22.158
+so với 23.820. Trong panel, **44 dòng** có `implemented=1` nhưng `mentioned=0` — nguồn B
 tìm thấy bằng chứng triển khai ở nơi từ điển 25 từ của nguồn A không thấy gì. Báo cáo như
 phát hiện về hiệu lực cấu trúc, không lấy trung bình cho mất đi.
 
 **(5) Thiên lệch OCR tương quan với quy mô ngân hàng.** 70/270 tài liệu (26%) qua OCR,
-trung bình **27.296 từ** so với **57.955** của tài liệu có text-layer. Ngân hàng nhỏ nộp
+trung bình **27.297 từ** so với **60.568** của tài liệu có text-layer. Ngân hàng nhỏ nộp
 PDF ảnh thường xuyên hơn, nên sai số đo là **hệ thống**, không ngẫu nhiên: nó **triệt tiêu
 mức công bố đo được đúng ở các ngân hàng nhỏ**. Kiểm định R7 loại cả 70 ô và ước lượng lại
-— và **R7 cho 0/2 đặc tả tăng** (xem Phase 09).
+— và **xu hướng vẫn giữ nguyên, 2/2 đặc tả tăng** (xem Phase 09).
 
 **(6) Bất đối xứng phủ sóng giữa tầng mention và implementation.** Tầng mention phủ 270 ô,
 tầng implementation chỉ **199** ô có ngữ cảnh câu. Trong 71 ô bị loại, **67 ô có số đếm
@@ -702,6 +738,15 @@ chủ đề trên toàn văn đều **không khả thi**. Cửa sổ ±110 ký t
 câu**, nên một công nghệ được mô tả trong đoạn tổng quan thị trường có thể đọc thành của
 chính ngân hàng đó. Lớp `GENERIC` bắt được những trường hợp rõ nhất (giải thưởng, mục lục,
 bổ nhiệm) nhưng **không bắt hết**.
+
+**(8) 10 báo cáo được đếm bằng công cụ viết lại, và từ điển có chỗ đếm nhầm.** Mười ô ở §2.4 dùng bộ đếm
+của notebook 00, các ô còn lại dùng công cụ gốc. Hai bộ đếm trùng nhau 99,7% về có/không, nên ảnh hưởng tới
+mạng chính nhỏ. Từ điển còn đếm khẩu hiệu "Ngân hàng số 1" thành "ngân hàng số": ở VCB 2022 là 85/105 lần.
+Điều này làm lệch các thước đo dùng số lần nhắc (cosine, Weighted Jaccard, TF-IDF, NMF), không đáng kể với Jaccard
+vì chỉ xét có/không.
+
+> Mức giảm trung bình 2024 → 2025 (16,8 → 15,9) đo trên cùng loại báo cáo ở cả 27 ngân hàng và không có ý
+> nghĩa thống kê (Wilcoxon, p = 0,13), nên chưa đủ để kết luận ngành chững lại.
 
 ### 6.3 Giới hạn nhỏ hơn
 
@@ -737,12 +782,12 @@ CNTT trong báo cáo tài chính.
 
 | Mô hình | rho(mức thô, độ dài) | rho(excess, độ dài) |
 |---|---:|---:|
-| M1 | 0,842 | −0,721 |
-| M2 | **−0,467** | **0,964** |
-| M3 | 0,709 | 0,782 |
+| M1 | 0,842 | −0,746 |
+| M2 | **−0,139** | **0,964** |
+| M3 | 0,685 | 0,758 |
 
-Rarefaction kéo tương quan mức thô của M2 từ dương mạnh xuống −0,467 — đúng ý đồ. **Nhưng
-excess của M2 lại tương quan 0,964 với độ dài**, M3 là 0,782. Confound bị **đẩy từ mức thô
+Rarefaction kéo tương quan mức thô của M2 xuống gần 0 (−0,139) — đúng ý đồ. **Nhưng
+excess của M2 lại tương quan 0,964 với độ dài**, M3 là 0,758. Confound bị **đẩy từ mức thô
 sang excess**, chưa bị khử. Nguyên nhân: null multinomial dùng từ vựng gộp của năm, mà từ
 vựng đó giàu lên theo thời gian.
 
@@ -763,11 +808,11 @@ lồ.
 
 | Tiêu chí | Literature | Nghiên cứu này |
 |---|---|---|
-| Xử lý phủ định | Alqahtani (2026) **không xử lý**, tự thừa nhận | 5 trạng thái, có `NEGATED` (156 bản ghi) |
+| Xử lý phủ định | Alqahtani (2026) **không xử lý**, tự thừa nhận | 5 trạng thái, có `NEGATED` (141 bản ghi; precision 0, xem §6.1) |
 | Phân biệt 0 thật vs thiếu dữ liệu | Hầu như không bài nào làm | 6 trạng thái phủ sóng, 97,8% quan sát được |
-| Thiên lệch độ dài báo cáo | Cả hai bài MDPI phải chuẩn hoá theo số từ | Panel nhị phân → **miễn nhiễm**; phase 13 rarefy tường minh |
-| Null model | **Không bài nào có** | Curveball giữ bề rộng + prevalence, 200 hoán vị × 11 năm |
-| Triangulation nhiều từ điển | Không bài nào | 3 từ điển, báo cáo corr = 0,498 như tín hiệu hiệu lực |
+| Thiên lệch độ dài báo cáo | Cả hai bài MDPI phải chuẩn hoá theo số từ | Panel nhị phân **vẫn lẫn độ dài** (bề rộng tương quan 0,66 với số từ) → null giữ nguyên bề rộng; phase 13 rarefy tường minh |
+| Null model | **Không bài nào có** | Curveball giữ bề rộng + prevalence, 200 hoán vị × 10 năm |
+| Triangulation nhiều từ điển | Không bài nào | 3 từ điển, báo cáo corr = 0,749 như tín hiệu hiệu lực |
 | So sánh nhiều mô hình đo | Hiếm | 3 mô hình, 2 trong đó **không dùng từ điển** |
 | Quy mô từ điển | 76 / 121 / 124 từ | **164 từ**, song ngữ Việt–Anh |
 | Xuất xứ từ điển | Thường không nêu | 17/25 từ QĐ 810, 6/25 từ FSB, 2/25 chỉ literature |
@@ -783,12 +828,12 @@ là lý do null model được đặt làm lõi suy luận chứ không phải m
 ## Phần VIII — Tái lập
 
 ```bash
-pip install -r requirements.txt && pip install nbformat nbclient
-cd notebooks && python run_all_notebooks.py     # 01→14, vài phút
-python run_all_notebooks.py --from 05           # chạy tiếp
-python run_all_notebooks.py --only 09           # một phase
-python build_dashboard.py                       # dựng trang dashboard tự chứa
+pip install -r requirements.txt
+jupyter lab
 ```
+
+Mở từng notebook trong `notebooks/` và chọn **Run > Run All Cells** theo thứ tự 01 → 09, 09b,
+10 → 14. Notebook 12 cần kết quả của 09b. Muốn chạy lại một phần thì bắt đầu từ notebook đã sửa.
 
 Seed 42 xuyên suốt. `Data/` không bao giờ bị ghi. Mỗi notebook được lưu **kèm output**, nên
 bản notebook đã commit cũng là bản ghi lần chạy.
@@ -805,19 +850,22 @@ Sau khi sửa, chạy lại từ phase 02. Các gate sẽ **dừng** nếu có m
 sai trong im lặng — điều này đã được kiểm chứng bằng cách tắt T14 rồi chạy toàn tuyến.
 
 **Đầu ra:** `outputs/audit/` · `fintech/` · `panel/` · `networks/` · `metrics/` ·
-`robustness/` · `method_comparison/` · `dashboard/` · `visualizations/` (F01–F10, không commit)
+`robustness/` · `news_2026/` (phụ lục) · `method_comparison/` · `dashboard/` · `visualizations/` (F01–F10, không commit)
 
 **Dashboard:** mở `outputs/dashboard/bank_explorer_standalone.html` bằng trình duyệt. Trang
 tự chứa dữ liệu nên gửi kèm bài được, không cần server.
 
-**Tài liệu.** Đây là tài liệu duy nhất của dự án. Ba file còn lại trong `docs/` phục vụ
-mục đích riêng, không trùng nội dung:
+**Tài liệu.** Đây là tài liệu tham chiếu chính. Các file còn lại trong `docs/` phục vụ mục đích
+riêng:
 
 | File | Vai trò |
 |---|---|
+| `HUONG_DAN_VA_PHAN_TICH.md` | Hướng dẫn chạy và diễn giải kết quả |
+| `THU_THAP_VA_XU_LY_DU_LIEU.md` | Nguồn dữ liệu, công cụ cào, các bước làm sạch |
 | `research_report_source.md` | **Đầu vào của notebook 12** — văn bản báo cáo nghiên cứu; notebook 12 đối chiếu từng con số đầu bài trong file này với kết quả thật. Xoá là hỏng pipeline |
 | `methodology.md` | Chi tiết kỹ thuật từng bước: công thức, biến, assertion. Tài liệu tham chiếu khi cần đọc code |
 | `data_dictionary.md` | Từng biến trong từng dataset |
+| `HOI_DAP_BAO_VE.md` | Câu hỏi thầy cô có thể hỏi và câu trả lời ngắn |
 
 ---
 
@@ -825,10 +873,10 @@ mục đích riêng, không trùng nội dung:
 
 | # | Việc | Vì sao quan trọng |
 |---|---|---|
-| 1 | **Một người đọc độc lập gán lại mẫu kiểm định** (toàn bộ 300 hoặc một phần) | Mẫu đã gán xong nhưng nhãn do **AI sinh** (§6.1, Phụ lục B) — là tự chấm, không phải kiểm định độc lập. Accuracy 0,347 / kappa 0,172 hiện chỉ đo được mức bất đồng giữa luật và AI. Có nhãn người → báo cáo được kappa người-vs-AI và kappa người-vs-luật. Công cụ: `python notebooks/label_validation_sample.py --labeller "<ten> (human)"` — script **từ chối ghi nhãn nếu thiếu `--labeller`**, và lưu lượt cũ sang `manual_status_v1`. |
+| 1 | **Một người đọc độc lập gán lại mẫu kiểm định** (toàn bộ 300 hoặc một phần) | Mẫu đã gán xong nhưng nhãn do **AI sinh** (§6.1, Phụ lục B) — là tự chấm, không phải kiểm định độc lập. Accuracy 0,347 / kappa 0,172 hiện chỉ đo được mức bất đồng giữa luật và AI. Có nhãn người → báo cáo được kappa người-vs-AI và kappa người-vs-luật. Công cụ: notebook 11, đặt `LABELLER = "<ten> (human)"` — **không điền tên thì không ghi nhãn**. |
 | 1b | **Mở rộng `IMPL` và sửa phạm vi `NEG_GUARD`** trong notebook 03 | Hai lỗi hệ thống đã định vị được: `MENTIONED` là nhánh mặc định nên precision chỉ 0,197; `NEGATED` sai 22/22 vì guard chỉ che cụm cố định, không xử lý `không` phủ định mệnh đề khác. Sửa xong phải chạy lại 03 → 12 và gán nhãn lại. |
-| 2 | ~~Sửa `make_docx.py`~~ — **đã xoá** cùng file `.docx` | Nó còn 32 tham chiếu tới `src/` đã gỡ và không nhắc phase 13 lẫn R10, nên đang mô tả **sai** dự án. Tài liệu này thay thế nó. |
-| 3 | ~~Đưa giới hạn vào `limitations.md`~~ — **đã gộp vào Phần VI của chính tài liệu này** | Hiện chỉ có trong tài liệu này |
+| 2 | **Tìm báo cáo thường niên** VBB 2016 và PGB 2017 | Hai ô duy nhất còn thiếu. Không nhầm Vietbank (VBB) với VietABank (VAB) |
+| 3 | **Tìm lại code trích từ khoá từ PDF** | Notebook 00 đã viết lại phần đếm cho PDF có lớp văn bản; phần OCR vẫn chưa có (§6.2 mục 3) |
 | 4 | Thiết kế null tốt hơn cho M2/M3 | Null multinomial hiện tại đẩy confound sang excess |
 
 ---
@@ -845,61 +893,61 @@ CI = không phân biệt hoa/thường · CS = **phân biệt** hoa/thường (b
 
 **Digital Banking**
 
-- **T01** `QD810` · prev 0.8963 · 3626 hit B — CI(5): ngân hàng số, digital banking, digital bank, neobank, neo-bank
-- **T02** `FSB` · prev 0.7815 · 1321 hit B — CI(6): internet banking, ngân hàng trực tuyến, online banking, e-banking, ebanking, ngân hàng điện tử
-- **T03** `FSB` · prev 0.6667 · 709 hit B — CI(6): mobile banking, ngân hàng di động, ứng dụng di động, mobile app, super app, siêu ứng dụng
+- **T01** `QD810` · prev 0.8963 · 3160 hit B — CI(5): ngân hàng số, digital banking, digital bank, neobank, neo-bank
+- **T02** `FSB` · prev 0.7889 · 1187 hit B — CI(6): internet banking, ngân hàng trực tuyến, online banking, e-banking, ebanking, ngân hàng điện tử
+- **T03** `FSB` · prev 0.6667 · 639 hit B — CI(6): mobile banking, ngân hàng di động, ứng dụng di động, mobile app, super app, siêu ứng dụng
 - **T04** `LIT` · prev 0.2296 · 0 hit B — CI(6): ngân hàng tự động, chi nhánh số, digital branch, máy giao dịch tự động, smart teller, kiosk ngân hàng · **CS(3): STM, CDM, R-CDM**
 
 **Payment Technology**
 
-- **T05** `FSB` · prev 0.4704 · 1122 hit B — CI(7): qr code, mã qr, vietqr, qr pay, qrpay, vnpay-qr, quét mã qr
-- **T06** `FSB` · prev 0.3667 · 250 hit B — CI(6): ví điện tử, e-wallet, ewallet, digital wallet, mobile money, tiền di động
-- **T07** `QD810` · prev 0.7259 · 1382 hit B — CI(14): thanh toán không dùng tiền mặt, không dùng tiền mặt, cashless, thanh toán số, digital payment, thanh toán trực tuyến, thanh toán điện tử, thanh toán không tiếp xúc, contactless, apple pay, google pay, samsung pay, garmin pay, tap to pay · **CS(1): NFC**
+- **T05** `FSB` · prev 0.4778 · 908 hit B — CI(7): qr code, mã qr, vietqr, qr pay, qrpay, vnpay-qr, quét mã qr
+- **T06** `FSB` · prev 0.3593 · 189 hit B — CI(6): ví điện tử, e-wallet, ewallet, digital wallet, mobile money, tiền di động
+- **T07** `QD810` · prev 0.7296 · 1165 hit B — CI(14): thanh toán không dùng tiền mặt, không dùng tiền mặt, cashless, thanh toán số, digital payment, thanh toán trực tuyến, thanh toán điện tử, thanh toán không tiếp xúc, contactless, apple pay, google pay, samsung pay, garmin pay, tap to pay · **CS(1): NFC**
 
 **Artificial Intelligence**
 
-- **T08** `QD810` · prev 0.5667 · 2923 hit B — CI(6): trí tuệ nhân tạo, artificial intelligence, genai, gen ai, generative ai, ai tạo sinh · **CS(1): AI**
-- **T09** `FSB` · prev 0.2519 · 232 hit B — CI(6): học máy, machine learning, học sâu, deep learning, khoa học dữ liệu, data science
-- **T10** `FSB` · prev 0.2815 · 352 hit B — CI(6): chatbot, chat bot, trợ lý ảo, virtual assistant, voicebot, tổng đài ảo
+- **T08** `QD810` · prev 0.5667 · 2480 hit B — CI(6): trí tuệ nhân tạo, artificial intelligence, genai, gen ai, generative ai, ai tạo sinh · **CS(1): AI**
+- **T09** `FSB` · prev 0.2593 · 205 hit B — CI(6): học máy, machine learning, học sâu, deep learning, khoa học dữ liệu, data science
+- **T10** `FSB` · prev 0.2852 · 285 hit B — CI(6): chatbot, chat bot, trợ lý ảo, virtual assistant, voicebot, tổng đài ảo
 
 **Big Data and Analytics**
 
-- **T11** `QD810` · prev 0.5704 · 1201 hit B — CI(6): dữ liệu lớn, big data, phân tích dữ liệu, data analytics, data lake, kho dữ liệu
+- **T11** `QD810` · prev 0.5741 · 1018 hit B — CI(6): dữ liệu lớn, big data, phân tích dữ liệu, data analytics, data lake, kho dữ liệu
 
 **Cloud Computing and Infrastructure**
 
-- **T12** `QD810` · prev 0.337 · 689 hit B — CI(7): điện toán đám mây, cloud computing, đám mây, multi-cloud, hybrid cloud, cloud native, cloud-native · **CS(1): Cloud**
-- **T13** `QD810` · prev 0.7667 · 519 hit B — CI(6): core banking, corebanking, ngân hàng lõi, hệ thống lõi, microservices, microservice · **CS(1): Agile**
-- **T14** `LIT` · prev 0.0296 · 0 hit B — CI(2): internet vạn vật, internet of things · **CS(1): IoT**
+- **T12** `QD810` · prev 0.3296 · 537 hit B — CI(7): điện toán đám mây, cloud computing, đám mây, multi-cloud, hybrid cloud, cloud native, cloud-native · **CS(1): Cloud**
+- **T13** `QD810` · prev 0.7704 · 453 hit B — CI(6): core banking, corebanking, ngân hàng lõi, hệ thống lõi, microservices, microservice · **CS(1): Agile**
+- **T14** `LIT` · prev 0.0259 · 0 hit B — CI(2): internet vạn vật, internet of things · **CS(1): IoT**
 
 **Blockchain and Distributed Ledger**
 
-- **T15** `QD810` · prev 0.1296 · 152 hit B — CI(6): blockchain, chuỗi khối, sổ cái phân tán, distributed ledger, hợp đồng thông minh, smart contract
+- **T15** `QD810` · prev 0.1370 · 122 hit B — CI(6): blockchain, chuỗi khối, sổ cái phân tán, distributed ledger, hợp đồng thông minh, smart contract
 
 **Cybersecurity and Digital Identity**
 
-- **T16** `QD810` · prev 0.6889 · 1337 hit B — CI(7): an ninh mạng, cybersecurity, cyber security, an toàn thông tin, bảo mật thông tin, bảo mật dữ liệu, phòng chống gian lận
-- **T17** `QD810` · prev 0.437 · 569 hit B — CI(5): ekyc, e-kyc, định danh điện tử, định danh trực tuyến, định danh khách hàng điện tử
-- **T18** `QD810` · prev 0.3444 · 581 hit B — CI(7): sinh trắc học, biometric, biometrics, nhận diện khuôn mặt, face id, faceid, vneid
-- **T19** `QD810` · prev 0.2778 · 91 hit B — CI(6): chữ ký số, digital signature, chữ ký điện tử, hợp đồng điện tử, e-contract, nhận dạng ký tự quang học · **CS(1): OCR**
+- **T16** `QD810` · prev 0.6889 · 799 hit B — CI(7): an ninh mạng, cybersecurity, cyber security, an toàn thông tin, bảo mật thông tin, bảo mật dữ liệu, phòng chống gian lận
+- **T17** `QD810` · prev 0.4407 · 475 hit B — CI(5): ekyc, e-kyc, định danh điện tử, định danh trực tuyến, định danh khách hàng điện tử
+- **T18** `QD810` · prev 0.3556 · 450 hit B — CI(7): sinh trắc học, biometric, biometrics, nhận diện khuôn mặt, face id, faceid, vneid
+- **T19** `QD810` · prev 0.2889 · 83 hit B — CI(6): chữ ký số, digital signature, chữ ký điện tử, hợp đồng điện tử, e-contract, nhận dạng ký tự quang học · **CS(1): OCR**
 
 **Automation**
 
-- **T20** `QD810` · prev 0.3815 · 400 hit B — CI(4): tự động hóa quy trình, tự động hoá quy trình, robotic process automation, robot phần mềm · **CS(1): RPA**
+- **T20** `QD810` · prev 0.3926 · 350 hit B — CI(4): tự động hóa quy trình, tự động hoá quy trình, robotic process automation, robot phần mềm · **CS(1): RPA**
 
 **Open Banking and Ecosystem**
 
-- **T21** `QD810` · prev 0.4407 · 855 hit B — CI(4): ngân hàng mở, open banking, open api, giao diện lập trình ứng dụng · **CS(2): API, APIs**
-- **T22** `QD810` · prev 0.4778 · 3568 hit B — CI(4): hệ sinh thái số, digital ecosystem, nền tảng số, digital platform
-- **T23** `QD810` · prev 0.4407 · 1666 hit B — CI(3): fintech, fin-tech, công nghệ tài chính
+- **T21** `QD810` · prev 0.4296 · 598 hit B — CI(4): ngân hàng mở, open banking, open api, giao diện lập trình ứng dụng · **CS(2): API, APIs**
+- **T22** `QD810` · prev 0.4815 · 2960 hit B — CI(4): hệ sinh thái số, digital ecosystem, nền tảng số, digital platform
+- **T23** `QD810` · prev 0.4519 · 1241 hit B — CI(3): fintech, fin-tech, công nghệ tài chính
 
 **Advanced Financial Technology**
 
-- **T24** `QD810` · prev 0.3963 · 897 hit B — CI(11): tín dụng số, cho vay trực tuyến, cho vay online, vay trực tuyến, vay online, digital lending, online lending, credit scoring, chấm điểm tín dụng tự động, mua trước trả sau, bnpl
+- **T24** `QD810` · prev 0.4111 · 548 hit B — CI(11): tín dụng số, cho vay trực tuyến, cho vay online, vay trực tuyến, vay online, digital lending, online lending, credit scoring, chấm điểm tín dụng tự động, mua trước trả sau, bnpl
 
 **Digital Transformation (cross-cutting)**
 
-- **T25** `QD810` · prev 0.8 · 5157 hit B — CI(6): chuyển đổi số, digital transformation, số hóa, số hoá, digitalization, digitization
+- **T25** `QD810` · prev 0.8000 · 3968 hit B — CI(6): chuyển đổi số, digital transformation, số hóa, số hoá, digitalization, digitization
 
 ### A.2 Bộ B — tầng bằng chứng: 40 keyword
 
@@ -907,50 +955,50 @@ Nguồn `keyword_hits_raw.csv`. Hạt: từng hit + trang + **chuỗi context**.
 
 | nhóm | keyword | tier | hits |
 |---|---|---|---:|
-| Core tech | AI/trí tuệ nhân tạo | core | 2,923 |
-| Core tech | data analytics/phân tích dữ liệu | broad | 741 |
-| Core tech | cloud | core | 689 |
-| Core tech | API | broad | 519 |
-| Core tech | big data | core | 460 |
-| Core tech | RPA/tự động hóa | core | 400 |
-| Core tech | chatbot/trợ lý ảo | core | 352 |
-| Core tech | machine learning | core | 232 |
-| Core tech | blockchain | core | 138 |
-| Core tech | OCR | core | 91 |
-| Digital banking | chuyển đổi số | core | 5,157 |
-| Digital banking | ngân hàng số | core | 3,626 |
-| Digital banking | internet banking | core | 1,321 |
-| Digital banking | mobile banking | core | 709 |
-| Digital banking | core banking | broad | 519 |
-| Digital banking | omnichannel/đa kênh | broad | 398 |
-| Digital finance | tài chính toàn diện | broad | 798 |
-| Digital finance | cho vay trực tuyến/số | core | 57 |
-| Digital finance | P2P/BNPL | core | 34 |
+| Core tech | AI/trí tuệ nhân tạo | core | 2,480 |
+| Core tech | data analytics/phân tích dữ liệu | broad | 618 |
+| Core tech | cloud | core | 537 |
+| Core tech | API | broad | 351 |
+| Core tech | big data | core | 400 |
+| Core tech | RPA/tự động hóa | core | 350 |
+| Core tech | chatbot/trợ lý ảo | core | 285 |
+| Core tech | machine learning | core | 205 |
+| Core tech | blockchain | core | 108 |
+| Core tech | OCR | core | 83 |
+| Digital banking | chuyển đổi số | core | 3,968 |
+| Digital banking | ngân hàng số | core | 3,160 |
+| Digital banking | internet banking | core | 1,187 |
+| Digital banking | mobile banking | core | 639 |
+| Digital banking | core banking | broad | 453 |
+| Digital banking | omnichannel/đa kênh | broad | 327 |
+| Digital finance | tài chính toàn diện | broad | 464 |
+| Digital finance | cho vay trực tuyến/số | core | 46 |
+| Digital finance | P2P/BNPL | core | 31 |
 | Digital finance | tài sản mã hóa/CBDC | core | 14 |
-| Digital finance | robo-advisor/tư vấn số | core | 8 |
-| Fintech ecosystem | hệ sinh thái (chung) | broad | 2,794 |
-| Fintech ecosystem | đổi mới sáng tạo | broad | 1,164 |
-| Fintech ecosystem | hệ sinh thái số | core | 376 |
-| Fintech ecosystem | fintech | core | 338 |
-| Fintech ecosystem | open banking | core | 336 |
-| Fintech ecosystem | hợp tác fintech/startup | broad | 154 |
+| Digital finance | robo-advisor/tư vấn số | core | 7 |
+| Fintech ecosystem | hệ sinh thái (chung) | broad | 2,331 |
+| Fintech ecosystem | đổi mới sáng tạo | broad | 823 |
+| Fintech ecosystem | hệ sinh thái số | core | 302 |
+| Fintech ecosystem | fintech | core | 316 |
+| Fintech ecosystem | open banking | core | 247 |
+| Fintech ecosystem | hợp tác fintech/startup | broad | 92 |
 | Fintech ecosystem | sandbox | core | 10 |
-| Payments | QR code/VietQR | core | 1,122 |
-| Payments | thanh toán không dùng tiền mặt | core | 467 |
-| Payments | Napas/liên ngân hàng | broad | 441 |
-| Payments | thẻ không tiếp xúc/NFC | core | 286 |
-| Payments | ví điện tử | core | 250 |
-| Payments | thanh toán xuyên biên giới | core | 96 |
-| Payments | cổng thanh toán | broad | 54 |
-| Payments | thanh toán di động | core | 38 |
-| eKYC & Security | an ninh mạng | broad | 1,337 |
-| eKYC & Security | eKYC | core | 569 |
-| eKYC & Security | sinh trắc học | core | 404 |
-| eKYC & Security | VNeID/căn cước điện tử | core | 177 |
+| Payments | QR code/VietQR | core | 908 |
+| Payments | thanh toán không dùng tiền mặt | core | 389 |
+| Payments | Napas/liên ngân hàng | broad | 380 |
+| Payments | thẻ không tiếp xúc/NFC | core | 246 |
+| Payments | ví điện tử | core | 189 |
+| Payments | thanh toán xuyên biên giới | core | 73 |
+| Payments | cổng thanh toán | broad | 51 |
+| Payments | thanh toán di động | core | 26 |
+| eKYC & Security | an ninh mạng | broad | 799 |
+| eKYC & Security | eKYC | core | 475 |
+| eKYC & Security | sinh trắc học | core | 316 |
+| eKYC & Security | VNeID/căn cước điện tử | core | 134 |
 
-**40 keyword, 29,599 hit.** Phase 02 khẳng định **0 từ không ánh xạ được**.
+**40 keyword, 23,820 hit** (sau khi lọc theo §2.4; file gốc có 29,599). Phase 02 khẳng định **0 từ không ánh xạ được**.
 
-### A.3 Bộ C — validation + nguồn duy nhất cho 2026: 33 keyword canonical
+### A.3 Bộ C — đối chiếu + phụ lục tin tức 2026: 33 keyword canonical
 
 | category | keyword canonical | mentions | nhánh |
 |---|---|---:|---|
@@ -1016,8 +1064,8 @@ Không tồn tại gold standard có nhãn cho trạng thái triển khai FinTec
 hàng Việt Nam. Đề bài nói thẳng: *"Nếu không có nhãn ground truth, không được tự công bố
 các chỉ số đánh giá này."*
 
-**Do đó: không một chỉ số precision, recall hay F1 nào được công bố.** Công bố chúng đòi
-hỏi hoặc bịa nhãn, hoặc coi đầu ra của chính bộ phân loại là chân lý.
+**Do đó các chỉ số ở B.4 không phải kiểm định độc lập.** Nhãn đối chứng do AI gán, nên chúng chỉ đo
+mức đồng thuận giữa luật và AI, và luôn phải trích kèm nguồn gốc nhãn.
 
 Notebook 11 ở `SCORE_MODE = True` **từ chối chấm điểm** khi `manual_status` còn trống, thay
 vì sinh ra một con số trông như đã kiểm chứng.
@@ -1027,7 +1075,7 @@ vì sinh ra một con số trông như đã kiểm chứng.
 Đây là chỗ duy nhất chứng minh được việc **giảm lỗi có thể kiểm chứng**, vì kiểu lỗi này là
 thuộc tính đã biết của tiếng Việt chứ không phải chuyện phán đoán.
 
-Một regex phủ định ngây thơ (`không|chưa|ngừng|dừng`) gắn cờ **8,7%** số ngữ cảnh là phủ
+Một regex phủ định ngây thơ (`không|chưa|ngừng|dừng`) gắn cờ **8,8%** số ngữ cảnh là phủ
 định. Phần lớn trong đó **mang nghĩa khẳng định**, vì `không` nằm sẵn bên trong các thuật
 ngữ FinTech và liên từ thông dụng:
 
@@ -1039,16 +1087,17 @@ ngữ FinTech và liên từ thông dụng:
 | `không chỉ ... mà còn` | not only ... but also | NEGATED | khẳng định |
 | `nỗ lực không ngừng` | ceaseless effort | NEGATED | khẳng định |
 
-Chín cụm bảo vệ được che trước khi khớp phủ định. Hiệu quả: **8,7% → 0,5%** (156/29.563) —
-**giảm 17 lần** một lớp dương tính giả đo được. Kết quả này bị **khoá bởi assertion** trong
+Chín cụm bảo vệ được che trước khi khớp phủ định. Hiệu quả: **8,8% → 0,6%** (141/23.792) —
+**giảm khoảng 15 lần** một lớp dương tính giả đo được. Kết quả này bị **khoá bởi assertion** trong
 `notebooks/03_fintech_extraction.ipynb`: build sẽ **fail** nếu bất kỳ cụm nào trong số đó
 bị phân loại là phủ định trở lại.
 
 ### B.3 Mẫu kiểm định: 300 bản ghi, phân tầng
 
-Phân tầng theo trạng thái dự đoán × giai đoạn × hạng ngân hàng × nhóm công nghệ, seed 42.
+Phân tầng theo trạng thái dự đoán × giai đoạn × hạng ngân hàng × nhóm công nghệ, seed 42. Mẫu được rút
+từ 29.563 bản ghi trước khi thay báo cáo (§2.4); 256/300 bản ghi vẫn nằm trong tập hiện dùng.
 
-| Trạng thái dự đoán | Trong mẫu | % corpus |
+| Trạng thái dự đoán | Trong mẫu | % corpus khi rút mẫu |
 |---|---:|---:|
 | MENTIONED | 127 | 65,9 |
 | IMPLEMENTED | 60 | 12,6 |
@@ -1124,10 +1173,11 @@ nghệ có xuất hiện trong bản báo cáo hay không, không dùng trạng 
 **Để biến thành kiểm định thật:** một người đọc độc lập gán lại ít nhất một phần mẫu, rồi
 báo cáo kappa giữa người và AI. Công cụ:
 
-```bash
-python notebooks/label_validation_sample.py --labeller "Ten Nguoi Doc (human)"
-python notebooks/label_validation_sample.py --status
-python notebooks/label_validation_sample.py --review --labeller "Ten Nguoi Doc (human)"
+```python
+# cell tham số của notebooks/11_validation_metrics.ipynb
+SCORE_MODE = True
+LABELLER = "Ten Nguoi Doc (human)"   # để trống: chỉ xem tiến độ
+REVIEW = True                        # gán lại các bản ghi đã có nhãn
 ```
 
 Bốn thiết kế bảo vệ kết quả, đã áp dụng cho lượt AI: **ẩn dự đoán** · **lưu sau mỗi bản

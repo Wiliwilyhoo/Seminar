@@ -8,6 +8,9 @@ sources:
   bctt_workbook: Data/bctt_vn_27banks_fintech_keywords_2016_2025.xlsx
   # Sentence-level keyword hits with page + context (evidence layer)
   keyword_hits: Data/keyword_hits_raw.csv
+  # 10 annual reports (2024-2025) that replace sustainability reports; written by notebook
+  # 00 and applied on loading by nbtools.report_workbook / nbtools.keyword_hits
+  replacements_dir: Data/annual_report_replacements
   # Second independent extraction (BCTN + news), category-level
   fintech_raw: Data/fintech_raw_dataset.xlsx
   # Auxiliary / triangulation only
@@ -18,14 +21,14 @@ sources:
   wayback: Data/wayback_probe.csv
   financials_dir: Data/master_financial_statements_27_banks_standardized
 panel:
-  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  # The main study is report-measured: every year here rests on annual reports.
+  # No fiscal-2026 report has been published yet.
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   n_banks_expected: 27
-  # 2026 is included in the main network by explicit researcher decision (2026-12-07).
-  # It is measured from a DIFFERENT source: 0 annual reports exist for fiscal 2026
-  # (they publish in 2027), so 2026 rests on Google-News coverage. Every output carries
-  # `source_regime` so the break is visible, and robustness check R9 re-runs the
-  # headline result without 2026.
   report_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  # Supplement only (researcher decision 2026-12-29, replacing the 2026-12-07 one): these
+  # years come from Google-News coverage. Phase 04 writes them to outputs/news_2026/ and
+  # only phase 09b reads them. They never enter the main panel, networks or trends.
   news_only_years: [2026]
 threshold:
   # Network edges are cut at a threshold DERIVED from each year's own curveball null

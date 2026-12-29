@@ -1,4 +1,7 @@
 ﻿file_path,file_name,ext,size_bytes,sha256_16,readable,n_sheets,sheet_names,n_rows,n_cols,error,bank_from_filename
+Data/annual_report_replacements/counts.csv,counts.csv,.csv,1564,4056fab6c004daa2,True,0,Ma_CK; Nam; Fintech; Ngan_hang_so; Chuyen_doi_so; He_sinh_thai_so; Open_Banking_API; AI_Tri_tue_nhan_tao; Machine_Learning; Big_Data; RPA_Tu_dong_hoa; Chatbot_Tro_ly_ao; Cloud_Dam_may; Blockchain; IoT; An_ninh_mang; Core_Banking_Hien_dai; eKYC; Sinh_trac_hoc; Chu_ky_so_OCR; Mobile_Banking; Internet_Banking; QR_Code; Vi_dien_tu; Thanh_toan_so; Tin_dung_so; Ngan_hang_tu_dong; Tong,10,28,,
+Data/annual_report_replacements/keyword_hits.csv,keyword_hits.csv,.csv,123331,27bc9dd809fbb875,True,0,ticker; fiscal_year; doc_type; doc_id; page; group; keyword; tier; matched_text; context,311,10,,
+Data/annual_report_replacements/sources.csv,sources.csv,.csv,1847,1047a5871aa45d37,True,0,Ma_CK; Nam; Loai_Bao_Cao; Phuong_Phap; Trang_Thai; So_Trang; Tong_So_Tu; Tong_Keyword; Tieu_De; File_PDF; Link_Nguon,10,11,,
 Data/bctt_vn_27banks_fintech_keywords_2016_2025.xlsx,bctt_vn_27banks_fintech_keywords_2016_2025.xlsx,.xlsx,48860,5eb91737453e51f7,True,3,Data_Raw; Tu_dien_Keyword; Nguon_Bao_Cao,565,28,,
 Data/fintech_banks_raw_2016_2026.csv,fintech_banks_raw_2016_2026.csv,.csv,1075518,83ca973207ecdfb8,True,0,year; bank; bank_name; fintech_keyword; matched_term; doc_id; title; source; url; published_date; source_type,2189,11,,
 Data/fintech_keyword_report.csv,fintech_keyword_report.csv,.csv,46113,c137279a651b8596,True,0,keyword; bank_id; posted_year; record_type; mentions,1193,5,,
