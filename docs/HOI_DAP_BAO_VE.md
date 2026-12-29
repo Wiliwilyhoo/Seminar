@@ -159,9 +159,13 @@ với ngẫu nhiên.
 *Xem: `outputs/robustness/robustness_report.md`.*
 
 **28. Phần phân loại "đã triển khai" chính xác không?**
-Không cao. Độ chính xác là 0,347 trên 300 câu mẫu, và nhãn đối chiếu do AI gán, chưa có người gán lại. Vì vậy
-em chỉ để ở phần bổ trợ. Kết quả chính chỉ dùng "có nhắc hay không" nên không bị ảnh hưởng.
-*Xem: PR §6.1 và Phụ lục B.*
+Không cao: 0,363 trên 256 câu mẫu còn trong ngữ liệu, và nhãn đối chiếu do AI gán, chưa có người gán lại.
+Nhưng con số đó hiểu sai thì oan cho bộ luật. `MENTIONED` không phải một lớp — nó là nhánh *không luật nào
+khớp*. Chỉ xét 154 câu mà bộ luật thực sự ra quyết định thì accuracy là **0,474**, kappa 0,294. Còn trong 102
+câu không luật nào khớp, 59 câu thực sự có trạng thái. Nên lỗi nằm ở **độ phủ** — luật không nổ trên 64% ngữ
+liệu — chứ không phải nó đoán sai. Vì vậy em chỉ để phần này ở mức bổ trợ. Kết quả chính chỉ dùng "có nhắc hay
+không" nên không bị ảnh hưởng.
+*Xem: PR §6.1, Phụ lục B, `outputs/fintech/validation_populations.csv`.*
 
 **29. Đếm từ khóa có đếm nhầm không?**
 Có. Ví dụ khẩu hiệu "Ngân hàng số 1" bị đếm thành "ngân hàng số", chiếm 85/105 lượt ở VCB năm 2022. Kết quả

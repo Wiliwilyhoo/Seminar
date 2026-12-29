@@ -617,7 +617,7 @@ mà ngân hàng công bố (số liệu ở Phase 09b).
 |---|---|---|
 | 1 | Đo **công bố**, không đo ứng dụng. Không phân biệt được IR mạnh với kỹ thuật mạnh | **Nền tảng** |
 | 2 | Không có PDF và code gốc → chỉ tái lập được một phần bước trích xuất (notebook 00) | **Cao** |
-| 3 | Bộ phân loại 5 trạng thái **accuracy 0,347 / kappa 0,172** trên 300 bản ghi. Nhãn do **AI sinh, không phải con người** — xem §6.1 và Phụ lục B | **Cao** |
+| 3 | Bộ phân loại 5 trạng thái **accuracy 0,363 / kappa 0,185** trên 256 bản ghi còn trong ngữ liệu (0,474 / 0,294 nếu chỉ xét các bản có luật khớp). Nhãn do **AI sinh, không phải con người** — xem §6.1 và Phụ lục B | **Cao** |
 | 4 | Chưa có báo cáo 2026; phụ lục tin tức không thay thế được | Trung bình, đã tách riêng |
 | 5 | Ba từ điển bất đồng (corr 0,749) | Trung bình, đã báo cáo |
 | 6 | n = 27 ngân hàng, 10 năm → lực thống kê thấp | Trung bình |
@@ -629,18 +629,41 @@ Mẫu 300 bản ghi nay đã được gán nhãn đầy đủ và notebook 11 đ
 
 | Chỉ số | Giá trị | KTC Wilson 95% |
 |---|---|---|
-| Accuracy | **0,347** | 0,295–0,402 (n=300) |
-| Cohen's kappa | **0,172** | — |
+| Accuracy | **0,363** | 0,307–0,424 (n=256) |
+| Cohen's kappa | **0,185** | — |
 
-Theo thang quy ước, kappa 0,17 là mức "đồng thuận yếu" (slight). Nói thẳng: **luật phân
+Mẫu được rút khi ngữ liệu còn 29.563 bản ghi, trước khi 10 báo cáo bị thay ở phase 00
+(§2.4). 44/300 đoạn trích không còn tồn tại trong ngữ liệu hiện dùng, nên con số trên chấm
+trên **256 bản ghi còn lại**. Để so sánh, toàn mẫu 300 cho accuracy 0,347 / kappa 0,172 —
+**việc thay báo cáo không đổi kết luận**, và cả hai con số đều nằm trong
+`outputs/fintech/validation_populations.csv`.
+
+Theo thang quy ước, kappa 0,19 là mức "đồng thuận yếu" (slight). Nói thẳng: **luật phân
 loại 5 trạng thái không đáng tin ở cấp bản ghi.**
+
+**Nhưng con số tổng thể đang trộn hai thứ khác nhau.** `MENTIONED` **không phải một lớp dự
+đoán**: nó đúng bằng nhánh "không luật nào khớp" — kiểm chứng được, 15.314/15.314 bản ghi
+`MENTIONED` đều có `rules_fired = none`, và ngược lại. Chấm nó như một lớp là trộn *quyết
+định* của bộ luật với *việc từ chối quyết định*. Tách ra:
+
+| Tập chấm | n | Accuracy | Kappa | Đọc thế nào |
+|---|---:|---:|---:|---|
+| Ngữ liệu hiện dùng (công bố) | 256 | 0,363 | 0,185 | con số chính thức |
+| Toàn mẫu, kể cả báo cáo đã thay | 300 | 0,347 | 0,172 | trước khi loại 44 đoạn hết hạn |
+| **Chỉ khi có luật khớp** | 154 | **0,474** | **0,294** | bộ luật làm ăn ra sao khi nó thực sự quyết |
+
+**Lỗi chính là độ phủ, không phải nhầm lẫn.** Trong 102 bản ghi được chấm mà không luật nào
+khớp, **59 bản thực sự mang trạng thái** theo nhãn đối chứng (36 IMPLEMENTED, 23 PLANNED).
+Nghĩa là vấn đề không nằm ở chỗ luật chọn sai trạng thái, mà ở chỗ luật **không bao giờ nổ**
+trên 64% ngữ liệu, và mọi thứ nó bỏ sót đều bị dồn vào `MENTIONED`. Mở rộng danh sách cue
+cho `IMPLEMENTED` và `PLANNED` sẽ đáng giá hơn mọi nỗ lực tinh chỉnh luật sẵn có.
 
 Hai lỗi hệ thống nhìn thấy rõ trong ma trận nhầm lẫn:
 
 | Lỗi | Bằng chứng | Nguyên nhân |
 |---|---|---|
-| `MENTIONED` hút quá nhiều | precision 0,197 (25 đúng / 127 dự đoán) | Đây là nhánh **mặc định khi không luật nào khớp** (`rules_fired = none`). Nó nuốt cả những đoạn nói rõ "đã triển khai", "applied", "đã tổ chức" mà regex `IMPL` không bắt được |
-| `NEGATED` sai gần như toàn bộ | precision 0,000 (0 đúng / 22 dự đoán) | Guard `NEG_GUARD` chỉ loại các cụm `không` cố định đã biết. Nó không xử lý `không còn giới hạn ở…`, `không chỉ… mà còn`, `không sử dụng nhiều vật liệu nguy hại` — tức `không` phủ định một **mệnh đề khác**, không phủ định công nghệ |
+| `MENTIONED` hút quá nhiều | precision 0,196 (20 đúng / 102 dự đoán) | Đây là nhánh **mặc định khi không luật nào khớp** (`rules_fired = none`). Nó nuốt cả những đoạn nói rõ "đã triển khai", "applied", "đã tổ chức" mà regex `IMPL` không bắt được |
+| `NEGATED` sai gần như toàn bộ | precision 0,000 (0 đúng / 17 dự đoán) | Guard `NEG_GUARD` chỉ loại các cụm `không` cố định đã biết. Nó không xử lý `không còn giới hạn ở…`, `không chỉ… mà còn`, `không sử dụng nhiều vật liệu nguy hại` — tức `không` phủ định một **mệnh đề khác**, không phủ định công nghệ |
 
 Hệ quả cho việc diễn giải: **mọi con số tách theo `implementation_status` trong Phần IV
 chỉ nên đọc như phân bố của luật, không phải phân bố thật.** Riêng `NEGATED` (0,6% ngữ
@@ -663,7 +686,7 @@ kèm mỗi khi trích con số trên:
    đọc tự nhiên. Sau khi xem ma trận nhầm lẫn mới phát hiện mình đã lệch codebook ở một
    điểm: codebook định nghĩa **giải thưởng/vinh danh là `GENERIC`** (case E — không có chủ
    thể ngân hàng hành động), còn lượt 1 gán 22 đoạn giải thưởng thành `MENTIONED`. Lượt 2
-   (accuracy 0,347) sửa đúng 22 bản ghi đó. **Việc sửa diễn ra sau khi đã thấy kết quả**,
+   (accuracy 0,347 trên toàn mẫu) sửa đúng 22 bản ghi đó. **Việc sửa diễn ra sau khi đã thấy kết quả**,
    nên nó nâng accuracy 0,037 điểm; cả hai cột được giữ trong file (`manual_status_v1` và
    `manual_status`) để người đọc tự kiểm.
 
@@ -873,7 +896,7 @@ riêng:
 
 | # | Việc | Vì sao quan trọng |
 |---|---|---|
-| 1 | **Một người đọc độc lập gán lại mẫu kiểm định** (toàn bộ 300 hoặc một phần) | Mẫu đã gán xong nhưng nhãn do **AI sinh** (§6.1, Phụ lục B) — là tự chấm, không phải kiểm định độc lập. Accuracy 0,347 / kappa 0,172 hiện chỉ đo được mức bất đồng giữa luật và AI. Có nhãn người → báo cáo được kappa người-vs-AI và kappa người-vs-luật. Công cụ: notebook 11, đặt `LABELLER = "<ten> (human)"` — **không điền tên thì không ghi nhãn**. |
+| 1 | **Một người đọc độc lập gán lại mẫu kiểm định** (toàn bộ 300 hoặc một phần) | Mẫu đã gán xong nhưng nhãn do **AI sinh** (§6.1, Phụ lục B) — là tự chấm, không phải kiểm định độc lập. Accuracy 0,363 / kappa 0,185 hiện chỉ đo được mức bất đồng giữa luật và AI. Có nhãn người → báo cáo được kappa người-vs-AI và kappa người-vs-luật. Công cụ: notebook 11, đặt `LABELLER = "<ten> (human)"` — **không điền tên thì không ghi nhãn**. |
 | 1b | **Mở rộng `IMPL` và sửa phạm vi `NEG_GUARD`** trong notebook 03 | Hai lỗi hệ thống đã định vị được: `MENTIONED` là nhánh mặc định nên precision chỉ 0,197; `NEGATED` sai 22/22 vì guard chỉ che cụm cố định, không xử lý `không` phủ định mệnh đề khác. Sửa xong phải chạy lại 03 → 12 và gán nhãn lại. |
 | 2 | **Tìm báo cáo thường niên** VBB 2016 và PGB 2017 | Hai ô duy nhất còn thiếu. Không nhầm Vietbank (VBB) với VietABank (VAB) |
 | 3 | **Tìm lại code trích từ khoá từ PDF** | Notebook 00 đã viết lại phần đếm cho PDF có lớp văn bản; phần OCR vẫn chưa có (§6.2 mục 3) |
@@ -1095,7 +1118,8 @@ bị phân loại là phủ định trở lại.
 ### B.3 Mẫu kiểm định: 300 bản ghi, phân tầng
 
 Phân tầng theo trạng thái dự đoán × giai đoạn × hạng ngân hàng × nhóm công nghệ, seed 42. Mẫu được rút
-từ 29.563 bản ghi trước khi thay báo cáo (§2.4); 256/300 bản ghi vẫn nằm trong tập hiện dùng.
+từ 29.563 bản ghi trước khi thay báo cáo (§2.4); 256/300 bản ghi vẫn nằm trong tập hiện dùng,
+và **con số công bố chấm trên 256 bản đó** (§6.1).
 
 | Trạng thái dự đoán | Trong mẫu | % corpus khi rút mẫu |
 |---|---:|---:|
@@ -1131,27 +1155,33 @@ theo yêu cầu trực tiếp của tác giả. Cột `label_source` trong file 
 | `manual_status_v1` | Lượt 1 — cách đọc tự nhiên | 0,310 |
 | `manual_status` | Lượt 2 — sửa 22 bản ghi giải thưởng về `GENERIC` theo case E của codebook | **0,347** |
 
+(Hai con số trên chấm trên toàn mẫu 300 để so sánh được với nhau.)
+
 Việc sửa ở lượt 2 **diễn ra sau khi đã thấy ma trận nhầm lẫn**, nên nó nâng accuracy 0,037
 điểm. Giữ cả hai cột để người đọc tự kiểm.
 
-**Chỉ số tổng thể (lượt 2, n = 300):**
+**Chỉ số tổng thể (lượt 2, ngữ liệu hiện dùng, n = 256):**
 
 | Chỉ số | Giá trị | KTC Wilson 95% |
 |---|---|---|
-| Accuracy | 0,347 | 0,295–0,402 |
-| Cohen's kappa | 0,172 | — |
+| Accuracy | 0,363 | 0,307–0,424 |
+| Cohen's kappa | 0,185 | — |
 
-**Theo lớp:**
+**Ba tập chấm** (`outputs/fintech/validation_populations.csv`): xem bảng ở §6.1. Điểm cốt
+lõi: bỏ `MENTIONED` — vốn là nhánh "không luật nào khớp", không phải một lớp — thì accuracy
+lên 0,474 và kappa lên 0,294 trên 154 bản ghi mà bộ luật thực sự ra quyết định.
+
+**Theo lớp (n = 256):**
 
 | Trạng thái | n thật | n dự đoán | Precision | KTC 95% | Recall | F1 |
 |---|---:|---:|---:|---|---:|---:|
-| GENERIC | 84 | 36 | 0,667 | 0,503–0,798 | 0,286 | 0,400 |
-| IMPLEMENTED | 95 | 60 | 0,583 | 0,457–0,699 | 0,368 | 0,452 |
-| MENTIONED | 50 | 127 | **0,197** | 0,137–0,275 | 0,500 | 0,283 |
-| PLANNED | 70 | 55 | 0,364 | 0,249–0,496 | 0,286 | 0,320 |
-| NEGATED | 1 | 22 | **0,000** | 0,000–0,149 | 0,000 | — |
+| GENERIC | 66 | 32 | 0,656 | 0,483–0,796 | 0,318 | 0,429 |
+| IMPLEMENTED | 87 | 57 | 0,614 | 0,484–0,729 | 0,402 | 0,486 |
+| MENTIONED | 43 | 102 | **0,196** | 0,131–0,284 | 0,465 | 0,276 |
+| PLANNED | 59 | 48 | 0,354 | 0,234–0,496 | 0,288 | 0,318 |
+| NEGATED | 1 | 17 | **0,000** | 0,000–0,184 | 0,000 | — |
 
-`NEGATED` có n_thật = 1: **không có cỡ mẫu để ước lượng**, chỉ kết luận được là 22 dự đoán
+`NEGATED` có n_thật = 1: **không có cỡ mẫu để ước lượng**, chỉ kết luận được là 17 dự đoán
 NEGATED đều sai so với nhãn đối chứng.
 
 **Hai lỗi hệ thống.**

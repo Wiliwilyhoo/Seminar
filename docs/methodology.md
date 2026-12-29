@@ -451,7 +451,15 @@ states that Louvain ids are arbitrary labels and **not comparable across years**
 Labelling hides the prediction and records who labelled in `label_source`. Scoring refuses to run
 while labels are missing.
 
-**Result.** Accuracy **0.347**, kappa **0.172**, against AI labels, not human ones.
+**Result.** Accuracy **0.363**, kappa **0.185** (n = 256 — the sampled excerpts still in the corpus
+after phase 00 replaced 10 reports; the full 300 give 0.347 / 0.172), against AI labels, not human ones.
+
+Scored on three nested populations (`outputs/fintech/validation_populations.csv`), because
+`MENTIONED` is not a predicted class but the extractor's abstention bucket — every one of the
+15,314 `MENTIONED` records has `rules_fired = none`, and notebook 11 asserts it. Restricted to the
+154 records where a rule did fire, accuracy is **0.474** and kappa **0.294**. Of the 102 scored
+abstentions, 59 carry a real status by the reference labels, so the binding defect is rule
+**coverage** — no rule fires on 64% of the corpus — not misclassification.
 
 ## Step 12. Report check — `notebooks/12_research_report.ipynb`
 

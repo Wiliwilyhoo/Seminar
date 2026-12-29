@@ -211,11 +211,25 @@ No human-coded ground truth exists for Vietnamese bank FinTech implementation st
 request; the `label_source` column records this. Because the classification rules and the
 reference labels share one source, this is **self-grading, not independent validation**.
 
-On that basis the status classifier scores **accuracy 0.347** (95% Wilson CI 0.295-0.402,
-n = 300) and **Cohen's kappa 0.172** - slight agreement. Two failure modes are localised:
-`MENTIONED` is the default branch when no rule fires, so its precision is only 0.197
-(25/127); and `NEGATED` is wrong on all 22 predictions, because the negation guard masks
-fixed `không` phrases but not `không` negating a *different* clause in the same window.
+The sample was drawn before phase 00 replaced ten sustainability reports with annual
+reports, so 44 of the 300 sampled excerpts no longer exist. The headline is scored on the
+256 that do: **accuracy 0.363** (95% Wilson CI 0.307-0.424, n = 256) and **Cohen's kappa
+0.185** - slight agreement. The full 300 give 0.347 and 0.172, so the replacement did not
+change the conclusion; both are reported in `validation_populations.csv`.
+
+That headline understates the rules in one specific way, which matters for knowing what to
+fix. `MENTIONED` is not a predicted class: it is what the extractor emits when **no status
+rule matched**, true of all 15,314 `MENTIONED` records (`rules_fired = none`, asserted in
+notebook 11) and of 64.4% of the corpus. Scoring it as a class blends the rules' decisions
+with their abstentions. Restricted to the 154 records where a rule did fire, accuracy is
+**0.474** and kappa **0.294**.
+
+Two failure modes are localised. First and dominant: of the 102 scored abstentions, **59
+carry a real status** by the reference labels (36 `IMPLEMENTED`, 23 `PLANNED`), so the
+binding defect is rule **coverage**, not misclassification - which is why `MENTIONED`
+precision is only 0.196 (20/102). Second: `NEGATED` is wrong on all 17 predictions, because
+the negation guard masks fixed `không` phrases but not `không` negating a *different* clause
+in the same window.
 
 Consequence: every figure broken down by `implementation_status` should be read as the
 distribution of a rule, not of reality, and `NEGATED` should be treated as unmeasured. The
@@ -534,11 +548,14 @@ often, so measurement error systematically suppresses measured disclosure for sm
 R7 drops all OCR bank-years and the raw trend survives, but the bias cannot be fully removed.
 
 **15.5 The status classifier is measurably weak, and its reference labels are AI-produced.**
-Accuracy 0.347 (95% Wilson CI 0.295-0.402, n = 300), Cohen's kappa 0.172. The reference
-labels in `manual_status` were produced by an AI, not a human reader, so this is
-self-grading rather than independent validation. `MENTIONED` precision is 0.197 and
-`NEGATED` is wrong on all 22 predictions. Any claim broken down by implementation status
-carries this caveat; the network results do not, since the binary panel ignores status.
+Accuracy 0.363 (95% Wilson CI 0.307-0.424, n = 256 still in the corpus; 0.347 on the full
+300), Cohen's kappa 0.185. The reference labels in `manual_status` were produced by an AI,
+not a human reader, so this is self-grading rather than independent validation. `MENTIONED`
+precision is 0.196 and `NEGATED` is wrong on all 17 predictions. Restricting the score to
+the 154 records where a rule actually fired gives 0.474 / 0.294, which locates the defect:
+the rules fail by **never firing** on 64% of the corpus rather than by choosing wrongly.
+Any claim broken down by implementation status carries this caveat; the network results do
+not, since the binary panel ignores status.
 
 **15.6 Ten bank-years were counted with a rebuilt tool.** The ten annual reports that replaced
 sustainability reports were counted in notebook 00, the rest by the inherited tool. The two agree on
@@ -563,10 +580,12 @@ only.
    pipeline reproducible end to end and allow full-text, section-aware segmentation.
 2. **Have an independent human reader re-label the validation sample**, in whole or in
    part. The 300 records are labelled, but by an AI, which makes the current accuracy of
-   0.347 a self-grade. Human labels would yield a defensible kappa and let Network B be
-   reported with known accuracy. Separately, the two localised rule failures -
-   `MENTIONED` as a catch-all default and the negation guard's scope - are directly
-   fixable in the extraction notebook.
+   0.363 a self-grade. Human labels would yield a defensible kappa and let Network B be
+   reported with known accuracy. Separately, the two localised rule failures are directly
+   fixable in the extraction notebook, and the error analysis ranks them: widening the
+   `IMPLEMENTED` and `PLANNED` cue lists addresses the 59-of-102 abstentions that carry a
+   real status, which is worth more than re-tuning any rule that already fires; the negation
+   guard's scope is the smaller second fix.
 3. **Validate disclosure against operations.** Link disclosure measures to app-store release
    histories, IT-spend footnotes in the financial statements (already available for all 27
    banks), vendor registries or regulatory filings, to estimate the disclosure–adoption gap

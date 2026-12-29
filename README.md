@@ -65,7 +65,7 @@ Seed 42 throughout. **`Data/` is never written to.**
 | 09 | `09_robustness.ipynb` | The brief's 8 checks plus R10 (dictionary provenance), 39 specifications |
 | 09b | `09b_news_2026_supplement.ipynb` | **Supplement:** 2026 seen through news, separate from the main results; includes R9 |
 | 10 | `10_visualization.ipynb` | 10 publication figures |
-| 11 | `11_validation_metrics.ipynb` | Stratified 300-record sample; **refuses to score until labelled**. Now labelled (by AI, not a human - see caveat below) and scored: accuracy 0.347, kappa 0.172 |
+| 11 | `11_validation_metrics.ipynb` | Stratified 300-record sample; **refuses to score until labelled**. Now labelled (by AI, not a human - see caveat below) and scored on three nested populations: accuracy 0.363 / kappa 0.185 on the 256 excerpts still in the corpus, 0.474 / 0.294 on the 154 where a status rule actually fired |
 | 12 | `12_research_report.ipynb` | Verifies the headline numbers in `docs/research_report_source.md` against the result files |
 | 13 | `13_method_comparison.ipynb` | Re-measures the same object with **two taxonomy-free models** (TF-IDF cosine, NMF topic mixture) against Jaccard, each with its own null; rarefies every document to a common token budget first |
 | 14 | `14_dashboard_data.ipynb` | Per-bank source register (every document + its URL) and the dashboard itself |
@@ -109,10 +109,18 @@ Convergence is claimed only from *excess over this null*.
 **Accuracy metrics rest on AI labels, not human ground truth.** No human-coded ground truth
 exists for Vietnamese FinTech implementation status. The 300-record stratified sample was
 labelled blind by an AI at the author's request (`label_source` records this), so the
-resulting accuracy of 0.347 and kappa of 0.172 are **self-grading, not independent
-validation**. `MENTIONED` precision is 0.197 and `NEGATED` is wrong on all 22 predictions;
-both failures are localised in `docs/PROJECT_REPORT.md` Appendix B. The network results are
-unaffected - the binary panel ignores implementation status.
+resulting accuracy of 0.363 and kappa of 0.185 are **self-grading, not independent
+validation**. The headline is scored on the 256 of 300 sampled excerpts that survive the
+phase-00 report replacement; the full 300 give 0.347 / 0.172.
+
+`MENTIONED` is not a predicted class but the extractor's abstention bucket (all 15,314 such
+records have `rules_fired = none`), so scoring it as a class blends decisions with
+abstentions. On the 154 records where a rule did fire, accuracy is 0.474 and kappa 0.294;
+and of the 102 scored abstentions, 59 carry a real status. The binding defect is therefore
+rule **coverage** - no rule fires on 64% of the corpus - not misclassification. `NEGATED` is
+wrong on all 17 predictions. Both failures are localised in `docs/PROJECT_REPORT.md`
+Appendix B. The network results are unaffected - the binary panel ignores implementation
+status.
 
 **Network C (shared-vendor co-use) was not built.** Vendor evidence is 30 of 592 job-ad rows
 naming 5 vendors in 2025–26. The brief forbids inferring co-use from co-mention, so nothing

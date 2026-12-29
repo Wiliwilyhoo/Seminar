@@ -154,7 +154,7 @@ classes are oversampled on purpose: a simple random sample would hold ~1 `NEGATE
 | `evidence_id` … `rules_fired` | | Carried over from `fintech_evidence.csv` (§5) |
 | `bank_tier`, `period` | cat | The stratification keys: `large`/`mid`/`small` and `2016-2018`/`2019-2021`/`2022-2025` |
 | **`manual_status`** | cat | The reference label under which metrics are reported. Same five values as `implementation_status`. **Produced by an AI, not a human reader** — see `label_source` |
-| `manual_status_v1` | cat | First labelling pass, kept for audit. Pass 2 reclassified 22 award/recognition records to `GENERIC` per codebook case E; that correction was made *after* seeing the confusion matrix and raised accuracy from 0.310 to 0.347 |
+| `manual_status_v1` | cat | First labelling pass, kept for audit. Pass 2 reclassified 22 award/recognition records to `GENERIC` per codebook case E; that correction was made *after* seeing the confusion matrix and raised accuracy from 0.310 to 0.347 (both on the full 300-record sample, for comparability) |
 | **`label_source`** | str | Who produced `manual_status`. Currently `AI - blind to prediction; NOT human ground truth`. **Any accuracy figure drawn from this file must be reported with this provenance.** |
 | `manual_notes` | str | Free text; intended for marking records the context window cannot decide |
 
@@ -170,14 +170,29 @@ raises rather than scoring an unlabelled sample.
 | Variable | Type | Definition |
 |---|---|---|
 | `status` | cat | The class being scored |
-| `n_manual`, `n_predicted` | int | Reference count and predicted count in the 300-record sample |
+| `n_manual`, `n_predicted` | int | Reference count and predicted count among the 256 sampled records still in the corpus |
 | `true_positives`, `false_positives`, `false_negatives` | int | Confusion counts for this class |
 | `precision`, `recall`, `f1` | float | Per-class metrics; `f1` is `NaN` when precision and recall are both 0 |
 | `precision_ci_low/high`, `recall_ci_low/high` | float | **Wilson score 95% intervals**, not normal-approximation. A class with `n_manual` under 20 has an uninformative interval and must not be quoted as a point estimate |
 
-Headline figures (`validation_metrics.md`): accuracy **0.347** (Wilson CI 0.295–0.402,
-n = 300), Cohen's kappa **0.172**. These measure agreement between the rules and AI labels,
+Headline figures (`validation_metrics.md`): accuracy **0.363** (Wilson CI 0.307–0.424,
+n = 256), Cohen's kappa **0.185**. These measure agreement between the rules and AI labels,
 not against human ground truth.
+
+The sample was drawn before phase 00 replaced 10 reports, so 44 of the 300 sampled excerpts
+no longer exist; the headline is scored on the 256 that do. `validation_populations.csv`
+carries all three scoring populations side by side:
+
+| `population` | `n` | `accuracy` | `kappa` |
+|---|---:|---:|---:|
+| current corpus (headline) | 256 | 0.363 | 0.185 |
+| full sample incl. replaced reports | 300 | 0.347 | 0.172 |
+| rule fired (decisions only) | 154 | 0.474 | 0.294 |
+
+The third row matters most: `MENTIONED` is not a predicted class but the bucket for
+"no status rule matched" (all 15,314 `MENTIONED` records have `rules_fired = none`, asserted
+in notebook 11). Scoring it as a class blends decisions with abstentions. Of the 102 scored
+abstentions, 59 carry a real status — the rules fail on **coverage**, not on confusion.
 
 ## 6. `outputs/panel/bank_technology_panel.{csv,parquet}` — 27 × 10 × 25 = 6,750 rows
 

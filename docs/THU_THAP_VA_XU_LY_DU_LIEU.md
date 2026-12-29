@@ -242,8 +242,9 @@ và năm để thấy báo cáo gốc, link nguồn và đoạn trích kèm số
    công nghệ hơn.
 3. **Kết quả chính dừng ở 2025.** Tin tức 2026 không thay được báo cáo: mỗi tin chỉ dài trung bình
    36,5 từ, trong khi mỗi báo cáo dài khoảng 52.000 từ.
-4. **Nhãn trạng thái triển khai chưa đáng tin.** Độ chính xác 0,347 trên 300 mẫu, và nhãn đối chiếu do
-   AI gán, chưa có người kiểm tra. Mạng chính không dùng nhãn này.
+4. **Nhãn trạng thái triển khai chưa đáng tin.** Độ chính xác 0,363 trên 256 mẫu còn trong ngữ liệu
+   (0,474 nếu chỉ xét các câu có luật khớp), và nhãn đối chiếu do AI gán, chưa có người kiểm tra.
+   Điểm yếu thật là độ phủ: luật không nổ trên 64% ngữ liệu. Mạng chính không dùng nhãn này.
 5. **Tin tuyển dụng lệch về các năm gần đây.** Giai đoạn 2016–2018 chỉ có 3 tin, riêng 2026 có 236.
    Không nên dùng để kết luận xu hướng theo thời gian.
 6. **70 báo cáo qua OCR** có thể bị sót từ khóa do nhận dạng sai.

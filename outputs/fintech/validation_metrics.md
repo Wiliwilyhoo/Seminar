@@ -1,29 +1,47 @@
 # Validation Metrics
 
-**Computed on 300 hand-labelled records only**, out of 300 sampled from 29,563 excerpts (before 10 reports were replaced). These are sample estimates with wide intervals, not corpus-wide performance.
+**Computed on 256 labelled records that are still in the corpus**, out of 300 labelled (300 sampled from 29,563 excerpts before 10 reports were replaced in phase 00; 44 sampled excerpts no longer exist). These are sample estimates with wide intervals, not corpus-wide performance. The reference labels were produced by **AI, not a human reader**, so every figure below is **self-grading** - see `docs/PROJECT_REPORT.md` Appendix B.
 
-- Overall accuracy: **0.347** (95% Wilson CI 0.295-0.402, n=300)
-- Cohen's kappa vs chance: **0.172**
+- Overall accuracy: **0.363** (95% Wilson CI 0.307-0.424, n=256)
+- Cohen's kappa vs chance: **0.185**
+
+## The headline number is a blend of two different things
+
+`MENTIONED` is not a predicted class. It is what the extractor emits when **no status rule matched** - true for 64.4% of the corpus (15,314 of 23,792 records). Scoring it as if it were a class mixes the classifier's decisions with its refusals to decide, and drags the headline down. Split them:
+
+| population                         |   n |   accuracy |   kappa | reading                                       |
+|:-----------------------------------|----:|-----------:|--------:|:----------------------------------------------|
+| Current corpus (headline)          | 256 |      0.363 |   0.185 | what the published figure rests on            |
+| Full sample incl. replaced reports | 300 |      0.347 |   0.172 | the figure before dropping 44 stale excerpts  |
+| Rule fired (decisions only)        | 154 |      0.474 |   0.294 | how the rules do when they commit to a status |
+
+Dropping the 44 stale excerpts moves accuracy 0.347 -> 0.363 and kappa 0.172 -> 0.185: the report replacement did **not** change the conclusion, which is the point of reporting both.
+
+## The real failure is coverage, not confusion
+
+Of the 102 scored records where no rule fired, **59 carry a real status** by the reference labels (36 IMPLEMENTED, 23 PLANNED, 22 GENERIC, 20 MENTIONED, 1 NEGATED). So the dominant error mode is not that the rules pick the wrong status - it is that the keyword rules **never fire** on 64% of the corpus, and everything they miss is parked in `MENTIONED`. Widening the `IMPLEMENTED` and `PLANNED` cue lists would buy more than re-tuning any existing rule.
 
 ## Per-class metrics with Wilson 95% intervals
 
+Current corpus, n=256.
+
 | status      |   n_manual |   n_predicted |   true_positives |   false_positives |   false_negatives |   precision |   precision_ci_low |   precision_ci_high |   recall |   recall_ci_low |   recall_ci_high |       f1 |
 |:------------|-----------:|--------------:|-----------------:|------------------:|------------------:|------------:|-------------------:|--------------------:|---------:|----------------:|-----------------:|---------:|
-| GENERIC     |         84 |            36 |               24 |                12 |                60 |      0.6667 |             0.5033 |              0.7979 |   0.2857 |          0.2001 |           0.39   |   0.4    |
-| IMPLEMENTED |         95 |            60 |               35 |                25 |                60 |      0.5833 |             0.4573 |              0.6994 |   0.3684 |          0.2783 |           0.4688 |   0.4516 |
-| MENTIONED   |         50 |           127 |               25 |               102 |                25 |      0.1969 |             0.137  |              0.2745 |   0.5    |          0.3664 |           0.6336 |   0.2825 |
-| NEGATED     |          1 |            22 |                0 |                22 |                 1 |      0      |             0      |              0.1487 |   0      |          0      |           0.7935 | nan      |
-| PLANNED     |         70 |            55 |               20 |                35 |                50 |      0.3636 |             0.2493 |              0.4958 |   0.2857 |          0.1932 |           0.4005 |   0.32   |
+| GENERIC     |         66 |            32 |               21 |                11 |                45 |      0.6562 |             0.4831 |              0.7959 |   0.3182 |          0.2185 |           0.4379 |   0.4286 |
+| IMPLEMENTED |         87 |            57 |               35 |                22 |                52 |      0.614  |             0.4843 |              0.7294 |   0.4023 |          0.3055 |           0.5074 |   0.4861 |
+| MENTIONED   |         43 |           102 |               20 |                82 |                23 |      0.1961 |             0.1307 |              0.2835 |   0.4651 |          0.3251 |           0.6108 |   0.2759 |
+| NEGATED     |          1 |            17 |                0 |                17 |                 1 |      0      |             0      |              0.1843 |   0      |          0      |           0.7935 | nan      |
+| PLANNED     |         59 |            48 |               17 |                31 |                42 |      0.3542 |             0.2343 |              0.4956 |   0.2881 |          0.1884 |           0.4138 |   0.3178 |
 
 ## Confusion matrix
 
 | manual      |   GENERIC |   IMPLEMENTED |   MENTIONED |   NEGATED |   PLANNED |
 |:------------|----------:|--------------:|------------:|----------:|----------:|
-| GENERIC     |        24 |             7 |          33 |         8 |        12 |
-| IMPLEMENTED |         4 |            35 |          40 |         7 |         9 |
-| MENTIONED   |         3 |             6 |          25 |         2 |        14 |
+| GENERIC     |        21 |             7 |          22 |         6 |        10 |
+| IMPLEMENTED |         3 |            35 |          36 |         6 |         7 |
+| MENTIONED   |         3 |             4 |          20 |         2 |        14 |
 | NEGATED     |         0 |             0 |           1 |         0 |         0 |
-| PLANNED     |         5 |            12 |          28 |         5 |        20 |
+| PLANNED     |         5 |            11 |          23 |         3 |        17 |
 
 ## False positives and false negatives
 
@@ -42,7 +60,6 @@ Misclassified records, for error analysis:
 | E015152       | SHB       |   2020 | T11             | GENERIC                 | MENTIONED       | GENERIC       | quan trọng để shb thực hiện thành công chiến lược chuyển đổi thành ngân hàng số toàn diện. dự án dữ liệu lớn (big data) như chúng ta đều biết dữ liệu chính là nguồn nguyên liệu cực kỳ quan trọng của cách mạng công nghiệp 4.0. ch                       |
 | E016068       | SSB       |   2023 | T12             | GENERIC                 | PLANNED         | GENERIC       | ệm cao nhất cho khách hàng theo hướng số hóa như: ứng dụng 48 báo cáo thường niên 2023 ai, điện toán đám mây (cloud computing), tự động hóa giao dịch tại quầy, xác thực khách hàng từ xa, ứng dụng trợ lý ảo chăm sóc khách hàng                          |
 | E020484       | TCB       |   2021 | T25             | GENERIC                 | MENTIONED       | GENERIC       | báo cáo thường niên 2021 the power of tech báo cáo thường niên 2021 the power of tech số hoá văn phòng chuyển đổi số (do) 68.000 thẻ tín dụng mở mới đóng góp 29% vào tổng số thẻ ngân hàng đã phát hành mở thẻ tín dụng trực tuyế                         |
-| E027954       | VPB       |   2023 | T03             | GENERIC                 | IMPLEMENTED     | GENERIC       | đầu tiên và duy nhất tại việt nam hỗ trợ applepay cho cả thẻ visa/mastercard, hỗ trợ garminpay và tap&pay qua ứng dụng ngân hàng số. giành được giải thưởng của mastercard/visa cho dịch vụ applepay. triển khai hệ thống phê duyệt khoản                  |
 | E000045       | ABB       |   2018 | T11             | IMPLEMENTED             | PLANNED         | IMPL          | ầu. tính tới 31/12/2018, abbank đã triển khai 20 dự án trong các năm 2014-2018. còn 03 dự án (dự án crm, los, data warehouse) bắt đầu khởi động triển khai từ 2017 và đang triển khai thực hiện. với sự cộng tác với cổ đông ifc, abbank c                 |
 | E000190       | ABB       |   2022 | T16             | IMPLEMENTED             | GENERIC         | IMPL          | à phúc lợi phòng hành chính phòng kế toán thanh toán trung tâm phê duyệt tín dụng trung tâm vận hành tín dụng an toàn thông tin phòng đối tác nhân sự phòng phát triển mạng lưới phòng kiểm soát phòng thẩm định tài sản trung tâm vận hành t              |
 | E001076       | BID       |   2016 | T07             | IMPLEMENTED             | GENERIC         | IMPL+GENERIC  | c nghiệp xuất sắc nhất – tạp chí well fargo hoạt động thanh toán danh hiệu sao khuê - chương trình xử lý điện chuyển tiền nhanh từ các ngân hàng khác tới bidv (imap) ngân hàng việt nam tốt nhất về công nghệ và vận hành – tạp chí asian ba              |
@@ -51,11 +68,9 @@ Misclassified records, for error analysis:
 | E007635       | LPB       |   2022 | T22             | IMPLEMENTED             | PLANNED         | IMPL          | à chuyển đổi số toàn diện trong hoạt động vận hành và trong quy trình giao dịch với khách hàng; (ii) xây dựng hệ sinh thái tài chính số toàn diện (bao gồm hệ sinh thái thanh toán không dùng tiền mặt), hỗ trợ phát triển tài chính vi                    |
 | E009670       | MSB       |   2024 | T25             | IMPLEMENTED             | GENERIC         | IMPL+GENERIC  | khối quản lý tài chính, khối chiến lược, khối vận hành, khối công nghệ, khối tư vấn pháp lý và tuân thủ, khối chuyển đổi số, khối văn phòng & dịch vụ nội bộ, trung tâm phân tích dữ liệu nâng cao. msb bổ nhiệm chức danh kế toán trưởng                  |
 | E012696       | OCB       |   2017 | T01             | IMPLEMENTED             | PLANNED         | IMPL+PLAN     | và triển khai giai đoạn 2 lộ trình ngân hàng số với mục tiêu trở thành ngân hàng đầu tiên triển khai dịch vụ ngân hàng số trên nền tảng omni channel; nâng xếp hạng moody lên b1, tuân thủ basel ii và các chỉ số an toàn theo sbv. để                     |
-| E014102       | OCB       |   2024 | T24             | IMPLEMENTED             | PLANNED         | IMPL          | chuẩn mực tốt nhất. hoàn thiện khung chính sách, thúc đẩy phát triển các sản phẩm và dịch vụ tài chính xanh, tài chính toàn diện có giá trị thiết thực cho khách hàng. tăng cường hiệu quả vận hành, góp phần thúc đẩy những tác động tích cực             |
 | E014977       | SGB       |   2022 | T22             | IMPLEMENTED             | GENERIC         | IMPL          | tựu công nghệ nổi bật nhằm tối ưu hóa hoạt động vận hành cũng như gia tăng trải nghiệm cho khách hàng về một hệ sinh thái số với dịch vụ tiện ích, hiện đại. chúng tôi tin rằng với thế mạnh hiện nay là sự ủng hộ của quý cổ đông và quý                  |
 | E017194       | STB       |   2016 | T16             | IMPLEMENTED             | PLANNED         | IMPL          | mạnh tiến độ xây dựng ngân hàng số (digital banking); chú trọng đầu tư thích đáng các giải pháp mới, đảm bảo an ninh mạng và quá trình vận hành thông suốt, góp phần hiện đại hóa, nâng cao nslđ, gia tăng tiện ích, củng cố niềm tin,                     |
 | E017182       | STB       |   2016 | T13             | IMPLEMENTED             | GENERIC         | IMPL+PLAN     | nh tiền tệ phía bắc tín dụng phòng quản lý tín dụng công nghệ thông tin phòng kỹ thuật hạ tầng phòng vận hành core banking phòng phát triển ứng dụng phòng kỹ thuật thẻ tài chính phòng kế hoạch phòng kế toán phòng quản lý vốn vận hàn                   |
-| E017692       | STB       |   2019 | T15             | IMPLEMENTED             | MENTIONED       | IMPL          | g nhu cầu, đúng thời điểm; tiên đoán rủi ro; biến dữ liệu thô thành dữ liệu thông minh… công nghệ chuỗi khối (blockchain) 2010 2013 2018 - 2019 xác định công nghệ là trụ cột trong chiến lược phát triển và đã xây dựng chiến lược đa                     |
 | E018015       | STB       |   2020 | T25             | IMPLEMENTED             | PLANNED         | IMPL+PLAN     | nghệ hiện đại vào quá trình vận hành và cung ứng sản phẩm dịch vụ. trọng tâm của tiến trình này là chiến lược chuyển đổi số mà ngân hàng lựa chọn và có lộ trình triển khai cụ thể trong những năm tiếp theo. muốn chuyển đổi số thành cô                  |
 | E019549       | STB       |   2025 | T02             | IMPLEMENTED             | MENTIONED       | IMPL          | ương thức giao dịch, bao gồm giao dịch trực tiếp tại các điểm giao dịch của ngân hàng hoặc thông qua các kênh ngân hàng điện tử hiện đại, nhằm tối ưu hiệu quả vận hành và nâng cao trải nghiệm theo từng phân khúc khách hàng. � bên cạnh đó              |
 | E020200       | TCB       |   2020 | T23             | IMPLEMENTED             | GENERIC         | IMPL          | vị trí, giao cho họ công cụ phù hợp để họ tự tự sáng tạo, mở khóa tiềm năng thực sự của công nghệ tài chính – fintech – cho khách hàng. tới sau khi đã đạt được những kết quả tuyệt vời trong năm 2020. các chỉ số tài chính hiện n                        |
@@ -65,13 +80,18 @@ Misclassified records, for error analysis:
 | E024249       | TPB       |   2018 | T21             | IMPLEMENTED             | PLANNED         | IMPL          | m 2018 theo đó hầu hết các interface quan trọng đã được đưa lên esb bằng nguồn lực nội bộ. - triển khai dự án api, nhằm tích hợp các ứng dụng bên ngoài theo xu hướng công nghệ mới. - triển khai thành công dự án datawarehous                            |
 | E024507       | TPB       |   2024 | T24             | IMPLEMENTED             | MENTIONED       | IMPL          | i pháp tài chính toàn diện tích hợp esg trong vận hành nội bộ ngân hàng hàng, từ chính sách "tín dụng xanh", "tài chính toàn diện", giải pháp tín dụng xanh tiêu phát triển bền vững (sdgs) mà việt nam đã cam kết. đến các sáng kiến tích hợp             |
 | E025074       | VBB       |   2022 | T25             | IMPLEMENTED             | GENERIC         | IMPL          | h vụ ngân hàng số phòng phát triển sản phẩm số phòng vận hành phòng quản lý hoạt động phòng giải pháp chuyển đổi số khối thị trường tài chính phòng kinh doanh vốn phòng kinh doanh giấy tờ có giá phòng vận hành ngoại hối                                |
-| E025526       | VCB       |   2024 | T07             | IMPLEMENTED             | MENTIONED       | IMPL          | cb về bảo mật thông tin bao gồm thông tin iso/iec toán. trong đó, cung ứng những giải pháp như (i) thanh toán xuyên biên giới, mở rộng digibot chính thức ra mắt từ tháng 7/2022. của khách hàng tuân thủ theo tiêu chuẩn vietcombank đã tr                |
 | E026270       | VIB       |   2019 | T25             | IMPLEMENTED             | MENTIONED       | IMPL          | phẩm và từng bước tối đa số hóa các quy trình vận hành nội bộ, vib đã và đang từng bước tạo đà cho chiến lược chuyển đổi số trong hoạt động ngân hàng. 1.. đa dạng hóa san phẩm, dịch vụ và kênh phan phối ứng dụng ngân hàng số myvib nế                  |
 | E027051       | VPB       |   2017 | T11             | IMPLEMENTED             | PLANNED         | IMPL          | tảng hoàn chỉnh giúp cung cấp các giải pháp tài chính linh hoạt một cách thuận tiện và liền mạch. thúc đẩy kho dữ liệu lớn và nền tảng cung cấp các sản phẩm phù hợp hơn cho nhiều khách hàng hơn. tối ưu hóa chi phí vận hành, tí                         |
 | E000014       | ABB       |   2017 | T05             | MENTIONED               | PLANNED         | none          | háp/ ứng dụng cntt hiện đại hỗ trợ cho phát triển kinh doanh như: trục tích hợp (esb); thanh toán hóa đơn qua qr code; nâng cao chất lượng dịch vụ thu tiền điện, phát triển kênh thu mới qua mobile, mã vạch, qr code; nâng cấp co                        |
 | E000181       | ABB       |   2022 | T11             | MENTIONED               | PLANNED         | none          | đề hiện tại khách hàng gặp phải và nhu cầu của khách hàng để tạo ra các giải pháp tài chính tốt hơn. xây dựng kho dữ liệu trong nền kinh tế số, dữ liệu là tài sản quan trọng giúp ngân hàng tạo ra các giải pháp phù hợp với nhu cầu c                    |
 | E000196       | ABB       |   2022 | T20             | MENTIONED               | PLANNED         | none          | để sớm ứng dụng vào thực tế hoạt động của ngân hàng nhằm tối ưu hóa thời gian phê duyệt tín dụng, tăng cường tự động hóa quy trình cấp tín dụng cho khcn. hơn mức độ vốn duy trì hoạt động an toàn theo danh mục thực tế của abbank, và xây dựng           |
+| E000354       | ACB       |   2021 | T17             | MENTIONED               | IMPLEMENTED     | none          | hành kết quả hoạt động kinh doanh của một số ngân hàng – 31/12/2021 đơn vị tính: tỷ đồng tuyến, xác thực bằng ekyc. tính đến 31/12/2021, tổng tài khoản mở mới thông qua ekyc là hơn 300 nghìn tài khoản. tốc độ tăng trưởng mở                            |
+| E000438       | ACB       |   2022 | T02             | MENTIONED               | IMPLEMENTED     | none          | thu thập tiếng nói khách hàng trên các kênh giao dịch và tương tác với khách hàng: cn/pgd: đặt mã qr-code internet banking khcn và khdn ( web): hiện pop-up sau khi kh hoàn thành giao dịch. acb one (app): gửi email contact center                       |
+| E000675       | ACB       |   2024 | T01             | MENTIONED               | GENERIC         | none          | đốc _ phụ trách hoạt động của khối khách hàng cá nhân. chỉ đạo hoạt động của khối công nghệ thông tin, khối ngân hàng số, phòng phân tích tín dụng, phòng pháp chế, phòng tổng hợp, phòng quản trị truyền thông và thương hiệu, phòng                      |
+| E001135       | BID       |   2018 | T16             | MENTIONED               | IMPLEMENTED     | none          | cmc, vncert trong công tác đánh giá an ninh anbm hệ thống cntt của bidv. phối hợp chặt chẽ với nhnn, hiệp hội an ninh mạng việt nam (vnisa), bộ công an (c50, pc50) thực hiện tốt công tác cảnh báo và giám sát an ninh mạng của bidv. đ                   |
 
 ## Caveat
 
 Classes with few labelled records have uninformative intervals. Any class with n_manual below 20 should not be reported as a point estimate: NEGATED.
+
+None of this touches the network results: the panel is binary presence/absence and ignores implementation status entirely.

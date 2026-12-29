@@ -26,9 +26,12 @@ Rare classes are deliberately oversampled relative to the corpus: a simple rando
 
 **300/300 labelled.** `manual_status` was produced by **AI, not a human
 reader**, at the author's explicit request; the `label_source` column records this. The
-resulting figures (accuracy 0.347, kappa 0.172) are therefore **self-grading, not
-independent validation** — the classification rules and the reference labels share one
-source. `manual_status_v1` holds a first pass (accuracy 0.310) made before a codebook
+resulting figures (accuracy 0.363 / kappa 0.185 on the 256 sampled records still in the
+corpus; 0.347 / 0.172 on all 300) are therefore **self-grading, not independent
+validation** — the classification rules and the reference labels share one source. The
+sample predates the phase-00 report replacement, so 44 sampled excerpts no longer exist;
+`validation_populations.csv` reports both populations plus the 154 records on which a
+status rule actually fired (0.474 / 0.294). `manual_status_v1` holds a first pass (accuracy 0.310) made before a codebook
 mismatch on awards was corrected; both columns are kept so the correction is auditable.
 
 To turn this into real validation, an independent human reader should re-label at least

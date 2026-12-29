@@ -215,18 +215,27 @@ riêng (`outputs/news_2026/`).
 | Giới hạn | Mức ràng buộc |
 |---|---|
 | Đo công bố, không đo vận hành | **Cao nhất** — chi phối mọi diễn giải |
-| Độ chính xác bộ phân loại trạng thái: **0,347**, nhãn do **AI sinh, không phải người** | **Cao** |
+| Độ chính xác bộ phân loại trạng thái: **0,363**, nhãn do **AI sinh, không phải người** | **Cao** |
 | Kết quả dừng ở 2025; tin tức 2026 chỉ là phụ lục, không so sánh được | Trung bình, đã tách riêng |
 | Chỉ kiểm soát hai biên; quy mô/sở hữu/nhà cung cấp vẫn lọt | Trung bình |
 | 70 tài liệu qua OCR, chất lượng trích xuất thấp hơn | Trung bình |
 | 10 báo cáo 2024–2025 được đếm bằng bộ đếm viết lại, không phải công cụ gốc | Thấp — khớp 99,7% về có/không trên 30 báo cáo thử |
 
-Về con số 0,347: nó **không làm hỏng** các phát hiện F1–F7, vì mạng được dựng trên panel nhị phân
+Về con số 0,363: nó **không làm hỏng** các phát hiện F1–F7, vì mạng được dựng trên panel nhị phân
 *có nhắc / không nhắc*, hoàn toàn không dùng `implementation_status`. Nhưng nó có nghĩa là mọi
 câu nói về *trạng thái triển khai* đều phải kèm cảnh báo. Hai chế độ hỏng đã truy được tới code:
-`MENTIONED` là nhánh mặc định nên precision chỉ 0,197 (40/127 dự đoán thực ra là `IMPLEMENTED`),
+`MENTIONED` là nhánh mặc định nên precision chỉ 0,196 (36/102 dự đoán thực ra là `IMPLEMENTED`),
 và `NEGATED` precision 0,000 vì bộ chắn phủ định không bắt được `không` phủ định một mệnh đề
 khác.
+
+**Nếu bị hỏi "0,363 thì bộ phân loại có dùng được không?", trả lời bằng việc tách con số ra.**
+`MENTIONED` không phải một lớp — nó đúng bằng nhánh *không luật nào khớp* (15.314/15.314 bản ghi,
+kiểm chứng bằng assertion trong notebook 11). Chấm nó như một lớp là trộn quyết định với việc từ
+chối quyết định. Khi chỉ xét 154 bản ghi mà bộ luật thực sự ra quyết định: accuracy **0,474**,
+kappa **0,294**. Và trong 102 bản không luật nào khớp, **59 bản thực sự có trạng thái** (36
+IMPLEMENTED, 23 PLANNED). Kết luận đúng là: **bộ luật hỏng ở độ phủ, không hỏng ở độ chính xác** —
+nó không nổ trên 64% ngữ liệu. Đó là lý do việc cần làm ở D1-2 là mở rộng cue list, không phải
+tinh chỉnh luật sẵn có.
 
 ---
 
@@ -487,7 +496,11 @@ luật nào kích hoạt, nên tranh luận được. Hai là **không có dữ 
 model giám sát thì phải có nhãn người trước đã, mà đó chính là thứ đang thiếu.
 
 **Kết quả kiểm định, nói thẳng:** 300 bản ghi phân tầng được gán nhãn mù (không nhìn dự đoán).
-Accuracy **0,347**, Wilson CI [0,295; 0,402], Cohen's kappa **0,172**.
+Mẫu rút trước khi thay 10 báo cáo ở phase 00, nên 44 đoạn không còn trong ngữ liệu; con số công bố
+chấm trên **256 bản còn lại**: accuracy **0,363**, Wilson CI [0,307; 0,424], Cohen's kappa
+**0,185**. Toàn mẫu 300 cho 0,347 / 0,172 — thay báo cáo không đổi kết luận. Chỉ xét 154 bản có
+luật khớp: **0,474 / 0,294**. Ba tập chấm nằm trong
+`outputs/fintech/validation_populations.csv`.
 
 **Nhãn tham chiếu do AI sinh, không phải người.** Cột `label_source` ghi rõ điều này, và mọi con
 số accuracy trích từ đây đều phải mang theo cảnh báo đó. Đây là **tự chấm điểm**, không phải kiểm
@@ -635,8 +648,8 @@ thuộc 27 ngân hàng panel**, tạo ra ngân hàng thứ 28. Gate dừng với
 ## D1. Việc cần làm ngay (nền tảng cho mọi thứ khác)
 
 **1. Một người đọc độc lập gán lại 300 bản ghi.** Đây là hạng mục thiếu quan trọng nhất. Hiện
-accuracy 0,347 là **AI tự chấm AI**. Có nhãn người thì mới báo cáo được kappa người-vs-AI và
-kappa người-vs-luật, và mới biết 0,347 là luật kém hay là mẫu khó. Công cụ đã sẵn sàng:
+accuracy 0,363 là **AI tự chấm AI**. Có nhãn người thì mới báo cáo được kappa người-vs-AI và
+kappa người-vs-luật, và mới biết 0,363 là luật kém hay là mẫu khó. Công cụ đã sẵn sàng:
 đặt `LABELLER = "<tên> (human)"` trong notebook 11.
 
 **2. Mở rộng `IMPL` và `NEG_GUARD` trong notebook 03.** Hai chế độ hỏng đã được định vị chính
