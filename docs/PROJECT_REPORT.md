@@ -886,6 +886,7 @@ riêng:
 | `HUONG_DAN_VA_PHAN_TICH.md` | Hướng dẫn chạy và diễn giải kết quả |
 | `THU_THAP_VA_XU_LY_DU_LIEU.md` | Nguồn dữ liệu, công cụ cào, các bước làm sạch |
 | `research_report_source.md` | **Đầu vào của notebook 12** — văn bản báo cáo nghiên cứu; notebook 12 đối chiếu từng con số đầu bài trong file này với kết quả thật. Xoá là hỏng pipeline |
+| `LUA_CHON_MO_HINH.md` | **Vì sao dùng mô hình này, không phải mô hình khác**: bản chất từng phép đo, phương án đã loại và lý do. Đọc khi cần bảo vệ lựa chọn phương pháp |
 | `methodology.md` | Chi tiết kỹ thuật từng bước: công thức, biến, assertion. Tài liệu tham chiếu khi cần đọc code |
 | `data_dictionary.md` | Từng biến trong từng dataset |
 | `HOI_DAP_BAO_VE.md` | Câu hỏi thầy cô có thể hỏi và câu trả lời ngắn |

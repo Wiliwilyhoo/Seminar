@@ -162,6 +162,9 @@ docs/
                                     tools, cleaning, from raw data to the network
   HOI_DAP_BAO_VE.md               defence questions and answers (VI)
   research_report_source.md       input to notebook 12 (authored prose + number checks)
+  LUA_CHON_MO_HINH.md             ★ why these models and not others (VI): what each
+                                    measure actually does, which alternatives were run
+                                    and rejected, and on what evidence
   methodology.md                  per-step technical detail: formula, variables, assertions
   data_dictionary.md              every variable in every dataset
 logs/                             one log per phase (gitignored, written on every run)
