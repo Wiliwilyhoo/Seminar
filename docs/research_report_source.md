@@ -207,7 +207,7 @@ OCR noise ratio).
 
 **Accuracy metrics exist but rest on AI-produced reference labels, not human ground truth.**
 No human-coded ground truth exists for Vietnamese bank FinTech implementation status. The
-300-record stratified sample was labelled blind by an AI (Claude Opus) at the author's
+300-record stratified sample was labelled blind by an AI at the author's
 request; the `label_source` column records this. Because the classification rules and the
 reference labels share one source, this is **self-grading, not independent validation**.
 

@@ -53,7 +53,7 @@ Seed 42 throughout. **`Data/` is never written to.**
 
 | Phase | Notebook | Produces |
 |---|---|---|
-| 00 | `00_keyword_extraction.ipynb` | **Run only when a PDF or the counting rule changes:** rebuilt PDF keyword counter, its test against 43 existing reports, and the values of the 10 replacement annual reports (`Data/annual_report_replacements/`). Needs the PDFs in `../BaoCaoThuongNien_BoSung/` |
+| 00 | `00_keyword_extraction.ipynb` | **Run only when a PDF or the counting rule changes:** rebuilt PDF keyword counter, its test against 43 existing reports, and the values of the 10 replacement annual reports (`Data/annual_report_replacements/`). The PDFs (about 120 MB) are not in the repo; the notebook downloads any that are missing into `downloads/` |
 | 01 | `01_data_audit.ipynb` | File inventory, bank master, coverage matrix (270 report cells + 27 news-only) with 6 distinct states, quality report |
 | 02 | `02_fintech_taxonomy.ipynb` | 25 technologies in 11 categories, harmonised from the **three** dictionaries already in the corpus, with a full crosswalk |
 | 03 | `03_fintech_extraction.ipynb` | 23,792 evidence records classified IMPLEMENTED / PLANNED / MENTIONED / GENERIC / NEGATED, each traceable to document + page |

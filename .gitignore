@@ -4,3 +4,4 @@ __pycache__/
 outputs/visualizations/
 logs/
 .ipynb_checkpoints/
+downloads/

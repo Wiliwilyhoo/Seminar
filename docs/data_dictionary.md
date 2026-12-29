@@ -155,7 +155,7 @@ classes are oversampled on purpose: a simple random sample would hold ~1 `NEGATE
 | `bank_tier`, `period` | cat | The stratification keys: `large`/`mid`/`small` and `2016-2018`/`2019-2021`/`2022-2025` |
 | **`manual_status`** | cat | The reference label under which metrics are reported. Same five values as `implementation_status`. **Produced by an AI, not a human reader** — see `label_source` |
 | `manual_status_v1` | cat | First labelling pass, kept for audit. Pass 2 reclassified 22 award/recognition records to `GENERIC` per codebook case E; that correction was made *after* seeing the confusion matrix and raised accuracy from 0.310 to 0.347 |
-| **`label_source`** | str | Who produced `manual_status`. Currently `AI (Claude Opus) - blind to prediction; NOT human ground truth`. **Any accuracy figure drawn from this file must be reported with this provenance.** |
+| **`label_source`** | str | Who produced `manual_status`. Currently `AI - blind to prediction; NOT human ground truth`. **Any accuracy figure drawn from this file must be reported with this provenance.** |
 | `manual_notes` | str | Free text; intended for marking records the context window cannot decide |
 
 283 of 300 `evidence_text` values begin mid-word and are capped at 250 characters, so some

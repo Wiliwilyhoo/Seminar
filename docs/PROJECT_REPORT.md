@@ -650,7 +650,7 @@ bị ảnh hưởng.
 
 **Nhãn đối chứng do AI sinh — đây là giới hạn, không phải lựa chọn phương pháp.**
 
-Cột `manual_status` được gán bởi **Claude Opus (AI), không phải người đọc**, theo yêu cầu
+Cột `manual_status` được gán bởi **AI, không phải người đọc**, theo yêu cầu
 trực tiếp của tác giả. File dữ liệu ghi rõ điều đó ở cột `label_source`. Ba điểm phải nêu
 kèm mỗi khi trích con số trên:
 
@@ -1119,7 +1119,7 @@ Lớp hiếm được **lấy mẫu vượt tỷ lệ có chủ ý**: một mẫ
 Mẫu đã được gán nhãn đầy đủ 300/300 và notebook 11 đã chạy ở `SCORE_MODE = True`. Đầu ra:
 `outputs/fintech/validation_metrics.md` và `validation_metrics.csv`.
 
-**Ai gán nhãn.** Cột `manual_status` do **Claude Opus (AI) sinh, không phải người đọc** —
+**Ai gán nhãn.** Cột `manual_status` do **AI sinh, không phải người đọc** —
 theo yêu cầu trực tiếp của tác giả. Cột `label_source` trong file dữ liệu ghi rõ điều này.
 Đây là **tự chấm**: luật phân loại và nhãn đối chứng cùng một nguồn, nên con số dưới đây
 **không phải kiểm định độc lập**. Phải nêu kèm mỗi lần trích.

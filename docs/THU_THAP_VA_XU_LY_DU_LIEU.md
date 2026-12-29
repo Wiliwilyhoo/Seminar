@@ -162,8 +162,8 @@ Notebook 00 đếm từ khóa cho 10 báo cáo này:
 3. Kiểm tra trên 30 báo cáo đã có số liệu, không dùng để chỉnh cách đếm: trùng 99,7% ô về có/không nhắc tới,
    98,3% ô về đúng số lần.
 
-File gốc trong `Data/` không bị sửa. Số mới nằm ở `Data/annual_report_replacements/`. PDF được lưu ngoài repo, trong
-`Seminar/BaoCaoThuongNien_BoSung/`.
+File gốc trong `Data/` không bị sửa. Số mới nằm ở `Data/annual_report_replacements/`. PDF không nằm trong
+repo: notebook 00 dùng thư mục `Seminar/BaoCaoThuongNien_BoSung/` nếu có, nếu không thì tự tải về `downloads/`.
 
 Đoạn văn quanh từ khóa cũng theo quy tắc này: ô nào có đoạn trích từ báo cáo thường niên thì chỉ dùng các đoạn đó.
 Năm ô chỉ có đoạn trích từ báo cáo bền vững: BID 2023, MBB 2024, SHB 2024, TPB 2024, STB 2025. Số lần nhắc của năm ô

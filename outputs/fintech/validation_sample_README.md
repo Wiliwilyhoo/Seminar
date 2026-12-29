@@ -24,7 +24,7 @@ Rare classes are deliberately oversampled relative to the corpus: a simple rando
 
 ## Labelling status
 
-**300/300 labelled.** `manual_status` was produced by **Claude Opus (AI), not a human
+**300/300 labelled.** `manual_status` was produced by **AI, not a human
 reader**, at the author's explicit request; the `label_source` column records this. The
 resulting figures (accuracy 0.347, kappa 0.172) are therefore **self-grading, not
 independent validation** — the classification rules and the reference labels share one
